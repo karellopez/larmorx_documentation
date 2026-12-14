@@ -19,7 +19,7 @@ reference:
     crates/larmorx-ants/src/cli/affine_initializer.rs: "913e01507d2f1388"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "4b59bbf6e9b5c5ee"
+    crates/larmorx-core/src/defects.rs: "1c10dac3e2c01364"
     docs/api/ants-affine-initializer.md: "40c993f8851376f0"
     python/larmorx/ants/initializers.py: "bacadf661f34b676"
     validation/tools.toml: "f873f72ba8c4985c"
