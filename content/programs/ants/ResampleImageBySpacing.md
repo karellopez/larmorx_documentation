@@ -18,7 +18,7 @@ reference:
     crates/larmorx-ants/src/cli/resample_image_by_spacing.rs: "a485235a406e8659"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "1c10dac3e2c01364"
+    crates/larmorx-core/src/defects.rs: "a6bebd78e1996bee"
     docs/api/ants-resample-image-by-spacing.md: "66559e74e1ed8058"
     python/larmorx/ants/resample.py: "52c82202b43379af"
     validation/tools.toml: "f873f72ba8c4985c"
