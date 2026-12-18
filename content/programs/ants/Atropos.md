@@ -15,11 +15,11 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "546736ae45f1a3f5"
+    CHANGELOG.md: "1f509234854837df"
     crates/larmorx-ants/src/cli/atropos.rs: "d579dba919dfc29b"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "d6216be216078dc2"
+    crates/larmorx-core/src/defects.rs: "ff3a5b00bfa523cc"
     docs/api/ants-atropos.md: "fed4e36f33548aa9"
     python/larmorx/ants/atropos.py: "738a7e61bdbeccb5"
     validation/tools.toml: "f873f72ba8c4985c"

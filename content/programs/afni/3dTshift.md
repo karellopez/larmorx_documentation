@@ -16,12 +16,12 @@ reference:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0 AND CC-BY-4.0", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "546736ae45f1a3f5"
+    CHANGELOG.md: "1f509234854837df"
     crates/larmorx-afni/src/cli/tshift.rs: "ed663773458414fa"
     crates/larmorx-afni/src/settings.rs: "8b2560253b92f512"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "d6216be216078dc2"
+    crates/larmorx-core/src/defects.rs: "ff3a5b00bfa523cc"
     docs/api/afni-tshift.md: "3e7ceb5513115003"
     python/larmorx/afni/tshift.py: "109d8c664b0d6d2f"
     validation/tools.toml: "f873f72ba8c4985c"
