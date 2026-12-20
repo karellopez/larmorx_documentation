@@ -19,7 +19,7 @@ reference:
     CHANGELOG.md: "1f509234854837df"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "2a8a4a6ea8e5f61a"
+    crates/larmorx-core/src/defects.rs: "39603cdd5a5bb585"
     crates/larmorx-fsl/src/cli/ssroi.rs: "6e47240580da4547"
     docs/api/fsl-roi.md: "eaded1db765eeabc"
     python/larmorx/fsl/regions.py: "8b0848530989c81c"
