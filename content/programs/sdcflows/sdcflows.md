@@ -18,7 +18,7 @@ reference:
     CHANGELOG.md: "1f509234854837df"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "a3a630be35844dff"
+    crates/larmorx-core/src/defects.rs: "e19e3932f2999054"
     docs/api/sdcflows-fieldmap.md: "f80fef53d3d8b3c6"
     python/larmorx/sdcflows/app.py: "09204dc892fed513"
     validation/tools.toml: "f873f72ba8c4985c"
