@@ -18,7 +18,7 @@ reference:
     CHANGELOG.md: "1f509234854837df"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "655c5767b8e07d1d"
+    crates/larmorx-core/src/defects.rs: "abac352b5c07d632"
     crates/larmorx-fsl/src/cli/applytopup.rs: "6c753c57a27b935e"
     docs/api/fsl-topup.md: "5177b83d500b0c2f"
     python/larmorx/fsl/topup.py: "316784a1d5ebe0d4"

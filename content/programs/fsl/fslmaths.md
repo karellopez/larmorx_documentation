@@ -19,7 +19,7 @@ reference:
     CHANGELOG.md: "1f509234854837df"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "655c5767b8e07d1d"
+    crates/larmorx-core/src/defects.rs: "abac352b5c07d632"
     crates/larmorx-fsl/src/cli/fslmaths.rs: "e69c8b6841f7d57c"
     crates/larmorx-fsl/src/cli/fslmaths_usage.txt: "7274818b9c87c884"
     crates/larmorx-fsl/src/maths/filters.rs: "9d2c30ff95411ff7"
