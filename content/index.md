@@ -54,7 +54,7 @@ hero_description: >-
 <div class="home-num" aria-hidden="true">02</div>
 <div>
 <p class="kicker">Programs by their software</p>
-<h2 id="software">Programs from six projects, and two <em>planned</em></h2>
+<h2 id="software">Programs from seven projects, and one <em>planned</em></h2>
 <p class="section-lede">Each project has a colour, always shown with its name. The <a class="body-link" href="{{ link('/programs/') }}">Programs</a> page lists every program, what it does and which ports it has.</p>
 </div>
 </div>
