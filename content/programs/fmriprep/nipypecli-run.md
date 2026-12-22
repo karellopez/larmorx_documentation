@@ -18,7 +18,7 @@ reference:
     CHANGELOG.md: "1f509234854837df"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "abac352b5c07d632"
+    crates/larmorx-core/src/defects.rs: "56fd2ad83caec70e"
     docs/api/nipype-run.md: "50047e270afff29e"
     python/larmorx/nipype/_run.py: "1257e62ec85512cb"
     validation/tools.toml: "f873f72ba8c4985c"

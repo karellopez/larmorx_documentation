@@ -20,7 +20,7 @@
 # plan changes. Names of programs and stages only: nothing taken from FreeSurfer's source
 # (no source files, line numbers or functions).
 
-updated: "2026-12-10"
+updated: "2026-12-22"
 
 waves:
   - id: "3.0"
@@ -325,17 +325,17 @@ waves:
         what: "Repairs the topological defects of each hemisphere's first surface (handles and holes) so that it has a sphere's topology, choosing each defect's new triangles by a search that scores them against the image: recon-all's `?h.orig.premesh` and the defect files."
         replica: "in-progress 2026-12-20"
         clean_room: "planned"
-        note: "Started 2026-12-20, the largest program of this wave (about 14,000 lines of FreeSurfer's source), in eight parts in recon-all's order. Its first parts (the options, the topology correction up to the defect files, each defect's statistics and edge table) give the same values as FreeSurfer's own functions on all 36 recorded steps, and the three defect files identical; since 2026-12-21 also the search for each defect's new triangles up to its scoring: the search's setup, the first candidate orders and a candidate patch's new triangles with the test that keeps them from crossing, the same as FreeSurfer's functions on all 36 recorded steps; since then also the scoring of each candidate patch against the image (its smoothing, the curvature fit, the likelihood and the volume term), the same as FreeSurfer's function on all 36 recorded steps; in the default mode the correctly rounded maths change the score of 22 of 11,385 first patches, by at most 2.0e-3 relative, and no defect's best first patch; since then also the search over generations of patches and the whole program, recon-all's way (its `-ga` search): all 36 recorded steps of the six heads (each hemisphere's corrected surface and its three defect files) identical to FreeSurfer's, only the provenance apart, and the printed messages the same as recon-all's log; in the default mode (FreeSurfer's defects corrected) 24 of 36 give the same surface and 12 another set of new triangles, after a last-bit difference in a patch's score. Peak memory 429 MiB against FreeSurfer's 698; on one hemisphere 61.8 / 55.6 / 43.7 s against FreeSurfer's 113.0 / 64.8 / 54.5 s at 1 / 4 / 8 threads. Its validation record, then the program's other searches and options, come next. Nineteen new defects of FreeSurfer recorded (FS-1523 to FS-1530, FS-1561 to FS-1571)."
+        note: "Started 2026-12-20, the largest program of this wave (about 14,000 lines of FreeSurfer's source), in eight parts in recon-all's order. Its first parts (the options, the topology correction up to the defect files, each defect's statistics and edge table) give the same values as FreeSurfer's own functions on all 36 recorded steps, and the three defect files identical; since 2026-12-21 also the search for each defect's new triangles up to its scoring: the search's setup, the first candidate orders and a candidate patch's new triangles with the test that keeps them from crossing, the same as FreeSurfer's functions on all 36 recorded steps; since then also the scoring of each candidate patch against the image (its smoothing, the curvature fit, the likelihood and the volume term), the same as FreeSurfer's function on all 36 recorded steps; in the default mode the correctly rounded maths change the score of 22 of 11,385 first patches, by at most 2.0e-3 relative, and no defect's best first patch; since then also the search over generations of patches and the whole program, recon-all's way (its `-ga` search): all 36 recorded steps of the six heads (each hemisphere's corrected surface and its three defect files) identical to FreeSurfer's, only the provenance apart, and the printed messages the same as recon-all's log; in the default mode (FreeSurfer's defects corrected) 24 of 36 give the same surface and 12 another set of new triangles, after a last-bit difference in a patch's score. Peak memory 429 MiB against FreeSurfer's 698; on one hemisphere 61.8 / 55.6 / 43.7 s against FreeSurfer's 113.0 / 64.8 / 54.5 s at 1 / 4 / 8 threads. Since 2026-12-22 its validation record from a clean build (the 36 steps reproduced again; on a busier machine 64.7 / 56.5 / 51.6 s against 127.7 / 71.9 / 66.4 s), and the program's default search, which recon-all does not use, the same as the official program's on all 36 inputs in both modes, with the random search and most other options. The files of `-save` and `-movie`, `-mappings` and the diagnostic pictures come next. Twenty-five new defects of FreeSurfer recorded (FS-1523 to FS-1530, FS-1561 to FS-1577)."
       - name: "mris_euler_number"
         what: "Counts a surface's vertices, edges and faces and prints its Euler number and the number of holes in it: recon-all reports it for each hemisphere's surfaces."
-        replica: "in-progress 2026-12-20"
+        replica: "done 2026-12-22"
         clean_room: "planned"
-        note: "Correct and complete since 2026-12-20: every option, message and failure case; it runs as the larmorx-freesurfer program `mris_euler_number`. recon-all's 36 recorded calls give FreeSurfer's results and the same printed text in both modes; 28 golden cases the same as FreeSurfer's official program; peak memory 136 to 138 MiB against FreeSurfer's 133 to 134. Not yet done by the speed rule: as fast as FreeSurfer at one thread (2.81 s against 2.82) but 4 and 6 % slower at 4 and 8 threads (2.36 / 2.30 s against 2.27 / 2.16): nearly all of its time is the surface read, whose steps on threads are being made faster. Four new defects of FreeSurfer recorded (FS-1516 to FS-1519)."
+        note: "Complete: every option, message and failure case; it runs as the larmorx-freesurfer program `mris_euler_number`. recon-all's 36 recorded calls give FreeSurfer's results and the same printed text in both modes; 28 golden cases the same as FreeSurfer's official program; peak memory 136 to 138 MiB against FreeSurfer's 133 to 134. On the surface read's threads it is faster than FreeSurfer at every thread count (2026-12-22, a loaded machine, both in turns): 3.53 / 3.20 / 3.13 s against 4.08 / 3.44 / 3.31 s at 1 / 4 / 8 threads. Four new defects of FreeSurfer recorded (FS-1516 to FS-1519)."
       - name: "mris_topo_fixer"
         what: "FreeSurfer's other program for repairing a surface's topological defects, an alternative to `mris_fix_topology`: recon-all runs it instead only when asked to."
         replica: "in-progress 2026-12-21"
         clean_room: "planned"
-        note: "Started 2026-12-21, in three parts. Its first part (the options and the checks before the defects are found) gives the same results as FreeSurfer's official program on 14 edge cases, and recon-all's call the same up to the search for the defects, its first surface bit for bit; the program's own building blocks (its loops and disks) give the same values as FreeSurfer's on 13 surfaces. The defects' identification comes next. Three new defects of FreeSurfer recorded (FS-1541 to FS-1543)."
+        note: "Started 2026-12-21, in three parts. Its first part (the options and the checks before the defects are found) gives the same results as FreeSurfer's official program on 14 edge cases, and recon-all's call the same up to the search for the defects, its first surface bit for bit; the program's own building blocks (its loops and disks) give the same values as FreeSurfer's on 13 surfaces. Since 2026-12-22 it finds every defect exactly as FreeSurfer does on the 36 recorded surfaces, and cuts and closes a surface's loops the same way on 39 surfaces; the scoring of the repairs and the end of the program come next. Five new defects of FreeSurfer recorded (FS-1541 to FS-1545): where one defect lies inside another, FreeSurfer's program repairs none of the surface's defects; larmorx repairs the others."
       - name: "mris_remesh"
         what: "Rebuilds a surface's mesh with evenly sized triangles of a chosen edge length or face area, keeping its shape: recon-all remeshes each hemisphere's fixed surface (`?h.orig.premesh` into `?h.orig`)."
         replica: "done 2026-12-20"
@@ -383,8 +383,13 @@ waves:
     size: {replica: 21, clean_room: 7}
     programs: [mri_watershed, mri_ca_label, talairach_afd, mri_matrix_multiply, fs_temp_dir, analyzeto4dfp, gauss_4dfp, imgreg_4dfp, compute_vox2vox, talairach_avi, mpr2mni305, avi2talxfm, extract_talairach_avi_QA.awk]
     replica: "planned"
-    clean_room: "planned"
-    parts: []
+    clean_room: "in-progress 2026-12-22"
+    parts:
+      - name: "The Talairach registration"
+        what: "The classic stream's alignment of each head to the Talairach atlas: `talairach_avi` and the Washington University programs it runs."
+        replica: "none"
+        clean_room: "in-progress 2026-12-22"
+        note: "A clean room only, written from what the programs do when they are run and from public documents: their licence allows no copy. The step's behaviour is measured on the six heads: it gives the same result on every run, and a slight change of the input moves the result by at most 0.012 mm on average. How the clean room is judged was fixed before any of it was written: within 0.2 mm on average on every head."
 
   - id: "N"
     name: The v8 networks
