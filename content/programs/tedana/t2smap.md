@@ -15,14 +15,14 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-gpl, licence: "GNU GPL version 3", status: "experimental"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "ef95ba3d1b5bbac0"
+    CHANGELOG.md: "54329e49369a0e3a"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "9131f3ba5157d2b3"
+    crates/larmorx-core/src/defects.rs: "a31d28626eacb798"
     crates/larmorx-tedana/src/cli.rs: "ce00851fe6e9bc07"
     docs/api/tedana-t2smap.md: "26fcb5dca281c1d5"
     python/larmorx/tedana/t2smap.py: "b2d6b751ac619d49"
-    validation/tools.toml: "50e984b4cb137ce7"
+    validation/tools.toml: "8b98788c735f5719"
 ---
 
 ## What it does {#what-it-does}

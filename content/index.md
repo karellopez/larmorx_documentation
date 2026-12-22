@@ -133,7 +133,7 @@ lx.save(t1w_n4, "t1w_n4.nii.gz")
 <tbody class="eco-{{ g.id }}">
 <tr class="grp"><th scope="colgroup" colspan="3"><span class="prog-chip">{{ g.name }}</span></th></tr>
 {%- for row in rows %}
-<tr><td><span class="tool-name">{% if row.page is defined %}<a href="{{ link(row.page) }}">{{ row.tool | md_inline }}</a>{% else %}<span>{{ row.tool | md_inline }}</span>{% endif %}</span><span class="tool-use">{% for u in row.use %}<code>{{ u }}</code>{% endfor %}</span></td><td class="how">{{ row.how | md_inline }}</td><td class="val">{{ row.validation | md_inline }}</td></tr>
+<tr><td><span class="tool-name">{% if row.page is defined and row.page %}<a href="{{ link(row.page) }}">{{ row.tool | md_inline }}</a>{% else %}<span>{{ row.tool | md_inline }}</span>{% endif %}</span><span class="tool-use">{% for u in row.use %}<code>{{ u }}</code>{% endfor %}</span></td><td class="how">{{ row.how | md_inline }}</td><td class="val">{{ row.validation | md_inline }}</td></tr>
 {%- endfor %}
 </tbody>
 {%- endif %}

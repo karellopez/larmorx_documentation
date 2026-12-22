@@ -178,8 +178,20 @@ implemented:
   - eco: freesurfer
     tool: "FreeSurfer's talairach_avi (the affine transform to MNI305, recon-all's Talairach step)"
     use: ["larmorx freesurfer talairach_avi", "lx.freesurfer.talairach_avi"]
-    how: "clean room only, `experimental` (2026-12-22: every option, message, exit status and failure case of `specs/freesurfer-talairach.md`; no replica: Washington University's 4dfp tools, which FreeSurfer's program runs, forbid reproducing their source; FreeSurfer's atlas downloaded once and checked; FS-1730 to FS-1732 and FS-1736 corrected by default)"
-    validation: "[25 of 25](repo:docs/validation/freesurfer-talairach.md) compared cases within the limits decided before it was written, 10 more rejected by both alike, 5 expected divergences: 0.004 to 0.009 mm from FreeSurfer's transform on average over the brain on six heads (FreeSurfer's own change when the input's voxels move by one unit: 0.007 to 0.012 mm); 11 times less processor time at one thread, 59 % of FreeSurfer's peak memory"
+    how: "clean room only, `experimental` (2026-12-22: every option, message, exit status and failure case of `specs/freesurfer-talairach.md`; no replica: Washington University's 4dfp tools, which FreeSurfer's program runs, forbid reproducing their source; FreeSurfer's atlas downloaded once and checked; FS-1730 to FS-1732 and FS-1736 to FS-1739 corrected by default)"
+    validation: "[25 of 25](repo:docs/validation/freesurfer-talairach.md) compared cases within the limits decided before it was written, 10 more rejected by both alike, 8 expected divergences: 0.004 to 0.009 mm from FreeSurfer's transform on average over the brain on six heads (FreeSurfer's own change when the input's voxels move by one unit: 0.007 to 0.012 mm); 11 times less processor time at one thread, 59 % of FreeSurfer's peak memory"
+  - eco: freesurfer
+    tool: "FreeSurfer's getfullpath and fs_temp_file (the file names its scripts ask for)"
+    page: 
+    use: ["larmorx freesurfer getfullpath", "larmorx freesurfer fs_temp_file", "lx.freesurfer.getfullpath", "lx.freesurfer.fs_temp_file"]
+    how: "clean rooms, `experimental` (2026-12-22: every option, message, exit status and failure case of `specs/getfullpath.md` and `specs/fs_temp_file.md`; the replicas in `larmorx-freesurfer`, not released yet; FS-1171 and FS-1173 to FS-1176 corrected by default)"
+    validation: "[140 of 140](repo:docs/validation/freesurfer-file-names.md) cases, 6,777 calls of FreeSurfer's programs: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named"
+  - eco: freesurfer
+    tool: "FreeSurfer's mri_info (what a volume's header says)"
+    page: 
+    use: ["larmorx freesurfer mri_info", "lx.freesurfer.mri_info"]
+    how: "clean room, `experimental` (2026-12-22: every option, message, exit status and failure case of `specs/mri_info.md` on MGH, MGZ and NIfTI volumes; the other formats and the morphs as the library's readers come; the replica in `larmorx-freesurfer`, not released yet; FS-1146 to FS-1153 corrected by default)"
+    validation: "[30 of 30](repo:docs/validation/freesurfer-mri-info.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; recon-all's calls as in its own logs on 18 recordings"
 # END GENERATED: implemented tools
 
 planned:
