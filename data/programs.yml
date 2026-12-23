@@ -768,10 +768,10 @@ groups:
   - id: freesurfer
     name: "FreeSurfer"
     original: "FreeSurfer 8.2.0"
-    count: "13 programs"
+    count: "15 programs"
     summary: "`mri_ca_register`, recon-all's nonlinear registration to its atlas, and `talairach_avi`, its Talairach step. recon-all's other programs are being ported: a replica in its own package, `larmorx-freesurfer`, and a clean room built for speed."
     ports:
-      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 13, next_release: true}
+      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 15, next_release: true}
     programs:
       - name: "mri_ca_register"
         kind: program
@@ -925,6 +925,30 @@ groups:
         does: "Joins a label's voxels by faces."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-pretess.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_edit_wm_with_aseg"
+        kind: program
+        command: "larmorx freesurfer mri_edit_wm_with_aseg"
+        also: ""
+        python: "lx.freesurfer.mri_edit_wm_with_aseg"
+        does: "Edits the white matter's segmentation by the subcortical labels."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-edit-wm-with-aseg.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mris_calc"
+        kind: program
+        command: "larmorx freesurfer mris_calc"
+        also: ""
+        python: "lx.freesurfer.mris_calc"
+        does: "Does arithmetic on the values of volumes and curvature files, and gives their statistics."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mris-calc.md"
         evidence: ""
         reference: ""
         ports:
