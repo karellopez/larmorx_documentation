@@ -16,15 +16,15 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-nc, licence: "FSL Licence: non-commercial use only", status: "experimental"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "ddd47db3bfab16fe"
+    CHANGELOG.md: "6b05d706d902e06b"
     crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
     crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "816244c0e4ede08f"
+    crates/larmorx-core/src/defects.rs: "4a2747e4204ba062"
     crates/larmorx-fsl/src/cli/fslstats.rs: "9e71fb588889a84f"
     crates/larmorx-fsl/src/cli/fslstats_usage.txt: "767247972f6fb604"
     docs/api/fsl-stats.md: "77d2b6321f5663d3"
     python/larmorx/fsl/stats.py: "11d5156a7dcf24ea"
-    validation/tools.toml: "9e83049e3ec61a89"
+    validation/tools.toml: "1b2b971c05fc3470"
 ---
 
 ## What it does {#what-it-does}
