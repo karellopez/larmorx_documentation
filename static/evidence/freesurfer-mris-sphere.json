@@ -1,0 +1,3626 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-mris-sphere",
+ "title": "mris_sphere",
+ "provenance": {
+  "exporter": "unknown",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-mris-sphere.json",
+    "sha256": "6c1339b8be9f8f4be715fdb1172f3c2811c1db8f1a21fb742410c0c51d5c827b",
+    "generated": "2026-12-20",
+    "larmorx_commit": "a6f540264c39"
+   },
+   {
+    "path": "docs/validation/freesurfer-mris-sphere.md",
+    "sha256": "ef56870628ecd40aa4f9c2970fcc02df304610b810eed63163bcd4a3043bdb43",
+    "generated": "2026-12-20",
+    "larmorx_commit": "a6f540264c39"
+   },
+   {
+    "path": "docs/validation/freesurfer-sphere.json",
+    "sha256": "05cf0d194df99509a43744568fe69e54bb42886f3b070ccd40bb8af1bb4c1d56",
+    "generated": "2026-12-24",
+    "larmorx_commit": "d92085c28827"
+   },
+   {
+    "path": "docs/validation/freesurfer-sphere.md",
+    "sha256": "62d050f67e53fcf2ac47208c254455f6b2c34ea4f011e64581f9bb5308a47bea",
+    "generated": "2026-12-24",
+    "larmorx_commit": "d92085c28827"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-mris-sphere/full-ds000005-sub-01-lh",
+    "description": "recon-all's full mris_sphere call on ds000005-sub-01's lh: FreeSurfer 8.2.0 and LARMORX's ports",
+    "computed": "2026-12-24T20:30:42+00:00",
+    "larmorx_commit": "e71550a19554fe1866ea3234dda6669eba303ffc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_sphere",
+       "-threads",
+       "4",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 391.79
+     },
+     {
+      "label": "fs-s1",
+      "argv": [
+       "mris_sphere",
+       "-threads",
+       "4",
+       "-seed",
+       "1",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "fs-s2",
+      "argv": [
+       "mris_sphere",
+       "-threads",
+       "4",
+       "-seed",
+       "2",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_sphere",
+       "-threads",
+       "4",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 80.99
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_sphere",
+       "-threads",
+       "4",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 71.87
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "mris_sphere",
+       "-threads",
+       "4",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4",
+       "LARMORX_UPSTREAM_DEFECTS": "fix"
+      },
+      "exit": 0,
+      "seconds": 8.9
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "mris_sphere",
+       "-threads",
+       "1",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated",
+       "../surf/lh.sphere"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1",
+       "LARMORX_UPSTREAM_DEFECTS": "fix"
+      },
+      "exit": 0,
+      "seconds": 20.44
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…)",
+     "clean-room": "the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-sphere/quick-ds000005-sub-01-lh",
+    "description": "recon-all's quick mris_sphere call on ds000005-sub-01's lh: FreeSurfer 8.2.0 and LARMORX's ports",
+    "computed": "2026-12-24T20:27:36+00:00",
+    "larmorx_commit": "e71550a19554fe1866ea3234dda6669eba303ffc",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 54.48
+     },
+     {
+      "label": "fs-e1",
+      "argv": [
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "fs-e2",
+      "argv": [
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 42.85
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 41.08
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4",
+       "LARMORX_UPSTREAM_DEFECTS": "fix"
+      },
+      "exit": 0,
+      "seconds": 3.32
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "mris_sphere",
+       "-q",
+       "-p",
+       "6",
+       "-a",
+       "128",
+       "-seed",
+       "1234",
+       "../surf/lh.inflated.nofix",
+       "../surf/lh.qsphere.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1",
+       "LARMORX_UPSTREAM_DEFECTS": "fix"
+      },
+      "exit": 0,
+      "seconds": 4.66
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…)",
+     "clean-room": "the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-mris-sphere --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "replica",
+   "label": "replica against the original: FreeSurfer mris_sphere 8.2.0 (standard comparison)",
+   "short": "replica",
+   "record": "docs/validation/freesurfer-mris-sphere.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 1,
+    "verdicts": {
+     "bit-identical": 1
+    }
+   },
+   "agreement": [
+    {
+     "category": "options",
+     "counts": {
+      "bit-identical": 1
+     }
+    }
+   ],
+   "title": "Agreement, replica against the original: FreeSurfer `mris_sphere` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "replica"
+  },
+  {
+   "id": "clean-room",
+   "label": "clean room against the original: FreeSurfer mris_sphere 8.2.0 (standard comparison)",
+   "short": "clean room",
+   "record": "docs/validation/freesurfer-sphere.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 67,
+    "verdicts": {
+     "bit-identical": 29,
+     "within-variability": 38
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 7
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 20,
+      "within-variability": 38
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mris_sphere` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "options, volumes and failures",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random",
+  "recorded": "recon-all's recorded calls"
+ },
+ "cases": [
+  {
+   "id": "options/x",
+   "category": "options",
+   "description": "stand-in",
+   "command": "mris_sphere",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "stand-in"
+    }
+   }
+  },
+  {
+   "id": "messages",
+   "category": "lines",
+   "description": "31 command lines: the command line: the help, versions, unknown options, missing names and values",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options",
+   "category": "lines",
+   "description": "73 command lines: every option with a value, on the exact way",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "flags",
+   "category": "lines",
+   "description": "26 command lines: the options without a value, and several together",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "unasked",
+   "category": "lines",
+   "description": "38 command lines: options that take the exact way by themselves, no energy told: it then works out only what a step needs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "surfaces",
+   "category": "lines",
+   "description": "28 command lines: recon-all's two calls and others on every kind of surface: folded, inside out, a ring, quadrangles, vertices at one pla…",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "transforms",
+   "category": "lines",
+   "description": "16 command lines: the surface moved through a linear transform first (`-t`)",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "files",
+   "category": "lines",
+   "description": "7 command lines: names, and what cannot be written",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "random-smoke",
+   "category": "random",
+   "description": "12 command lines: 12 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "random-standard",
+   "category": "random",
+   "description": "250 command lines: 250 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds005454-sub-16-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds005454-sub-16-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds005454-sub-16-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   },
+   "example": "quick-ds000005"
+  },
+  {
+   "id": "near-full-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   },
+   "example": "full-ds000005"
+  },
+  {
+   "id": "exact-quick-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000005-sub-01-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds000005-sub-01-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds000005-sub-01-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000228-sub-pixar008-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds000228-sub-pixar008-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds000228-sub-pixar008-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds004173-sub-603309-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds004173-sub-603309-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds004173-sub-603309-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds002422-sub-02-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds002422-sub-02-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds002422-sub-02-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds005003-sub-RS001-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds005003-sub-RS001-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds005003-sub-RS001-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "near-quick-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "near-full-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "recon-all's full call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "4/4",
+     "reason": "another sphere, within the record's limits"
+    }
+   }
+  },
+  {
+   "id": "exact-quick-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  },
+  {
+   "id": "exact-full",
+   "category": "recon-all",
+   "description": "recon-all's full call on the smallest recorded head, operation by operation",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's sphere, every coordinate it kept, taken operation by operation (the clean room's exact way)"
+    }
+   }
+  }
+ ],
+ "cases_total": 68,
+ "tables": [
+  {
+   "id": "trial",
+   "title": "The judged trial, the clean room against the original: FreeSurfer mris_sphere 8.2.0, 72 spheres of twelve hemispheres",
+   "columns": [
+    {
+     "label": "Call, and what is measured"
+    },
+    {
+     "label": "FreeSurfer to itself"
+    },
+    {
+     "label": "clean room to FreeSurfer"
+    },
+    {
+     "label": "The limit, set before"
+    }
+   ],
+   "rows": [
+    {
+     "head": "the full call",
+     "sub": "the same vertex, mm along the sphere, after the best rotation: mean; 95th percentile",
+     "cells": [
+      {
+       "text": "1.334; 2.741"
+      },
+      {
+       "text": "1.310; 2.706"
+      },
+      {
+       "text": "1.654; 3.427"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "the distances' error less FreeSurfer's (points of a percent)",
+     "cells": [
+      {
+       "text": "0.066"
+      },
+      {
+       "text": "+0.007"
+      },
+      {
+       "text": "0.101"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "the areas' error less FreeSurfer's",
+     "cells": [
+      {
+       "text": "−0.006"
+      },
+      {
+       "text": "+0.003"
+      },
+      {
+       "text": "0.016"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "folded faces less FreeSurfer's",
+     "cells": [
+      {
+       "text": "6.5"
+      },
+      {
+       "text": "−20.4"
+      },
+      {
+       "text": "20.8"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the quick call",
+     "sub": "the same vertex, mm: mean",
+     "cells": [
+      {
+       "text": "0.413"
+      },
+      {
+       "text": "0.456"
+      },
+      {
+       "text": "0.545"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the quick call",
+     "sub": "the folded faces' overlap (Dice)",
+     "cells": [
+      {
+       "text": "0.882"
+      },
+      {
+       "text": "0.883"
+      },
+      {
+       "text": "0.862"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "the registered sphere, the same vertex, mm: mean; 95th percentile",
+     "cells": [
+      {
+       "text": "0.641; 1.707"
+      },
+      {
+       "text": "0.641; 1.808"
+      },
+      {
+       "text": "0.780; 2.094"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "the parcellation `aparc`: vertices with the same label; Dice",
+     "cells": [
+      {
+       "text": "98.25 %; 0.9767"
+      },
+      {
+       "text": "98.20 %; 0.9765"
+      },
+      {
+       "text": "98.00 %; 0.9733"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "the parcellation `aparc.a2009s`: vertices with the same label",
+     "cells": [
+      {
+       "text": "95.70 %"
+      },
+      {
+       "text": "95.69 %"
+      },
+      {
+       "text": "95.26 %"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the full call",
+     "sub": "the correlation with the atlas less FreeSurfer's: depth; curvature",
+     "cells": [
+      {
+       "text": "0.0049; 0.0027"
+      },
+      {
+       "text": "−0.0020; −0.0019"
+      },
+      {
+       "text": "−0.0042; −0.0046"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the quick call",
+     "sub": "the defects found (Dice)",
+     "cells": [
+      {
+       "text": "0.9515"
+      },
+      {
+       "text": "0.9510"
+      },
+      {
+       "text": "0.9401"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "the quick call",
+     "sub": "the repaired surface, mm",
+     "cells": [
+      {
+       "text": "0.0085"
+      },
+      {
+       "text": "0.0084"
+      },
+      {
+       "text": "0.0101"
+      }
+     ],
+     "verdict": "within-variability"
+    }
+   ],
+   "note": "Averages over both hemispheres of six heads, three runs of the clean room each. The rule and its limits were written down before the clean room existed ([the specification](repo:specs/freesurfer-mris-sphere.md), §6.3). *What comes after* is FreeSurfer's own next programs, run on the clean room's spheres."
+  },
+  {
+   "id": "band",
+   "title": "Variability, the original against itself: FreeSurfer mris_sphere 8.2.0 on twelve hemispheres",
+   "columns": [
+    {
+     "label": "Hemisphere"
+    },
+    {
+     "label": "Folded faces of the recorded sphere",
+     "num": true
+    },
+    {
+     "label": "Its distance error, %",
+     "num": true
+    },
+    {
+     "label": "Full call: mm between runs with other seeds",
+     "num": true
+    },
+    {
+     "label": "Quick call: mm when the input's last bits change",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "an adult, 3 T; left",
+     "cells": [
+      {
+       "v": 43,
+       "fmt": "count"
+      },
+      {
+       "v": 19.2576,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.9597421,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.5000184999999999,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "an adult, 3 T; right",
+     "cells": [
+      {
+       "v": 28,
+       "fmt": "count"
+      },
+      {
+       "v": 18.7424,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.3902605000000001,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.3584975,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "a child of three and a half years; left",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 18.9508,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.3006309,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.7320102000000002,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "a child of three and a half years; right",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 20.8507,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.6313315,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.54420766,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "an adult, 1.5 T; left",
+     "cells": [
+      {
+       "v": 74,
+       "fmt": "count"
+      },
+      {
+       "v": 19.3485,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.1980583,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.2283759,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "an adult, 1.5 T; right",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 19.5248,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.0192172000000002,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.9891606999999999,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "an adult, still; left",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 24.2136,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.475649,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.30138410000000004,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "an adult, still; right",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 23.5264,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.1975788,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.3080708,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "an adult with a glioma; left",
+     "cells": [
+      {
+       "v": 24,
+       "fmt": "count"
+      },
+      {
+       "v": 20.2973,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.1598448000000001,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.30474940000000006,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "an adult with a glioma; right",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 18.456,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.7132636,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.22151839999999998,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "an adult, 7 T; left",
+     "cells": [
+      {
+       "v": 7,
+       "fmt": "count"
+      },
+      {
+       "v": 20.6318,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.2642830000000003,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.16448652,
+       "fmt": "sig"
+      }
+     ]
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "an adult, 7 T; right",
+     "cells": [
+      {
+       "v": 0,
+       "fmt": "count"
+      },
+      {
+       "v": 22.1657,
+       "fmt": "sig"
+      },
+      {
+       "v": 1.6944569999999999,
+       "fmt": "sig"
+      },
+      {
+       "v": 0.2984439,
+       "fmt": "sig"
+      }
+     ]
+    }
+   ],
+   "note": "Averages over the vertices and over the pairs of FreeSurfer's five runs of each call on each hemisphere, along the sphere (radius 100 mm), after the best rotation. From [`band.json`](repo:validation/investigations/freesurfer-mris-sphere-compare/README.md)."
+  }
+ ],
+ "examples": [
+  {
+   "id": "full-ds000005",
+   "title": "recon-all's full call: the left hemisphere of ds000005 unfolded onto a sphere",
+   "summary": "Every person's cortex folds differently. To compare people, recon-all lays each hemisphere out on a sphere, keeping the distances between neighbouring points as well as a sphere can; the next program then turns and stretches that sphere until its folds match the average brain's. The program starts from random directions, so another seed gives another sphere, as good as the first: that is the measure for the clean room.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 60 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_sphere -seed 1234 lh.inflated lh.sphere`"
+    },
+    {
+     "label": "FreeSurfer's sphere",
+     "text": "43 folded faces of 246,004; distance error 19.3 %, area error 0.34"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer mris_sphere 8.2.0 (4 threads) 392; replica, fix (4 threads) 81; replica, reproduce (4 threads) 72; clean room, fix (4 threads) 9; clean room, fix (1 thread) 20. FreeSurfer's is recon-all's own run; the ports ran beside other work (load 42): a first estimate"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "own",
+      "label": "Its sphere",
+      "own": true
+     },
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "7491fcdc10349b7b5e0859a8.bin",
+      "dtype": "f4",
+      "bytes": 1145086
+     }
+    ],
+    "paints": [
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 8.859574317932129,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "the sulcal depth recon-all measured, valleys dark",
+      "blob": "0d009e1017c556aa60392642.bin",
+      "dtype": "f4",
+      "bytes": 407898
+     },
+     {
+      "id": "area",
+      "label": "Area change",
+      "range": 2.0,
+      "palette": "diverging",
+      "unit": "",
+      "note": "log2 of a vertex's area on the sphere over its area on the folded surface: blue where the sphere shrinks it, apricot where it enlarges it, by up to 4 times",
+      "own": true
+     },
+     {
+      "id": "folded",
+      "label": "Folded faces",
+      "range": 1.0,
+      "palette": "sequential",
+      "unit": "",
+      "note": "the faces that point inwards, the unfolding's faults, with the four rings of vertices around them, paler",
+      "own": true
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "position",
+     "label": "coordinates (mm)",
+     "unit": "mm",
+     "windows": []
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: inflated",
+     "sub": "the hemisphere's surface, inflated; the program unfolds it onto a sphere",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_sphere 8.2.0",
+     "sub": "recon-all's own run",
+     "arrays": {
+      "position": {
+       "blob": "81123dcf4eaa357c45c26822.bin",
+       "dtype": "f4",
+       "bytes": 1158040
+      },
+      "area": {
+       "blob": "83447de530ec2f23288139b7.bin",
+       "dtype": "f4",
+       "bytes": 405505
+      },
+      "folded": {
+       "blob": "8a88bb13212088f72b4c2ea7.bin",
+       "dtype": "f4",
+       "bytes": 1097
+      }
+     }
+    },
+    {
+     "id": "fs-s1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_sphere 8.2.0",
+     "sub": "seed 1 in place of 1234",
+     "arrays": {
+      "position": {
+       "blob": "8a24819dc3603531fe36eb1c.bin",
+       "dtype": "f4",
+       "bytes": 1158290
+      },
+      "area": {
+       "blob": "71a6343055e3ab2eca7c6eb2.bin",
+       "dtype": "f4",
+       "bytes": 405817
+      },
+      "folded": {
+       "blob": "c120319c9f1acd0de96e10f6.bin",
+       "dtype": "f4",
+       "bytes": 944
+      }
+     }
+    },
+    {
+     "id": "fs-s2",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_sphere 8.2.0",
+     "sub": "seed 2 in place of 1234",
+     "arrays": {
+      "position": {
+       "blob": "c1716647702eb8619e0c5830.bin",
+       "dtype": "f4",
+       "bytes": 1158163
+      },
+      "area": {
+       "blob": "9fd834daae95bd9aeb8b8451.bin",
+       "dtype": "f4",
+       "bytes": 406105
+      },
+      "folded": {
+       "blob": "9358d157ad6905ed4f38a72b.bin",
+       "dtype": "f4",
+       "bytes": 824
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      },
+      "folded": {
+       "same": "fs:folded",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      },
+      "folded": {
+       "same": "fs:folded",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "blob": "8899fd711ec25161b2feecfb.bin",
+       "dtype": "f4",
+       "bytes": 1158342
+      },
+      "area": {
+       "blob": "c49725f823b0d8d4a3686518.bin",
+       "dtype": "f4",
+       "bytes": 405908
+      },
+      "folded": {
+       "blob": "67cc65833dfed5f2183cd7ff.bin",
+       "dtype": "f4",
+       "bytes": 711
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "clean-fix:position",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "clean-fix:area",
+       "dtype": "f4"
+      },
+      "folded": {
+       "same": "clean-fix:folded",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_sphere 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 15.389734268188477,
+       "b_at": 15.389734268188477,
+       "rms": 0.0,
+       "range": 199.99983978271484,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "map": {
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 0,
+      "scale": 0.0
+     },
+     "verdict": "bit-identical",
+     "reason": "Every coordinate of every vertex, and the same faces."
+    },
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_sphere 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 15.389734268188477,
+       "b_at": 15.389734268188477,
+       "rms": 0.0,
+       "range": 199.99983978271484,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "map": {
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 0,
+      "scale": 0.0
+     },
+     "verdict": "bit-identical",
+     "reason": "Every coordinate of every vertex, and the same faces."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_sphere 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 369012,
+       "differ": 369012,
+       "share": 1.0,
+       "max_abs": 3.5935845375061035,
+       "at": [
+        47181
+       ],
+       "a_at": -4.895659923553467,
+       "b_at": -8.48924446105957,
+       "rms": 1.221986725316299,
+       "range": 199.99983978271484,
+       "max_rel_range": 0.017967937081401014,
+       "one_minus_ncc": 0.00022137406689864858
+      }
+     },
+     "map": {
+      "blob": "d85b47ce616ae2a58e987def.bin",
+      "dtype": "f4",
+      "bytes": 378071,
+      "mean": 0.7985025589719705,
+      "p95": 1.3733422517776488,
+      "max": 2.9465112686157227,
+      "at": 3776,
+      "scale": 2.096729278564453
+     },
+     "verdict": "within-variability",
+     "reason": "Another sphere, as good a one: 0.80 mm from FreeSurfer's on average, where FreeSurfer's own other runs lie 0.80 and 1.17 mm away. The clean room draws its own random numbers and takes its own way down; it is judged over 72 runs, not on one (below)."
+    },
+    {
+     "id": "clean-1-clean-fix",
+     "a": "clean-1",
+     "b": "clean-fix",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 16.631698608398438,
+       "b_at": 16.631698608398438,
+       "rms": 0.0,
+       "range": 199.9980926513672,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "map": {
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 0,
+      "scale": 0.0
+     },
+     "verdict": "bit-identical",
+     "reason": "The same sphere on 1 and on 4 threads, every coordinate."
+    },
+    {
+     "id": "fs-s1-fs",
+     "a": "fs-s1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_sphere 8.2.0: seed 1 in place of 1234 − recon-all's run",
+     "role_label": "the original against itself: another seed",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 369012,
+       "differ": 369011,
+       "share": 0.9999972900610278,
+       "max_abs": 2.7811670303344727,
+       "at": [
+        4463
+       ],
+       "a_at": -12.306453704833984,
+       "b_at": -9.525286674499512,
+       "rms": 0.6989710229568775,
+       "range": 199.99983978271484,
+       "max_rel_range": 0.013905846291457066,
+       "one_minus_ncc": 6.637592018097572e-05
+      }
+     },
+     "map": {
+      "blob": "230048586f5432f0cf32da90.bin",
+      "dtype": "f4",
+      "bytes": 380371,
+      "mean": 0.7971109795711204,
+      "p95": 1.5938323676586148,
+      "max": 3.5997636318206787,
+      "at": 84000,
+      "scale": 2.096729278564453
+     },
+     "verdict": null,
+     "reason": "The yardstick: how far FreeSurfer's own answer moves when only the seed of its random numbers changes: 0.80 mm on average."
+    },
+    {
+     "id": "fs-s2-fs",
+     "a": "fs-s2",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_sphere 8.2.0: seed 2 in place of 1234 − recon-all's run",
+     "role_label": "the original against itself: another seed",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 369012,
+       "differ": 369012,
+       "share": 1.0,
+       "max_abs": 3.0628509521484375,
+       "at": [
+        15443
+       ],
+       "a_at": -13.436131477355957,
+       "b_at": -10.37328052520752,
+       "rms": 0.7665759762059833,
+       "range": 199.99983978271484,
+       "max_rel_range": 0.015314267028793625,
+       "one_minus_ncc": 7.004743779433186e-05
+      }
+     },
+     "map": {
+      "blob": "3af81c77ab8c3e3b02aa010f.bin",
+      "dtype": "f4",
+      "bytes": 369287,
+      "mean": 1.1684072756640267,
+      "p95": 1.8322990298271176,
+      "max": 3.700932502746582,
+      "at": 84000,
+      "scale": 2.096729278564453
+     },
+     "verdict": null,
+     "reason": "The yardstick: how far FreeSurfer's own answer moves when only the seed of its random numbers changes: 1.17 mm on average."
+    }
+   ],
+   "default": {
+    "output": "position",
+    "shape": "own",
+    "paint": "folds",
+    "side": "lateral",
+    "vertex": 63799,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "clean-fix-fs",
+     "fs-s1-fs",
+     "fs-s2-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "03f599cd36bfe3ec43f7ad7a.webp",
+     "fs": "b279595d8a8fe025c5d3cd67.webp",
+     "replica-fix": "b279595d8a8fe025c5d3cd67.webp",
+     "clean-fix": "44561160390a7c6f8bfeeeb9.webp"
+    },
+    "diffs": {
+     "clean-fix-fs": "b0f4842b1afa10e0b249be09.webp",
+     "fs-s1-fs": "4b7d639ea096b6a01c76b34e.webp",
+     "fs-s2-fs": "e8d3c08f4de49ef0510c7e60.webp"
+    },
+    "ranges": {
+     "clean-fix-fs": 2.096729278564453,
+     "fs-s1-fs": 2.096729278564453,
+     "fs-s2-fs": 2.096729278564453
+    },
+    "caption": "The left hemisphere from its outer side; the spheres painted with the folds of the cortex, valleys dark; the maps show how far apart two spheres put each vertex."
+   },
+   "chain": null,
+   "tables": [
+    {
+     "id": "full-ds000005-quality",
+     "title": "Each sphere by itself, both ports against the original: FreeSurfer mris_sphere 8.2.0",
+     "columns": [
+      {
+       "label": "Sphere"
+      },
+      {
+       "label": "Folded faces",
+       "num": true
+      },
+      {
+       "label": "Distance error, %",
+       "num": true
+      },
+      {
+       "label": "Area error",
+       "num": true
+      },
+      {
+       "label": "mm from FreeSurfer's recorded sphere, average",
+       "num": true
+      }
+     ],
+     "rows": [
+      {
+       "head": "FreeSurfer mris_sphere 8.2.0",
+       "sub": "recon-all's own run",
+       "cells": [
+        {
+         "v": 43,
+         "fmt": "count"
+        },
+        {
+         "v": 19.257599227244267,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.3363430735936729,
+         "fmt": "sig"
+        },
+        {
+         "text": "–"
+        }
+       ]
+      },
+      {
+       "head": "FreeSurfer mris_sphere 8.2.0",
+       "sub": "seed 1 in place of 1234",
+       "cells": [
+        {
+         "v": 41,
+         "fmt": "count"
+        },
+        {
+         "v": 19.290285875469195,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.3385955447450915,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.7971109795711204,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "FreeSurfer mris_sphere 8.2.0",
+       "sub": "seed 2 in place of 1234",
+       "cells": [
+        {
+         "v": 43,
+         "fmt": "count"
+        },
+        {
+         "v": 19.268000950561763,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.3370135852057076,
+         "fmt": "sig"
+        },
+        {
+         "v": 1.1684072756640267,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "replica",
+       "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+       "cells": [
+        {
+         "v": 43,
+         "fmt": "count"
+        },
+        {
+         "v": 19.257599227244267,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.3363430735936729,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.0,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "replica",
+       "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+       "cells": [
+        {
+         "v": 43,
+         "fmt": "count"
+        },
+        {
+         "v": 19.257599227244267,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.3363430735936729,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.0,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "clean room",
+       "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+       "cells": [
+        {
+         "v": 1,
+         "fmt": "count"
+        },
+        {
+         "v": 19.3414322094047,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.34128875361301003,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.7985025589719705,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "clean room",
+       "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+       "cells": [
+        {
+         "v": 1,
+         "fmt": "count"
+        },
+        {
+         "v": 19.3414322094047,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.34128875361301003,
+         "fmt": "sig"
+        },
+        {
+         "text": "–"
+        }
+       ]
+      }
+     ],
+     "note": "Folded faces: those that point inwards. Distance error: how much the distances between vertices up to seven edges apart change from the folded surface to the sphere (370,000 pairs, the same for every sphere), as a share of those distances; no sphere can keep them all. Area error: the average of |log2| of each face's change of area. The measures are the specification's ([its open tool](repo:validation/investigations/freesurfer-mris-sphere-compare/README.md))."
+    }
+   ],
+   "metrics_note": "Δ is A − B in millimetres, over the 369,012 coordinates (x, y, z of every vertex) as the files store them, on a sphere of radius 100 mm. Two spheres may also differ by a turn of the whole sphere, which the next program undoes; so the maps and the first three columns give the distance along the sphere after the best rotation, and the last two compare the files' numbers as they stand.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/sphere (sha256 9bea75770618b08a…); fs-s1/sphere (sha256 d9c69d8d0dd49b8a…); fs-s2/sphere (sha256 6270b3b5ea2f33ab…); inflated (sha256 7eff39b02a7fa31d…); smoothwm (sha256 7eb152b2420f0c76…); sulc (sha256 45383b3633960ae0…)",
+    "Runs: figures cache entry `freesurfer-mris-sphere/full-ds000005-sub-01-lh`, computed 2026-12-24T20:30:42+00:00 with larmorx `e71550a19554`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
+    "FreeSurfer's other runs: kept from the specification's comparison (`oracles/inputs/fs-sphere-compare/ds000005-sub-01`), made with `validation/investigations/freesurfer-mris-sphere-compare/sphere.py`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-s1",
+     "fs-s2",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean-1"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: thread counts",
+      [
+       "clean-1-clean-fix"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-s1-fs",
+       "fs-s2-fs"
+      ]
+     ]
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-1-clean-fix",
+     "fs-s1-fs",
+     "fs-s2-fs"
+    ]
+   },
+   "shows": {
+    "text": "The replica gives FreeSurfer's sphere, every coordinate of every vertex. The clean room finds a sphere of its own, 0.80 mm from FreeSurfer's on average; FreeSurfer's own runs with another seed lie 0.80 and 1.17 mm from it. Neighbouring vertices are about 1 mm apart.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "within-variability"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "quick-ds000005",
+   "title": "recon-all's quick call: the same hemisphere before its holes are repaired",
+   "summary": "Earlier in recon-all the surface still has holes and handles, places where the white matter was cut wrongly. The quick call lays that surface out roughly; faces that stay folded on this sphere show the next program where the holes are. Paint the spheres with *Folded faces* to see them, and draw them on the inflated surface to see where on the cortex they lie.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 119,308 vertices and 238,644 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 35 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_sphere -q -p 6 -a 128 -seed 1234 lh.inflated.nofix lh.qsphere.nofix`"
+    },
+    {
+     "label": "FreeSurfer's sphere",
+     "text": "2,043 folded faces of 238,644; distance error 29.9 %, area error 0.82"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer mris_sphere 8.2.0 (4 threads) 54; replica, fix (4 threads) 43; replica, reproduce (4 threads) 41; clean room, fix (4 threads) 3; clean room, fix (1 thread) 5. FreeSurfer's is recon-all's own run; the ports ran beside other work (load 46): a first estimate"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 119308,
+    "faces": 238644,
+    "mesh": {
+     "blob": "84afadd6c32027b7088f7529.bin",
+     "dtype": "i4",
+     "bytes": 498880,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "own",
+      "label": "Its sphere",
+      "own": true
+     },
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "51006c74020913b9d7635115.bin",
+      "dtype": "f4",
+      "bytes": 1100890
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "629ea00e81dcc26c3cf9348f.bin",
+      "dtype": "f4",
+      "bytes": 1086877
+     }
+    ],
+    "paints": [
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.06603939831256866,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex lies below its neighbours, computed here from the folded surface, valleys dark",
+      "blob": "db6fd87a584666a5c9976ca8.bin",
+      "dtype": "f4",
+      "bytes": 391828
+     },
+     {
+      "id": "area",
+      "label": "Area change",
+      "range": 2.0,
+      "palette": "diverging",
+      "unit": "",
+      "note": "log2 of a vertex's area on the sphere over its area on the folded surface: blue where the sphere shrinks it, apricot where it enlarges it, by up to 4 times",
+      "own": true
+     },
+     {
+      "id": "folded",
+      "label": "Folded faces",
+      "range": 1.0,
+      "palette": "sequential",
+      "unit": "",
+      "note": "the faces that point inwards, the unfolding's faults, with the four rings of vertices around them, paler",
+      "own": true
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "position",
+     "label": "coordinates (mm)",
+     "unit": "mm",
+     "windows": []
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: inflated.nofix",
+     "sub": "the hemisphere's surface, inflated; the program unfolds it onto a sphere",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_sphere 8.2.0",
+     "sub": "recon-all's own run",
+     "arrays": {
+      "position": {
+       "blob": "e941c43902ea8b9855864f98.bin",
+       "dtype": "f4",
+       "bytes": 1096304
+      },
+      "area": {
+       "blob": "aa1e5c11da96cd086d753cce.bin",
+       "dtype": "f4",
+       "bytes": 388580
+      },
+      "folded": {
+       "blob": "888a264eeb8d9a20b5d9ce18.bin",
+       "dtype": "f4",
+       "bytes": 9045
+      }
+     }
+    },
+    {
+     "id": "fs-e1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_sphere 8.2.0",
+     "sub": "the last bit of 1 % of the input's vertices changed",
+     "arrays": {
+      "position": {
+       "blob": "2ec889b9065fc4822ccaf938.bin",
+       "dtype": "f4",
+       "bytes": 1096539
+      },
+      "area": {
+       "blob": "4d15679dd56dfaf06c62e8e7.bin",
+       "dtype": "f4",
+       "bytes": 388203
+      },
+      "folded": {
+       "blob": "713c412efa2103fa19364575.bin",
+       "dtype": "f4",
+       "bytes": 8493
+      }
+     }
+    },
+    {
+     "id": "fs-e2",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_sphere 8.2.0",
+     "sub": "the last bit of another 1 % changed",
+     "arrays": {
+      "position": {
+       "blob": "fc8cd26afe10de3b0e7ef6bd.bin",
+       "dtype": "f4",
+       "bytes": 1096456
+      },
+      "area": {
+       "blob": "85c7cddb3143515348a49e0b.bin",
+       "dtype": "f4",
+       "bytes": 389046
+      },
+      "folded": {
+       "blob": "9b48cc79963f22815e037bc7.bin",
+       "dtype": "f4",
+       "bytes": 8418
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      },
+      "folded": {
+       "same": "fs:folded",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      },
+      "folded": {
+       "same": "fs:folded",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "blob": "a3d62472bbd30fbe6c5c8efd.bin",
+       "dtype": "f4",
+       "bytes": 1096572
+      },
+      "area": {
+       "blob": "ed7521d546783171ef6f89c0.bin",
+       "dtype": "f4",
+       "bytes": 388609
+      },
+      "folded": {
+       "blob": "359de2c391356e886d8188e0.bin",
+       "dtype": "f4",
+       "bytes": 9482
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "clean-fix:position",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "clean-fix:area",
+       "dtype": "f4"
+      },
+      "folded": {
+       "same": "clean-fix:folded",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_sphere 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 20.507688522338867,
+       "b_at": 20.507688522338867,
+       "rms": 0.0,
+       "range": 199.99919891357422,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "map": {
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 0,
+      "scale": 0.0
+     },
+     "verdict": "bit-identical",
+     "reason": "Every coordinate of every vertex, and the same faces."
+    },
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_sphere 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 20.507688522338867,
+       "b_at": 20.507688522338867,
+       "rms": 0.0,
+       "range": 199.99919891357422,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "map": {
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 0,
+      "scale": 0.0
+     },
+     "verdict": "bit-identical",
+     "reason": "Every coordinate of every vertex, and the same faces."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_sphere 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 357924,
+       "differ": 357917,
+       "share": 0.9999804427755613,
+       "max_abs": 3.1612091064453125,
+       "at": [
+        276291
+       ],
+       "a_at": 58.51811599731445,
+       "b_at": 55.35690689086914,
+       "rms": 0.2737352857537615,
+       "range": 199.99919891357422,
+       "max_rel_range": 0.015806108842522752,
+       "one_minus_ncc": 1.1343974388201643e-05
+      }
+     },
+     "map": {
+      "blob": "655e8645d5ce527d97c389ff.bin",
+      "dtype": "f4",
+      "bytes": 373393,
+      "mean": 0.3457051306220703,
+      "p95": 0.8971440911293028,
+      "max": 4.15299654006958,
+      "at": 92097,
+      "scale": 2.8101425170898438
+     },
+     "verdict": "within-variability",
+     "reason": "Another sphere, as good a one: 0.35 mm from FreeSurfer's on average, where FreeSurfer's own other runs lie 0.64 and 0.60 mm away. The clean room draws its own random numbers and takes its own way down; it is judged over 72 runs, not on one (below)."
+    },
+    {
+     "id": "clean-1-clean-fix",
+     "a": "clean-1",
+     "b": "clean-fix",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 20.268409729003906,
+       "b_at": 20.268409729003906,
+       "rms": 0.0,
+       "range": 199.9991912841797,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "map": {
+      "mean": 0.0,
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 0,
+      "scale": 0.0
+     },
+     "verdict": "bit-identical",
+     "reason": "The same sphere on 1 and on 4 threads, every coordinate."
+    },
+    {
+     "id": "fs-e1-fs",
+     "a": "fs-e1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_sphere 8.2.0: the last bit of 1 % of the input's vertices changed − recon-all's run",
+     "role_label": "the original against itself: the input's last bits",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 357924,
+       "differ": 357919,
+       "share": 0.9999860305539724,
+       "max_abs": 5.504541397094727,
+       "at": [
+        189985
+       ],
+       "a_at": -26.67920684814453,
+       "b_at": -21.174665451049805,
+       "rms": 0.5028359418963256,
+       "range": 199.99919891357422,
+       "max_rel_range": 0.027522817226250027,
+       "one_minus_ncc": 3.7742221348875554e-05
+      }
+     },
+     "map": {
+      "blob": "1a1d40df427094689d22d26c.bin",
+      "dtype": "f4",
+      "bytes": 372471,
+      "mean": 0.637759914448128,
+      "p95": 1.9494636952877036,
+      "max": 5.678417205810547,
+      "at": 63328,
+      "scale": 2.8101425170898438
+     },
+     "verdict": null,
+     "reason": "The yardstick: how far FreeSurfer's own answer moves when only the last bits of the input change: 0.64 mm on average."
+    },
+    {
+     "id": "fs-e2-fs",
+     "a": "fs-e2",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_sphere 8.2.0: the last bit of another 1 % changed − recon-all's run",
+     "role_label": "the original against itself: the input's last bits",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 357924,
+       "differ": 357922,
+       "share": 0.9999944122215889,
+       "max_abs": 2.718128204345703,
+       "at": [
+        286268
+       ],
+       "a_at": -56.74846267700195,
+       "b_at": -54.03033447265625,
+       "rms": 0.41227527229098493,
+       "range": 199.99919891357422,
+       "max_rel_range": 0.013590695458336759,
+       "one_minus_ncc": 2.5478480836864407e-05
+      }
+     },
+     "map": {
+      "blob": "a1f1244c56f775cb888c0a91.bin",
+      "dtype": "f4",
+      "bytes": 370169,
+      "mean": 0.6047842157597659,
+      "p95": 1.3021632134914396,
+      "max": 3.4368784427642822,
+      "at": 102401,
+      "scale": 2.8101425170898438
+     },
+     "verdict": null,
+     "reason": "The yardstick: how far FreeSurfer's own answer moves when only the last bits of the input change: 0.60 mm on average."
+    }
+   ],
+   "default": {
+    "output": "position",
+    "shape": "own",
+    "paint": "folds",
+    "side": "lateral",
+    "vertex": 74108,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "clean-fix-fs",
+     "fs-e1-fs",
+     "fs-e2-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "408d561aeb9e6b5175215666.webp",
+     "fs": "21a1c75033172c567d86f1bc.webp",
+     "replica-fix": "21a1c75033172c567d86f1bc.webp",
+     "clean-fix": "1b450568ac5c85755d5611b4.webp"
+    },
+    "diffs": {
+     "clean-fix-fs": "f2b940e8e72a0c5b1ea46dfd.webp",
+     "fs-e1-fs": "2f13818a06f53ec171db0561.webp",
+     "fs-e2-fs": "864881b365cc564f473fdc8c.webp"
+    },
+    "ranges": {
+     "clean-fix-fs": 2.8101425170898438,
+     "fs-e1-fs": 2.8101425170898438,
+     "fs-e2-fs": 2.8101425170898438
+    },
+    "caption": "The left hemisphere from its outer side; the spheres painted with the folds of the cortex, valleys dark; the maps show how far apart two spheres put each vertex."
+   },
+   "chain": null,
+   "tables": [
+    {
+     "id": "quick-ds000005-quality",
+     "title": "Each sphere by itself, both ports against the original: FreeSurfer mris_sphere 8.2.0",
+     "columns": [
+      {
+       "label": "Sphere"
+      },
+      {
+       "label": "Folded faces",
+       "num": true
+      },
+      {
+       "label": "Distance error, %",
+       "num": true
+      },
+      {
+       "label": "Area error",
+       "num": true
+      },
+      {
+       "label": "mm from FreeSurfer's recorded sphere, average",
+       "num": true
+      }
+     ],
+     "rows": [
+      {
+       "head": "FreeSurfer mris_sphere 8.2.0",
+       "sub": "recon-all's own run",
+       "cells": [
+        {
+         "v": 2043,
+         "fmt": "count"
+        },
+        {
+         "v": 29.883080627995106,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.8202434325113106,
+         "fmt": "sig"
+        },
+        {
+         "text": "–"
+        }
+       ]
+      },
+      {
+       "head": "FreeSurfer mris_sphere 8.2.0",
+       "sub": "the last bit of 1 % of the input's vertices changed",
+       "cells": [
+        {
+         "v": 1957,
+         "fmt": "count"
+        },
+        {
+         "v": 29.53953236172419,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.7956629315530194,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.637759914448128,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "FreeSurfer mris_sphere 8.2.0",
+       "sub": "the last bit of another 1 % changed",
+       "cells": [
+        {
+         "v": 2007,
+         "fmt": "count"
+        },
+        {
+         "v": 29.65307329946593,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.8013007594062822,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.6047842157597659,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "replica",
+       "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+       "cells": [
+        {
+         "v": 2043,
+         "fmt": "count"
+        },
+        {
+         "v": 29.883080627995106,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.8202434325113106,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.0,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "replica",
+       "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+       "cells": [
+        {
+         "v": 2043,
+         "fmt": "count"
+        },
+        {
+         "v": 29.883080627995106,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.8202434325113106,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.0,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "clean room",
+       "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+       "cells": [
+        {
+         "v": 2050,
+         "fmt": "count"
+        },
+        {
+         "v": 29.68621167700178,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.8155920929919614,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.3457051306220703,
+         "fmt": "sig"
+        }
+       ]
+      },
+      {
+       "head": "clean room",
+       "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+       "cells": [
+        {
+         "v": 2050,
+         "fmt": "count"
+        },
+        {
+         "v": 29.68621167700178,
+         "fmt": "sig"
+        },
+        {
+         "v": 0.8155920929919614,
+         "fmt": "sig"
+        },
+        {
+         "text": "–"
+        }
+       ]
+      }
+     ],
+     "note": "Folded faces: those that point inwards. Distance error: how much the distances between vertices up to seven edges apart change from the folded surface to the sphere (370,000 pairs, the same for every sphere), as a share of those distances; no sphere can keep them all. Area error: the average of |log2| of each face's change of area. The measures are the specification's ([its open tool](repo:validation/investigations/freesurfer-mris-sphere-compare/README.md))."
+    }
+   ],
+   "metrics_note": "Δ is A − B in millimetres, over the 357,924 coordinates (x, y, z of every vertex) as the files store them, on a sphere of radius 100 mm. Two spheres may also differ by a turn of the whole sphere, which the next program undoes; so the maps and the first three columns give the distance along the sphere after the best rotation, and the last two compare the files' numbers as they stand.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/qsphere.nofix (sha256 bf4c507cb8427bd4…); fs-e1/qsphere.nofix (sha256 809fae2906288443…); fs-e2/qsphere.nofix (sha256 6be7841584c63e85…); inflated.nofix (sha256 3edced7d669c54e7…); smoothwm.nofix (sha256 c2b32d223d2eaa0c…)",
+    "Runs: figures cache entry `freesurfer-mris-sphere/quick-ds000005-sub-01-lh`, computed 2026-12-24T20:27:36+00:00 with larmorx `e71550a19554`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
+    "FreeSurfer's other runs: kept from the specification's comparison (`oracles/inputs/fs-sphere-compare/ds000005-sub-01`), made with `validation/investigations/freesurfer-mris-sphere-compare/sphere.py`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-e1",
+     "fs-e2",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean-1"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: thread counts",
+      [
+       "clean-1-clean-fix"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-e1-fs",
+       "fs-e2-fs"
+      ]
+     ]
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-1-clean-fix",
+     "fs-e1-fs",
+     "fs-e2-fs"
+    ]
+   },
+   "shows": {
+    "text": "The replica gives FreeSurfer's sphere, every coordinate. The clean room's lies 0.35 mm from it on average; FreeSurfer's own answer moves 0.64 and 0.60 mm when the last bit of 1 % of the input's vertices changes.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "within-variability"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  }
+ ],
+ "speed": null,
+ "presentation": "writing-guide",
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds005454",
+  "openneuro-ds000228",
+  "openneuro-ds004173",
+  "openneuro-ds000256",
+  "openneuro-ds002422",
+  "openneuro-ds005003"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}

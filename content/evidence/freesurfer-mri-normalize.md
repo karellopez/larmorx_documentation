@@ -5,8 +5,8 @@ lede: >-
   `mri_normalize` gives a head one brightness: after it, white matter is 110 everywhere, whatever the
   scanner's shading was. recon-all runs it twice for every person, and places the cortex's surfaces on
   its result. Both ports, the replica (`larmorx-freesurfer`) and the clean room (`larmorx`), give the
-  images FreeSurfer 8.2.0 wrote in its own runs of recon-all, every byte of every voxel, on every
-  recorded head.
+  images FreeSurfer 8.2.0 wrote in its own runs of recon-all, every voxel, on every head compared: the
+  replica in all 27 calls of 13 runs, the clean room in the 24 it can run so far.
 description: >-
   How LARMORX's two ports of FreeSurfer's mri_normalize, a replica and a clean room, compare with
   FreeSurfer 8.2.0: recon-all's calls on an adult, a child, a brain with a glioma and a T2-weighted scan,
@@ -62,7 +62,7 @@ The question for both ports is the same: do they give FreeSurfer's exit status, 
 
 - **Bit-identical**: FreeSurfer's files, lines and exit status, every one.
 - **Rejected by both**: a call that cannot work. FreeSurfer stops with a message, and the port stops with the same.
-- **Expected divergence**: FreeSurfer reads memory it does not own, or crashes, so its answer is not one to compare. The replica names the defect.
+- **Expected divergence**, 41 of the replica's cases, all made-up volumes: in 35, FreeSurfer's files and exit status are the same, and one line it prints holds a number read from memory it does not own; in 6, FreeSurfer crashes. The replica names the defect.
 
 A case of the clean room's record is a group of command lines, up to several hundred, and counts as identical only when every line of the group is.
 
