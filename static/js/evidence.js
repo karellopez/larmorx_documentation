@@ -22,7 +22,7 @@
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
-  var EV = window.LX_EVIDENCE = { docs: {}, viewers: [] };
+  var EV = window.LX_EVIDENCE = window.LX_EVIDENCE || { docs: {}, viewers: [] };
 
   /* ------------------------------------------------------------------ util */
   function el(tag, attrs, kids) {
@@ -68,7 +68,7 @@
     var expo = Math.abs(v) < 1e-3 || Math.abs(v) >= 1e7;
     for (var p = 1; p <= max; p++) {
       var s = expo ? v.toExponential(p - 1) : v.toPrecision(p);
-      if (same(parseFloat(s))) return tidy(s);
+      if (same(parseFloat(s))) return tidy(!expo && s.indexOf('e') >= 0 ? String(v) : s); // 30, not 3e1
     }
     return tidy(expo ? v.toExponential(max - 1) : v.toPrecision(max));
   }
@@ -688,7 +688,8 @@
   };
   Viewer.prototype.diffRange = function (ids) {
     var o = this.s.output, self = this, m = 0;
-    ids.forEach(function (id) { var d = self.ex.diffById[id].display; if (d && d[o]) m = Math.max(m, d[o].max_abs); });
+    // a comparison may state its own range (what a program changed: a few voxels change far more)
+    ids.forEach(function (id) { var x = self.ex.diffById[id], d = x.display; if (d && d[o]) m = Math.max(m, x.range && x.range[o] || d[o].max_abs); });
     return m;
   };
   Viewer.prototype.diffImg = function (did, range) {
@@ -819,7 +820,7 @@
     this.colorbar.appendChild(el('span', { class: 'ev-cb-l', text: MINUS + sig(r) }));
     this.colorbar.appendChild(el('span', { class: 'ev-cb-bar', style: 'background:' + grad }));
     this.colorbar.appendChild(el('span', { class: 'ev-cb-r', text: '+' + sig(r) + unit }));
-    this.colorbar.appendChild(el('span', { class: 'ev-cb-note', text: 'Differences, A − B, on one symmetric scale: ± the largest |Δ| of the shown differences inside the displayed brain' + (s.scale === 'log' ? '; log scale over six decades below it' : '') + '. Any non-zero difference is tinted; zero is the paper.' }));
+    this.colorbar.appendChild(el('span', { class: 'ev-cb-note', text: 'Differences, A − B, on one symmetric scale: ± ' + (shown.some(function (d) { var x = self.ex.diffById[d]; return x.range && x.range[o]; }) ? 'the size that 99.5 % of the changed voxels stay within' : 'the largest |Δ| of the shown differences inside the displayed brain') + (s.scale === 'log' ? '; log scale over six decades below it' : '') + '. Any non-zero difference is tinted; zero is the paper.' }));
   };
 
   /* The crosshair's voxel: its coordinates and the exact value of every panel there. */
@@ -1190,6 +1191,7 @@
   EV.checkViewers = function () {
     var out = [];
     return Promise.all(EV.viewers.map(function (vw) {
+      if (vw.check) return vw.check().then(function (rows) { rows.forEach(function (x) { out.push(x); }); });
       var ex = vw.ex;
       return Promise.all(ex.diffs.map(function (x) {
         return Promise.all(Object.keys(x.display || {}).map(function (o) {
@@ -1207,13 +1209,19 @@
     })).then(function () { return out; });
   };
 
+  /* What the surface viewer shares with this one. */
+  EV.kit = { el: el, clamp: clamp, sig: sig, count: count, f32: f32, segmented: segmented, field: field, pmark: pmark, pal: pal, mix: mix, reduced: reduced,
+    Store: Store, PORTS: PORTS, shownPanels: shownPanels, shownDiffs: shownDiffs, MINUS: MINUS };
+
   /* ================================================================ start */
   function start() {
     doc.querySelectorAll('.ev-example').forEach(function (sec) {
       var go = function () {
         loadDoc(sec.getAttribute('data-ev-src')).then(function (d) {
           var ex = d.examples.filter(function (e) { return e.id === sec.getAttribute('data-ev-example'); })[0];
-          EV.viewers.push(new Viewer(sec, d, ex, sec.getAttribute('data-ev-blobs')));
+          // an example on a surface has its own viewer (static/js/surface.js)
+          var V = ex.surface ? EV.SurfaceViewer : Viewer;
+          EV.viewers.push(new V(sec, d, ex, sec.getAttribute('data-ev-blobs')));
         }).catch(function (e) { sec.classList.add('ev-failed'); console.error(e); });
       };
       if ('IntersectionObserver' in window) {

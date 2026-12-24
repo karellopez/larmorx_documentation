@@ -280,12 +280,14 @@ class Evidence:
                 else '<p class="ev-identical"><b>Bit-identical</b><span>'
                 + self.num(tool, ptr("examples", k, "diffs", j, "metrics", out, "voxels"), fmt_count(m["voxels"]))
                 + " of " + self.num(tool, ptr("examples", k, "diffs", j, "metrics", out, "voxels"), fmt_count(m["voxels"]))
-                + " voxels equal</span></p>"
+                + (" coordinates equal</span></p>" if ex.get("surface") else " voxels equal</span></p>")
             )
             rng = poster.get("ranges", {}).get(did)
             scale = ""
             if rng and not m["identical"]:
-                scale = f'<span class="ev-sub ev-range">scale ±{esc(fmt_sig(rng))}</span>'
+                # a surface example's map is a distance: from 0, in millimetres
+                shown = f"scale 0 to {fmt_sig(rng)} mm" if ex.get("surface") else f"scale ±{fmt_sig(rng)}"
+                scale = f'<span class="ev-sub ev-range">{esc(shown)}</span>'
             port = f' port-{esc(dd["port"])}' if ported else ""
             cells.append(
                 f'<figure class="ev-panel ev-diff kind-{esc(dd["kind"])}{port}" data-diff="{esc(did)}">'
@@ -321,7 +323,7 @@ class Evidence:
                 f'<ul class="ev-shows-v">{items}</ul></div>'
             )
         html_ = (
-            f'<section class="ev-example{" ev-ported" if ported else ""}" id="example-{esc(ex_id)}" data-ev-tool="{esc(tool)}" '
+            f'<section class="ev-example{" ev-ported" if ported else ""}{" ev-surface" if ex.get("surface") else ""}" id="example-{esc(ex_id)}" data-ev-tool="{esc(tool)}" '
             f'data-ev-example="{esc(ex_id)}" data-ev-src="{src}" data-ev-blobs="{blobs}">'
             f'<div class="ev-head"><p class="kicker">Worked example</p>'
             f'<p class="ev-title">{esc(ex["title"])}</p>'
@@ -394,12 +396,19 @@ class Evidence:
         outputs = ex["outputs"]
         multi = len(outputs) > 1
         ncol = 6 if multi else 5
+        surface = bool(ex.get("surface"))  # a mesh: how far apart its vertices lie
         head = (
             "<tr><th scope=col class=cmph>Comparison (A − B), verdict and reason</th>"
             + ("<th scope=col>Output</th>" if multi else "")
-            + "<th scope=col class=n>max |Δ|</th><th scope=col class=n>Values that differ</th>"
-            "<th scope=col class=n>RMS of Δ</th><th scope=col class=n>max |Δ| ÷ range</th>"
-            "<th scope=col class=n>1 − NCC</th></tr>"
+            + (
+                "<th scope=col class=n>Average distance</th><th scope=col class=n>95 % within</th>"
+                "<th scope=col class=n>Largest</th><th scope=col class=n>Coordinates that differ</th>"
+                "<th scope=col class=n>max |Δ| of one</th></tr>"
+                if surface
+                else "<th scope=col class=n>max |Δ|</th><th scope=col class=n>Values that differ</th>"
+                "<th scope=col class=n>RMS of Δ</th><th scope=col class=n>max |Δ| ÷ range</th>"
+                "<th scope=col class=n>1 − NCC</th></tr>"
+            )
         )
         body = []
         ordered = ex.get("order", {}).get("groups")
@@ -470,6 +479,14 @@ class Evidence:
                         stored = self.num(tool, p("max_abs_stored"), fmt_sig(m["max_abs_stored"]))
                         max_abs += f" <small>({stored} {esc(unit)}{'' if m['max_abs_stored'] == 1 else 's'})</small>"
                     cells = [head_cell] if oi == 0 else []
+                    if surface:
+                        q = [
+                            self.num(tool, ptr("examples", k, "diffs", j, "map", key), fmt_sig(d["map"][key])) + " mm"
+                            for key in ("mean", "p95", "max")
+                        ]
+                        cells += [f"<td class=n>{x}</td>" for x in (*q, differ, max_abs + " mm")]
+                        body.append(f'<tr class="kind-{esc(d["kind"])} first">{"".join(cells)}</tr>')
+                        continue
                     if multi:
                         cells.append(f"<td class=out>{esc(o['label'])}</td>")
                     cells += [
@@ -485,7 +502,7 @@ class Evidence:
         cap = self.text(ex["metrics_note"])
         return (
             '<div class="ev-metrics"><p class="ev-metrics-title">Every comparison, computed in '
-            "float64 over every voxel of the outputs</p>"
+            f"float64 over every {'vertex' if surface else 'voxel'} of the outputs</p>"
             f'<div class="table-wrap"><table class="ev-mtable"><thead>{head}</thead>'
             f'{"".join(body)}</table></div><p class="ev-metrics-note">{cap}</p></div>'
         )
