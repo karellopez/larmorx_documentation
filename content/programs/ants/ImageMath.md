@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "f79b0b971ab5069e"
-    crates/larmorx-ants/src/cli/image_math/mod.rs: "12f9f70246eefb76"
-    crates/larmorx-cli/src/replica.rs: "6d2eca4837f63e18"
-    crates/larmorx-core/src/cli.rs: "18de4947f1758703"
-    crates/larmorx-core/src/defects.rs: "91489128983f89ef"
-    docs/api/ants-image-math.md: "ba567cd3b797a9fa"
-    python/larmorx/ants/image_math.py: "536b663d2adc7613"
-    validation/tools.toml: "eca01ec7a092320b"
+    CHANGELOG.md: "e788379678f0d071"
+    crates/larmorx-ants/src/cli/image_math/mod.rs: "f9f3cb4b0d860130"
+    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
+    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
+    docs/api/ants-image-math.md: "1edcf3ed4dca018e"
+    python/larmorx/ants/image_math.py: "50187f18532861d3"
+    validation/tools.toml: "6c6d21238099af01"
 ---
 
 ## What it does {#what-it-does}
@@ -40,11 +40,15 @@ The implemented operations (the others answer "not supported yet";
 | values and statistics | `Byte`, `WindowImage`, `SigmoidImage`, `FlattenImage`, `Finite`, `CorruptImage`, `PValueImage`, `HistogramMatch`, `NeighborhoodStats`, `CorrelationUpdate`, `PearsonCorrelation`, `CountVoxelDifference`, `MinMaxMean`, `Where`, `SetOrGetPixel` |
 | voting | `MajorityVoting`, `MostLikely`, `AverageLabels` |
 | grids and headers | `mresample`, `ExtractSlice`, `SetTimeSpacing`, `ClosestSimplifiedHeaderMatrix`, `CoordinateComponentImages`, `MakeImage`, `stack`, `stack2`, `TileImages`, `TriPlanarView`, `Project`, `Translate`, `CenterImage2inImage1`, `ReplicateImage`, `ShiftImageSlicesInTime`, `ConvertVectorToImage`, `ConvertImageToFile` |
-| time series | `nvols`, `TimeSeriesMask`, `TimeSeriesAssemble`, `TimeSeriesDisassemble`, `TimeSeriesSubset`, `TimeSeriesSimpleSubtraction`, `SplitAlternatingTimeSeries`, `AverageOverDimension`, `PCASLQuantifyCBF` |
+| time series | `nvols`, `TimeSeriesMask`, `TimeSeriesAssemble`, `TimeSeriesDisassemble`, `TimeSeriesSubset`, `TimeSeriesSimpleSubtraction`, `SplitAlternatingTimeSeries`, `AverageOverDimension`, `PCASLQuantifyCBF`, `TimeSeriesInterpolationSubtraction`, `SliceTimingCorrection` |
+| tables of a series | `TimeSeriesToMatrix`, `ComputeTimeSeriesLeverage`, `ThreeTissueConfounds`, `CompCorrAuto` |
+| perfusion and magnetization transfer | `PASL`, `pCASL`, `PASLQuantifyCBF`, `MTR` |
+| labels | `LabelStats`, `ROIStatistics`, `LabelThickness`, `LabelSurfaceArea`, `DiceAndMinDistSum`, `RemoveLabelInterfaces`, `EnumerateLabelInterfaces`, `ClusterThresholdVariate`, `STAPLE`, `CorrelationVoting`, `Check3TissueLabeling`, `PureTissueN4WeightMask` |
 
 They run in the dimensions ANTs has them for: 2, 3 and 4, but `SetOrGetPixel` and
-`AverageLabels` in 2 and 3, `TileImages` in 2, `TriPlanarView` in 3 and 4 and the time series in
-4 only. The Gaussian and morphology operations and `NeighborhoodStats` work in all of the
+`AverageLabels`, `STAPLE` and `Check3TissueLabeling` in 2 and 3, `TileImages` in 2,
+`TriPlanarView`, `PASL`, `pCASL` and `PASLQuantifyCBF` in 3 and 4, `MTR` in 3, and the time series
+and their tables in 4 only. The Gaussian and morphology operations and `NeighborhoodStats` work in all of the
 image's dimensions (a 4D image along time too).
 
 ## Command line {#command-line}
@@ -195,9 +199,9 @@ larmorx ants ImageMath 3 filled.nii.gz FillHoles mask.nii.gz 2
 | replica | <code><span class="nw">larmorx</span></code> (built in) | Apache-2.0 | validated | [ants-image-math](repo:docs/validation/ants-image-math.md) |
 
 **The replica: status `validated`** for the operations the pipelines call and `experimental` for
-those on values, votes, grids and time series (2026-12-23; the final validation phase's evidence
+those on values, votes, grids, time series, perfusion and labels (2026-12-23 and 24; the final validation phase's evidence
 is to come), against ImageMath itself (its [record](repo:docs/validation/ants-image-math.md),
-2026-12-23): 649 cases, 552 outputs compared, 546 bit-identical, 65 rejected by both alike (or
+2026-12-24): 764 cases, 612 with outputs compared, 606 bit-identical, 94 rejected by both alike (or
 that ANTs cannot run); every output has ANTs' exact header bytes, and every text file and printed
 line its exact characters. Of the 6 others, 4 are `^`, where ANTs calls glibc's `powf`, which is
 not correctly rounded; larmorx's is, so up to 35 of 35,840 voxels differ by one ulp
@@ -209,8 +213,8 @@ and so is every other morphology case (sMRIPrep's `MD 2/5`, `ME 2/10`, `FillHole
 `PadImage ±10` on real masks included), every component and distance-map case, and every case of
 the operations on values, votes, grids and time series (each option, each dimension ANTs has the
 operation for, real T1w, probability maps, boldref and BOLD series among them).
-The corrections of ANTS-167, -169, -175, -180, -184 and ITK-118 are checked against NumPy and
-SciPy.
+The corrections of ANTS-167, -169, -175, -180, -184, -196, -197, -199 to -203, -207 to -209, -212
+and ITK-118 are checked against NumPy and SciPy, or against images whose answer is known.
 Compared with ANTs' defects reproduced (`LARMORX_UPSTREAM_DEFECTS=reproduce`); the record's "D13
 fix pass" lists what larmorx's default changes. One more case, `FillHoles 0.5` with a hole on the
 first slice, compares everything but the values, which ANTs takes from memory outside the image

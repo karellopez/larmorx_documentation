@@ -16,10 +16,10 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-nc, licence: "FSL Licence: non-commercial use only", status: "experimental"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "f79b0b971ab5069e"
-    crates/larmorx-cli/src/replica.rs: "6d2eca4837f63e18"
-    crates/larmorx-core/src/cli.rs: "18de4947f1758703"
-    crates/larmorx-core/src/defects.rs: "91489128983f89ef"
+    CHANGELOG.md: "e788379678f0d071"
+    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
+    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
     crates/larmorx-fsl/src/cli/fslmaths.rs: "e69c8b6841f7d57c"
     crates/larmorx-fsl/src/cli/fslmaths_usage.txt: "7274818b9c87c884"
     crates/larmorx-fsl/src/maths/filters.rs: "9d2c30ff95411ff7"
@@ -27,7 +27,7 @@ reference:
     crates/larmorx-fsl/src/maths/reduce.rs: "f6a93c7fce301092"
     docs/api/fsl-maths.md: "01c74948cce02e41"
     python/larmorx/fsl/maths.py: "aad36d56e967f814"
-    validation/tools.toml: "eca01ec7a092320b"
+    validation/tools.toml: "6c6d21238099af01"
 ---
 
 ## What it does {#what-it-does}

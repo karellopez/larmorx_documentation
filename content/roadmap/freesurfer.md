@@ -36,6 +36,17 @@ wide: true
 
 `recon-all` 8.2.0 runs, by default, the **v8 stream**: the brain mask by SynthStrip, the brain's labels by SynthSeg and the registration by SynthMorph, three neural networks, with several new correction steps. Its `-no-v8` flag gives the **classic stream**, what fMRIPrep 25's FreeSurfer 7.3.2 runs: the watershed skull strip, the Talairach registration, the atlas' subcortical labels. Most programs, every surface step among them, belong to both streams. The work goes in that order: the programs both streams run first, then the classic stream's own, with the v8 stream's networks as a track of their own beside them. FreeSurfer 7.3.2 is not ported; the final comparisons with fMRIPrep use it as a reference.
 
+## How far the default is from FreeSurfer {#distance}
+
+On request (`--upstream-defects reproduce`), every file of a classic `recon-all` is FreeSurfer's. By default LARMORX corrects FreeSurfer's defects, and a finished head then differs from FreeSurfer's about as much as FreeSurfer differs from itself when one voxel in a hundred of the scan is one unit of intensity brighter or darker, which is far less than a scanner's noise:
+
+| Measured on two heads, an adult's and a child's of three and a half years | LARMORX's default to FreeSurfer | FreeSurfer to itself, the scan changed a little |
+|---|---|---|
+| Distance between the finished surfaces, average | 0.07 to 0.11 mm | 0.07 to 0.13 mm |
+| Volume of a middle-sized structure | 1.0 to 1.4 % | 1.5 to 1.6 % |
+
+The corrections are few: on one head, 187 of 190 steps given the same inputs write FreeSurfer's files. One correction moves the finished head, the choice of the control points that bring the brain to one brightness (one voxel in 280 changes, by at most 2 of 255 units). `recon-all` is a chain of 193 steps, each reading what the one before wrote, and several look for the best of many nearly equal answers; so any small difference near its start grows to this size, and stays there.
+
 ## Where it stands {#status}
 
 <div class="rm-stack rm-waves">

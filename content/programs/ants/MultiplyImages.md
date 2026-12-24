@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "f79b0b971ab5069e"
-    crates/larmorx-ants/src/cli/multiply_images.rs: "69f7fdad2ceade62"
-    crates/larmorx-cli/src/replica.rs: "6d2eca4837f63e18"
-    crates/larmorx-core/src/cli.rs: "18de4947f1758703"
-    crates/larmorx-core/src/defects.rs: "91489128983f89ef"
-    docs/api/ants-multiply-images.md: "9ecb7b61e631166b"
+    CHANGELOG.md: "e788379678f0d071"
+    crates/larmorx-ants/src/cli/multiply_images.rs: "a2e58461cd050ee9"
+    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
+    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
+    docs/api/ants-multiply-images.md: "8654b5d953c88013"
     python/larmorx/ants/threshold.py: "8eb31db682525d28"
-    validation/tools.toml: "eca01ec7a092320b"
+    validation/tools.toml: "6c6d21238099af01"
 ---
 
 ## What it does {#what-it-does}
@@ -56,7 +56,7 @@ larmorx
 Usage:
 MultiplyImages ImageDimension img1.nii img2.nii product.nii {smoothing}
  2nd image file may also be floating point numerical value, and program will act accordingly -- i.e. read as a number.
- Program handles vector and tensor images as well (larmorx: scalar images only)
+ Program handles vector and tensor images as well 
 ```
 
 </details>
@@ -104,7 +104,7 @@ Each row joins an option of the original's command line with the Python argument
 |---|---|---|---|
 | 1 <code><span class="nw">ImageDimension</span></code> | – |  | 2, 3, 4 (ANTs also accepts 1); Python takes any array shape |
 | 2 <code><span class="nw">img1</span></code> | <code><span class="nw">image</span></code> |  | the product is at its voxel indices |
-| 3 <code><span class="nw">img2</span></code> or a number | <code><span class="nw">other</span></code> |  | an image (its geometry is ignored: it may be larger; smaller is ANTS-07 in [Upstream defects](repo:docs/api/ants-multiply-images.md#upstream-defects-d13)) or a number; vector and tensor images are not supported yet (ANTs multiplies component by component) |
+| 3 <code><span class="nw">img2</span></code> or a number | <code><span class="nw">other</span></code> |  | an image (its geometry is ignored: it may be larger; smaller is ANTS-07 in [Upstream defects](repo:docs/api/ants-multiply-images.md#upstream-defects-d13)) or a number. On the command line images of vectors or tensors (2 or 3 components in 2D, 3, 6 or 7 in 3D, 2, 3, 4, 6 or 7 in 4D) are multiplied component by component, by an image of as many, a scalar image or a number; in Python by an array of the same shape or a number |
 | 4 <code><span class="nw">product</span></code> | the result |  | without an output name ANTs prints "missing output filename" and aborts; larmorx exits 1 |
 | <code><span class="nw">ITK&#95;GLOBAL&#95;DEFAULT&#95;NUMBER&#95;OF&#95;THREADS</span></code> | <code><span class="nw">n&#95;threads</span></code> | <code><span class="nw">1</span></code> | the result does not depend on it |
 | <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> | <code><span class="nw">upstream&#95;defects</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> | <code><span class="nw">fix</span></code> (default) or <code><span class="nw">reproduce</span></code> ([Upstream defects](repo:docs/api/ants-multiply-images.md#upstream-defects-d13)) |
@@ -147,7 +147,7 @@ larmorx ants MultiplyImages 3 t1w.nii.gz 0.5 half.nii.gz
 | replica | <code><span class="nw">larmorx</span></code> (built in) | Apache-2.0 | validated | [ants-multiply-images](repo:docs/validation/ants-multiply-images.md) |
 
 **The replica: status `validated`** against MultiplyImages itself (its
-[record](repo:docs/validation/ants-multiply-images.md), 2026-10-12): 15 cases, 12 compared, 3 rejected
+[record](repo:docs/validation/ants-multiply-images.md), 2026-12-24): 27 cases, 23 compared, 4 rejected
 by both alike; every compared case bit-identical, with ANTs' exact header bytes. Compared with
 ANTs' defects reproduced (`LARMORX_UPSTREAM_DEFECTS=reproduce`); the record's "D13 fix pass" lists
 what larmorx's default changes.

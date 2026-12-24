@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "f79b0b971ab5069e"
-    crates/larmorx-ants/src/cli/apply_transforms.rs: "273396bbed751a07"
-    crates/larmorx-cli/src/replica.rs: "6d2eca4837f63e18"
-    crates/larmorx-core/src/cli.rs: "18de4947f1758703"
-    crates/larmorx-core/src/defects.rs: "91489128983f89ef"
-    docs/api/ants-apply-transforms.md: "4b5e49727fac01af"
-    python/larmorx/ants/apply_transforms.py: "73d57b88561149f0"
-    validation/tools.toml: "eca01ec7a092320b"
+    CHANGELOG.md: "e788379678f0d071"
+    crates/larmorx-ants/src/cli/apply_transforms.rs: "cf49a7a221ecbca1"
+    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
+    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
+    docs/api/ants-apply-transforms.md: "6edb70cd0c130d3e"
+    python/larmorx/ants/apply_transforms.py: "b0ccb0ba60b0f449"
+    validation/tools.toml: "6c6d21238099af01"
 ---
 
 ## What it does {#what-it-does}
@@ -49,45 +49,6 @@ larmorx
 
 **From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
 
-<details class="usage"><summary><code>antsApplyTransforms</code>'s usage text, as the replica prints it</summary>
-
-```text
-COMMAND:
-     antsApplyTransforms (larmorx port of ANTs v2.6.5)
-          Resamples an image through a chain of transforms onto a reference grid.
-
-OPTIONS:
-     -d, --dimensionality 3
-     -e, --input-image-type 0/1/2/3/4/5/6
-                            scalar/vector/tensor/time-series/multichannel/five-dimensional/physical-vector
-                            (larmorx supports scalar and time-series)
-     --time-index <index>   extract one volume of a time series
-     -i, --input inputFileName
-     -r, --reference-image imageFileName
-     -o, --output warpedOutputFileName
-                  [warpedOutputFileName,0]
-     -n, --interpolation Linear
-                         NearestNeighbor
-                         MultiLabel[<sigma=imageSpacing>,<alpha=4.0>]
-                         Gaussian[<sigma=imageSpacing>,<alpha=1.0>]
-                         BSpline[<order=3>]
-                         CosineWindowedSinc
-                         WelchWindowedSinc
-                         HammingWindowedSinc
-                         LanczosWindowedSinc
-                         GenericLabel[<interpolator=Linear>]
-     -u, --output-data-type char/uchar/short/int/float/double/default
-     -t, --transform transformFileName
-                     [transformFileName,useInverse]
-     -f, --default-value value
-     --float 0/1
-     -v, --verbose (0)/1
-     -h
-     --help
-```
-
-</details>
-
 ## Python {#python}
 
 ```python
@@ -102,6 +63,8 @@ lx.ants.apply_transforms(
     alpha: float | None = None,
     order: int = 3,
     time_series: bool | None = None,
+    image_type: ImageType | None = None,
+    dimension: Literal[2, 3, 4] = 3,
     default_value: float = 0.0,
     dtype: Any = None,
     precision: Precision = "float64",
@@ -110,12 +73,34 @@ lx.ants.apply_transforms(
 ) -> Image
 ```
 
-Where `Precision` is one of `"float64"`, `"float32"`; `UpstreamDefectsName` is one of `"fix"`, `"reproduce"`.
+Where `ImageType` is one of `"scalar"`, `"vector"`, `"tensor"`, `"time-series"`, `"multichannel"`, `"five-dimensional"`, `"physical-vector"`; `Precision` is one of `"float64"`, `"float32"`; `UpstreamDefectsName` is one of `"fix"`, `"reproduce"`.
 
 Resample `image` onto the grid of `reference` through `transforms` (`antsApplyTransforms`).
 
 Resamples `image` onto the grid of `reference`. Returns an `lx.Image`: float64 data (float32
-with `precision="float32"`) on the reference grid, plus a time axis for a series.
+with `precision="float32"`) on the reference grid, plus a time axis for a series, or a
+components axis for the kinds below.
+
+**What the image holds.** `image_type` is ANTs' `-e`:
+
+| `image_type` | `-e` | The image | How it is resampled |
+|---|---|---|---|
+| `"scalar"`, `"time-series"` (the default, by the number of axes) | 0, 3 | one value per voxel, or a series of them | each volume by itself |
+| `"vector"` | 1 | `dimension` components per voxel, on the image's index axes | each component, then each vector turned from the image's axes to the reference's and by the transforms' rotation |
+| `"physical-vector"` | 6 | the same in physical space (LPS millimetres) | each component, then turned by the transforms' rotation |
+| `"tensor"` | 2 | six components, a symmetric 3 × 3 diffusion tensor (3D only) | the six components of the tensor's logarithm, then turned so that the principal direction follows the transforms (preservation of the principal direction, Alexander et al. 2001) |
+| `"multichannel"` | 4 | any number of components | each channel by itself, nothing turned |
+| `"five-dimensional"` | 5 | two further axes, as AFNI's statistics have | each volume by itself |
+
+An array holds the components along its last axis, `(x, y, z, c)` or `(x, y, z, 1, c)` as a
+NIfTI file does, a tensor's six as the lower triangle row by row (`xx, yx, yy, zx, zy, zz`, NIfTI's
+order). The result has the file's form, with the NIfTI intent in its header, so `.save(path)` writes
+the file ANTs writes. A tensor that is exactly 0 is background: it stays out of the logarithms
+and comes out as `default_value` times the identity.
+
+**Dimensions.** `dimension=2` takes 2D images and 2D transforms (a series has its images along the
+third axis); `dimension=4` takes a 4D image as *one* image, resampled in space and time through 4D
+transforms. ANTs does not implement tensors in 2D, nor tensors, series and 5D images in 4D.
 
 **Precision.** `precision="float64"` (the default) computes in double, as ANTs does by
 default; `precision="float32"` computes in single precision exactly as
@@ -167,30 +152,32 @@ Each row joins an option of the original's command line with the Python argument
 
 | ANTs option | Python | Default | Notes |
 |---|---|---|---|
-| <code><span class="nw">&#45;d</span> <span class="nw">3</span></code>, <code><span class="nw">&#45;&#45;dimensionality</span></code> | – |  | 3D only for now |
-| <code><span class="nw">&#45;i</span> <span class="nw">file</span></code>, <code><span class="nw">&#45;&#45;input</span></code> | <code><span class="nw">image</span></code> |  | path, <code><span class="nw">lx&#46;Image</span></code>, nibabel image or <code><span class="nw">&#40;array&#44;</span> <span class="nw">affine&#41;</span></code> |
-| <code><span class="nw">&#45;r</span> <span class="nw">file</span></code>, <code><span class="nw">&#45;&#45;reference&#45;image</span></code> | <code><span class="nw">reference</span></code> |  | only its grid is used |
-| <code><span class="nw">&#45;o</span> <span class="nw">file</span></code>, <code><span class="nw">&#45;&#45;output</span></code> | the result |  | the returned image (its <code><span class="nw">&#46;save&#40;path&#41;</span></code> writes it) |
-| <code><span class="nw">&#45;o</span> <span class="nw">Linear&#91;file&#44;&#60;invert&#61;0&#62;&#93;</span></code> | (another function) |  | <code><span class="nw">lx&#46;ants&#46;combine&#95;transforms&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">output&#61;&#34;linear&#34;&#44;</span> <span class="nw">invert&#95;linear&#61;&#46;&#46;&#46;&#41;</span></code>: [Transform outputs](repo:docs/api/ants-apply-transforms.md#transform-outputs) |
-| <code><span class="nw">&#45;o</span> <span class="nw">CompositeTransform&#91;file&#93;</span></code> | (another function) |  | <code><span class="nw">lx&#46;ants&#46;combine&#95;transforms&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">output&#61;&#34;composite&#34;&#41;</span></code>: [Transform outputs](repo:docs/api/ants-apply-transforms.md#transform-outputs) |
-| <code><span class="nw">&#45;o</span> <span class="nw">DisplacementField&#91;file&#93;</span></code>, <code><span class="nw">&#45;o</span> <span class="nw">&#91;file&#44;1&#93;</span></code> | (another function) |  | <code><span class="nw">lx&#46;ants&#46;combine&#95;transforms&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">output&#61;&#34;displacement&#95;field&#34;&#44;</span> <span class="nw">reference&#61;&#46;&#46;&#46;&#41;</span></code>: [Transform outputs](repo:docs/api/ants-apply-transforms.md#transform-outputs) |
-| <code><span class="nw">&#45;t</span> <span class="nw">file</span></code> / <code><span class="nw">&#45;t</span> <span class="nw">&#91;file&#44;1&#93;</span></code>, <code><span class="nw">&#45;&#45;transform</span></code> | <code><span class="nw">transforms&#61;&#91;file&#93;</span></code>, <code><span class="nw">invert&#61;&#91;True&#93;</span></code> | <code><span class="nw">transforms&#61;&#40;&#41;</span></code>, <code><span class="nw">invert&#61;None</span></code> | files or <code><span class="nw">lx&#46;transforms&#46;read&#40;&#46;&#46;&#46;&#41;</span></code> lists: linear transforms, displacement fields, B-spline transforms (<code><span class="nw">BSplineTransform&#95;double&#95;3&#95;3</span></code>, <code><span class="nw">&#95;float&#95;3&#95;3</span></code>, as antsRegistration's <code><span class="nw">BSpline</span></code> stage writes them) and composites of them; linear transforms only can be inverted (a field or a B-spline transform has no inverse: <code><span class="nw">&#91;file&#44;1&#93;</span></code> fails, as in ANTs). **Nothing is inverted by default**, unlike ANTsPy, which inverts the first of <code><span class="nw">&#91;&#46;mat&#44;</span> <span class="nw">warp&#93;</span></code> |
-| <code><span class="nw">&#45;t</span> <span class="nw">identity</span></code> | <code><span class="nw">transforms&#61;&#40;&#41;</span></code> | <code><span class="nw">&#40;&#41;</span></code> | Transform files (<code><span class="nw">&#46;mat</span></code>, <code><span class="nw">&#46;txt</span></code>, <code><span class="nw">&#46;h5</span></code>, warp <code><span class="nw">&#46;nii&#46;gz</span></code>; B-spline transforms included, as antsRegistration's <code><span class="nw">BSpline</span></code> stage writes them) or <code><span class="nw">ItkTransform</span></code> lists, in <code><span class="nw">&#45;t</span></code> order: for each point of the output grid the first transform is applied first, so <code><span class="nw">&#91;warp&#44;</span> <span class="nw">affine&#93;</span></code> moves the image by the affine, then the warp, as <code><span class="nw">&#45;t</span> <span class="nw">warp</span> <span class="nw">&#45;t</span> <span class="nw">affine</span></code> does. |
-| <code><span class="nw">&#45;n</span> <span class="nw">Linear</span></code>, <code><span class="nw">&#45;&#45;interpolation</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | default |
-| <code><span class="nw">&#45;n</span> <span class="nw">NearestNeighbor</span></code> | <code><span class="nw">interpolation&#61;&#34;nearest&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | <code><span class="nw">linear</span></code>, <code><span class="nw">nearest</span></code>, <code><span class="nw">bspline</span></code> (<code><span class="nw">order</span></code> 0–5), <code><span class="nw">gaussian</span></code> and <code><span class="nw">multilabel</span></code> (<code><span class="nw">sigma</span></code> in mm, default the input spacing; <code><span class="nw">alpha</span></code> in sigmas, default 1 and 4), <code><span class="nw">genericlabel</span></code>, or a windowed sinc: <code><span class="nw">lanczos</span></code>, <code><span class="nw">hamming</span></code>, <code><span class="nw">cosine</span></code>, <code><span class="nw">welch</span></code>, <code><span class="nw">blackman</span></code>. ANTs' names (<code><span class="nw">LanczosWindowedSinc</span></code>, ...) work too. |
-| <code><span class="nw">&#45;n</span> <span class="nw">BSpline&#91;order&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;bspline&#34;</span></code>, <code><span class="nw">order&#61;3</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code>, <code><span class="nw">order&#61;3</span></code> | orders 0–5 |
-| <code><span class="nw">&#45;n</span> <span class="nw">Gaussian&#91;sigma&#44;alpha&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;gaussian&#34;</span></code>, <code><span class="nw">sigma&#61;</span></code>, <code><span class="nw">alpha&#61;</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code>, <code><span class="nw">sigma&#61;None</span></code>, <code><span class="nw">alpha&#61;None</span></code> | sigma in mm (one value or three); defaults: input spacing, 1 |
-| <code><span class="nw">&#45;n</span> <span class="nw">MultiLabel&#91;sigma&#44;alpha&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;multilabel&#34;</span></code>, <code><span class="nw">sigma&#61;</span></code>, <code><span class="nw">alpha&#61;</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code>, <code><span class="nw">sigma&#61;None</span></code>, <code><span class="nw">alpha&#61;None</span></code> | alpha default 4 (ANTs ignores the command line's, ANTS-33 in [Upstream defects](repo:docs/api/ants-apply-transforms.md#upstream-defects-d13)) |
-| <code><span class="nw">&#45;n</span> <span class="nw">GenericLabel&#91;Linear&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;genericlabel&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | <code><span class="nw">GenericLabel&#91;NearestNeighbor&#93;</span></code> interpolates each label's mask by nearest neighbour (ANTs ignores the parameter, ANTS-33) |
-| <code><span class="nw">&#45;n</span> <span class="nw">LanczosWindowedSinc</span></code> (and Cosine, Hamming, Welch, Blackman) | <code><span class="nw">interpolation&#61;&#34;lanczos&#34;</span></code>, <code><span class="nw">&#34;cosine&#34;</span></code>, <code><span class="nw">&#34;hamming&#34;</span></code>, <code><span class="nw">&#34;welch&#34;</span></code>, <code><span class="nw">&#34;blackman&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | ANTs' names are accepted too |
-| <code><span class="nw">&#45;e</span> <span class="nw">0</span></code> / <code><span class="nw">&#45;e</span> <span class="nw">3</span></code>, <code><span class="nw">&#45;&#45;input&#45;image&#45;type</span></code> | <code><span class="nw">time&#95;series&#61;None&#47;False&#47;True</span></code> | <code><span class="nw">None</span></code> | 4D images are resampled volume by volume by default; <code><span class="nw">False</span></code> with 4D is an error, as <code><span class="nw">&#45;e</span> <span class="nw">0</span></code> is |
-| <code><span class="nw">&#45;&#45;time&#45;index</span> <span class="nw">t</span></code> | <code><span class="nw">image&#46;data&#91;&#46;&#46;&#46;&#44;</span> <span class="nw">t&#93;</span></code> |  |  |
-| <code><span class="nw">&#45;f</span> <span class="nw">value</span></code>, <code><span class="nw">&#45;&#45;default&#45;value</span></code> | <code><span class="nw">default&#95;value&#61;</span></code> | <code><span class="nw">0&#46;0</span></code> | value outside the input |
-| <code><span class="nw">&#45;u</span> <span class="nw">type</span></code>, <code><span class="nw">&#45;&#45;output&#45;data&#45;type</span></code> | <code><span class="nw">dtype&#61;</span></code> | <code><span class="nw">None</span></code> | <code><span class="nw">char</span></code>, <code><span class="nw">uchar</span></code>, <code><span class="nw">short</span></code>, <code><span class="nw">int</span></code>, <code><span class="nw">float</span></code>, <code><span class="nw">double</span></code>; default: the computation type (float64, or float32 with <code><span class="nw">precision&#61;&#34;float32&#34;</span></code>). Integers truncate toward zero; out-of-range values clamp (ANTs wraps them, ANTS-06 in [Upstream defects](repo:docs/api/ants-apply-transforms.md#upstream-defects-d13); [finding](repo:docs/findings/ants-cli.md)) |
-| <code><span class="nw">&#45;&#45;float</span> <span class="nw">1</span></code> | <code><span class="nw">precision&#61;&#34;float32&#34;</span></code> | <code><span class="nw">&#34;float64&#34;</span></code> | single precision exactly as ANTs computes it ([finding](repo:docs/findings/ants-float.md)); <code><span class="nw">&#45;&#45;float</span> <span class="nw">0</span></code> is <code><span class="nw">&#34;float64&#34;</span></code>, the default |
-| <code><span class="nw">&#45;z</span></code>, <code><span class="nw">&#45;&#45;static&#45;cast&#45;for&#45;R</span></code> | (command line only) |  | accepted; it changes nothing the port writes |
-| <code><span class="nw">&#45;v</span> <span class="nw">1</span></code>, <code><span class="nw">&#45;&#45;verbose</span></code> | – |  |  |
-| <code><span class="nw">&#45;h</span></code>, <code><span class="nw">&#45;&#45;help</span></code> | (command line only) |  | ANTs' help |
+| <code><span class="nw">&#45;d</span> <span class="nw">2&#47;3&#47;4</span></code>, <code><span class="nw">&#45;&#45;dimensionality</span></code> | <code><span class="nw">dimension&#61;3</span></code> | <code><span class="nw">3</span></code> | ANTs' default is 3 too<span class="opt-help">ANTs: “Sets the dimensionality of transforms and scalar inputs.dimensional image.  This will be the same dimension as used in antsRegistration. This does not change for multi-valued inputs, use the -e option for time series and other multi-component images.”</span> |
+| <code><span class="nw">&#45;i</span> <span class="nw">file</span></code>, <code><span class="nw">&#45;&#45;input</span></code> | <code><span class="nw">image</span></code> |  | path, <code><span class="nw">lx&#46;Image</span></code>, nibabel image or <code><span class="nw">&#40;array&#44;</span> <span class="nw">affine&#41;</span></code><span class="opt-help">ANTs: “Currently, the only input objects supported are image objects.  However, the current framework allows for warping of other objects such as meshes and point sets. ”</span> |
+| <code><span class="nw">&#45;r</span> <span class="nw">file</span></code>, <code><span class="nw">&#45;&#45;reference&#45;image</span></code> | <code><span class="nw">reference</span></code> |  | only its grid is used<span class="opt-help">ANTs: “For warping input images, the reference image defines the spacing, origin, size, and direction of the output warped image. ”</span> |
+| <code><span class="nw">&#45;o</span> <span class="nw">file</span></code>, <code><span class="nw">&#45;&#45;output</span></code> | the result |  | the returned image (its <code><span class="nw">&#46;save&#40;path&#41;</span></code> writes it)<span class="opt-help">ANTs: “The default output is the warped input image, resliced into the space of the reference image. Alternatively, one can output the composite transform containing all input transforms, or a collapsed affine or displacement field created from the input transforms. If all input transforms are linear, they can be collapsed and (if boolean is set) inverted, then written to an ITK transform file. If the input transforms contain displacement fields, they can be collapsed into a single displacement field with DisplacementField[collapsedDFFileName]. This replaces the usage '-o [collapsedDFFileName, 1]', which is deprecated but still allowed for backwards compatibility. To write a non-collapsed composite transform, use CompositeTransform[compositeTransform.h5].”</span> |
+| <code><span class="nw">&#45;o</span> <span class="nw">Linear&#91;file&#44;&#60;invert&#61;0&#62;&#93;</span></code> | (another function) |  | <code><span class="nw">lx&#46;ants&#46;combine&#95;transforms&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">output&#61;&#34;linear&#34;&#44;</span> <span class="nw">invert&#95;linear&#61;&#46;&#46;&#46;&#41;</span></code>: [Transform outputs](repo:docs/api/ants-apply-transforms.md#transform-outputs)<span class="opt-help">ANTs: “The default output is the warped input image, resliced into the space of the reference image. Alternatively, one can output the composite transform containing all input transforms, or a collapsed affine or displacement field created from the input transforms. If all input transforms are linear, they can be collapsed and (if boolean is set) inverted, then written to an ITK transform file. If the input transforms contain displacement fields, they can be collapsed into a single displacement field with DisplacementField[collapsedDFFileName]. This replaces the usage '-o [collapsedDFFileName, 1]', which is deprecated but still allowed for backwards compatibility. To write a non-collapsed composite transform, use CompositeTransform[compositeTransform.h5].”</span> |
+| <code><span class="nw">&#45;o</span> <span class="nw">CompositeTransform&#91;file&#93;</span></code> | (another function) |  | <code><span class="nw">lx&#46;ants&#46;combine&#95;transforms&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">output&#61;&#34;composite&#34;&#41;</span></code>: [Transform outputs](repo:docs/api/ants-apply-transforms.md#transform-outputs)<span class="opt-help">ANTs: “The default output is the warped input image, resliced into the space of the reference image. Alternatively, one can output the composite transform containing all input transforms, or a collapsed affine or displacement field created from the input transforms. If all input transforms are linear, they can be collapsed and (if boolean is set) inverted, then written to an ITK transform file. If the input transforms contain displacement fields, they can be collapsed into a single displacement field with DisplacementField[collapsedDFFileName]. This replaces the usage '-o [collapsedDFFileName, 1]', which is deprecated but still allowed for backwards compatibility. To write a non-collapsed composite transform, use CompositeTransform[compositeTransform.h5].”</span> |
+| <code><span class="nw">&#45;o</span> <span class="nw">DisplacementField&#91;file&#93;</span></code>, <code><span class="nw">&#45;o</span> <span class="nw">&#91;file&#44;1&#93;</span></code> | (another function) |  | <code><span class="nw">lx&#46;ants&#46;combine&#95;transforms&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">output&#61;&#34;displacement&#95;field&#34;&#44;</span> <span class="nw">reference&#61;&#46;&#46;&#46;&#41;</span></code>: [Transform outputs](repo:docs/api/ants-apply-transforms.md#transform-outputs)<span class="opt-help">ANTs: “The default output is the warped input image, resliced into the space of the reference image. Alternatively, one can output the composite transform containing all input transforms, or a collapsed affine or displacement field created from the input transforms. If all input transforms are linear, they can be collapsed and (if boolean is set) inverted, then written to an ITK transform file. If the input transforms contain displacement fields, they can be collapsed into a single displacement field with DisplacementField[collapsedDFFileName]. This replaces the usage '-o [collapsedDFFileName, 1]', which is deprecated but still allowed for backwards compatibility. To write a non-collapsed composite transform, use CompositeTransform[compositeTransform.h5].”</span> |
+| <code><span class="nw">&#45;t</span> <span class="nw">file</span></code> / <code><span class="nw">&#45;t</span> <span class="nw">&#91;file&#44;1&#93;</span></code>, <code><span class="nw">&#45;&#45;transform</span></code> | <code><span class="nw">transforms&#61;&#91;file&#93;</span></code>, <code><span class="nw">invert&#61;&#91;True&#93;</span></code> | <code><span class="nw">transforms&#61;&#40;&#41;</span></code>, <code><span class="nw">invert&#61;None</span></code> | files or <code><span class="nw">lx&#46;transforms&#46;read&#40;&#46;&#46;&#46;&#41;</span></code> lists: linear transforms, displacement fields, B-spline transforms (<code><span class="nw">BSplineTransform&#95;double&#95;3&#95;3</span></code>, <code><span class="nw">&#95;float&#95;3&#95;3</span></code>, as antsRegistration's <code><span class="nw">BSpline</span></code> stage writes them) and composites of them; linear transforms only can be inverted (a field or a B-spline transform has no inverse: <code><span class="nw">&#91;file&#44;1&#93;</span></code> fails, as in ANTs). **Nothing is inverted by default**, unlike ANTsPy, which inverts the first of <code><span class="nw">&#91;&#46;mat&#44;</span> <span class="nw">warp&#93;</span></code><span class="opt-help">ANTs: “Several transform options are supported including all those defined in the ITK library in addition to a deformation field transform.  The ordering of the transformations follows the ordering specified on the command line.  An identity transform is pushed onto the transformation stack. Each new transform encountered on the command line is also pushed onto the transformation stack. Then, to warp the input object, each point comprising the input object is warped first according to the last transform pushed onto the stack followed by the second to last transform, etc. until the last transform encountered which is the identity transform. Also, it should be noted that the inverse transform can be accommodated with the usual caveat that such an inverse must be defined by the specified transform class ”</span> |
+| <code><span class="nw">&#45;t</span> <span class="nw">&#91;fixed&#44;moving&#44;feature&#93;</span></code> | (command line only) |  | a translation between the images' centres (0), intensity centroids (1) or origins (2)<span class="opt-help">ANTs: “Several transform options are supported including all those defined in the ITK library in addition to a deformation field transform.  The ordering of the transformations follows the ordering specified on the command line.  An identity transform is pushed onto the transformation stack. Each new transform encountered on the command line is also pushed onto the transformation stack. Then, to warp the input object, each point comprising the input object is warped first according to the last transform pushed onto the stack followed by the second to last transform, etc. until the last transform encountered which is the identity transform. Also, it should be noted that the inverse transform can be accommodated with the usual caveat that such an inverse must be defined by the specified transform class ”</span> |
+| <code><span class="nw">&#45;t</span> <span class="nw">identity</span></code> | <code><span class="nw">transforms&#61;&#40;&#41;</span></code> | <code><span class="nw">&#40;&#41;</span></code> | Transform files (<code><span class="nw">&#46;mat</span></code>, <code><span class="nw">&#46;txt</span></code>, <code><span class="nw">&#46;h5</span></code>, warp <code><span class="nw">&#46;nii&#46;gz</span></code>; B-spline transforms included, as antsRegistration's <code><span class="nw">BSpline</span></code> stage writes them) or <code><span class="nw">ItkTransform</span></code> lists, in <code><span class="nw">&#45;t</span></code> order: for each point of the output grid the first transform is applied first, so <code><span class="nw">&#91;warp&#44;</span> <span class="nw">affine&#93;</span></code> moves the image by the affine, then the warp, as <code><span class="nw">&#45;t</span> <span class="nw">warp</span> <span class="nw">&#45;t</span> <span class="nw">affine</span></code> does.<span class="opt-help">ANTs: “Several transform options are supported including all those defined in the ITK library in addition to a deformation field transform.  The ordering of the transformations follows the ordering specified on the command line.  An identity transform is pushed onto the transformation stack. Each new transform encountered on the command line is also pushed onto the transformation stack. Then, to warp the input object, each point comprising the input object is warped first according to the last transform pushed onto the stack followed by the second to last transform, etc. until the last transform encountered which is the identity transform. Also, it should be noted that the inverse transform can be accommodated with the usual caveat that such an inverse must be defined by the specified transform class ”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">Linear</span></code>, <code><span class="nw">&#45;&#45;interpolation</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | default<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">NearestNeighbor</span></code> | <code><span class="nw">interpolation&#61;&#34;nearest&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | <code><span class="nw">linear</span></code>, <code><span class="nw">nearest</span></code>, <code><span class="nw">bspline</span></code> (<code><span class="nw">order</span></code> 0–5), <code><span class="nw">gaussian</span></code> and <code><span class="nw">multilabel</span></code> (<code><span class="nw">sigma</span></code> in mm, default the input spacing; <code><span class="nw">alpha</span></code> in sigmas, default 1 and 4), <code><span class="nw">genericlabel</span></code>, or a windowed sinc: <code><span class="nw">lanczos</span></code>, <code><span class="nw">hamming</span></code>, <code><span class="nw">cosine</span></code>, <code><span class="nw">welch</span></code>, <code><span class="nw">blackman</span></code>. ANTs' names (<code><span class="nw">LanczosWindowedSinc</span></code>, ...) work too.<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">BSpline&#91;order&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;bspline&#34;</span></code>, <code><span class="nw">order&#61;3</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code>, <code><span class="nw">order&#61;3</span></code> | orders 0–5<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">Gaussian&#91;sigma&#44;alpha&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;gaussian&#34;</span></code>, <code><span class="nw">sigma&#61;</span></code>, <code><span class="nw">alpha&#61;</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code>, <code><span class="nw">sigma&#61;None</span></code>, <code><span class="nw">alpha&#61;None</span></code> | sigma in mm (one value or three); defaults: input spacing, 1<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">MultiLabel&#91;sigma&#44;alpha&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;multilabel&#34;</span></code>, <code><span class="nw">sigma&#61;</span></code>, <code><span class="nw">alpha&#61;</span></code> | <code><span class="nw">interpolation&#61;&#34;linear&#34;</span></code>, <code><span class="nw">sigma&#61;None</span></code>, <code><span class="nw">alpha&#61;None</span></code> | alpha default 4 (ANTs ignores the command line's, ANTS-33 in [Upstream defects](repo:docs/api/ants-apply-transforms.md#upstream-defects-d13))<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">GenericLabel&#91;Linear&#93;</span></code> | <code><span class="nw">interpolation&#61;&#34;genericlabel&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | <code><span class="nw">GenericLabel&#91;NearestNeighbor&#93;</span></code> interpolates each label's mask by nearest neighbour (ANTs ignores the parameter, ANTS-33)<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">LanczosWindowedSinc</span></code> (and Cosine, Hamming, Welch, Blackman) | <code><span class="nw">interpolation&#61;&#34;lanczos&#34;</span></code>, <code><span class="nw">&#34;cosine&#34;</span></code>, <code><span class="nw">&#34;hamming&#34;</span></code>, <code><span class="nw">&#34;welch&#34;</span></code>, <code><span class="nw">&#34;blackman&#34;</span></code> | <code><span class="nw">&#34;linear&#34;</span></code> | ANTs' names are accepted too<span class="opt-help">ANTs: “Several interpolation options are available via ITK. For tensor data, NearestNeighbor or linear interpolation are recommended. The interpolation is done on log-transformed tensors, which reduces interpolation artifacts. Vector data is interpolated component-wise. Vector data that has arbitrary sign (eg, diffusion tensor eigenvectors) should use NearestNeighbor interpolation.”</span> |
+| <code><span class="nw">&#45;e</span> <span class="nw">0</span></code> / <code><span class="nw">&#45;e</span> <span class="nw">3</span></code>, <code><span class="nw">&#45;&#45;input&#45;image&#45;type</span></code> | <code><span class="nw">time&#95;series&#61;None&#47;False&#47;True</span></code>, or <code><span class="nw">image&#95;type&#61;&#34;scalar&#34;</span></code>, <code><span class="nw">&#34;time&#45;series&#34;</span></code> | <code><span class="nw">time&#95;series&#61;None</span></code>, <code><span class="nw">image&#95;type&#61;None</span></code> | 4D images are resampled volume by volume by default; <code><span class="nw">False</span></code> with 4D is an error, as <code><span class="nw">&#45;e</span> <span class="nw">0</span></code> is<span class="opt-help">ANTs: “Option specifying the input image type of scalar (default), vector (spatial vectors in index space), tensor (3D diffusion tensor in index space), time-series, multichannel, five-dimensional, or physical-vector (spatial vectors in ITK LPS+ physical space).  A time-series image is a scalar image defined by an additional dimension for the time component whereas a multi-channel image is a vector image with only spatial dimensions.  Five-dimensional images are e.g., AFNI stats image.”</span> |
+| <code><span class="nw">&#45;e</span> <span class="nw">1</span></code>, <code><span class="nw">2</span></code>, <code><span class="nw">4</span></code>, <code><span class="nw">5</span></code>, <code><span class="nw">6</span></code> (<code><span class="nw">vector</span></code>, <code><span class="nw">tensor</span></code>, <code><span class="nw">multichannel</span></code>, <code><span class="nw">five&#45;dimensional</span></code>, <code><span class="nw">physical&#45;vector</span></code>) | <code><span class="nw">image&#95;type&#61;&#34;vector&#34;</span></code>, ... | <code><span class="nw">None</span></code> | the table above<span class="opt-help">ANTs: “Option specifying the input image type of scalar (default), vector (spatial vectors in index space), tensor (3D diffusion tensor in index space), time-series, multichannel, five-dimensional, or physical-vector (spatial vectors in ITK LPS+ physical space).  A time-series image is a scalar image defined by an additional dimension for the time component whereas a multi-channel image is a vector image with only spatial dimensions.  Five-dimensional images are e.g., AFNI stats image.”</span> |
+| <code><span class="nw">&#45;&#45;time&#45;index</span> <span class="nw">t</span></code> | <code><span class="nw">image&#46;data&#91;&#46;&#46;&#46;&#44;</span> <span class="nw">t&#93;</span></code> |  | <span class="opt-help">ANTs: “Time index to extract from time series input (-e 3). This selects a single slice from time series input without reading the entire dataset into memory.”</span> |
+| <code><span class="nw">&#45;f</span> <span class="nw">value</span></code>, <code><span class="nw">&#45;&#45;default&#45;value</span></code> | <code><span class="nw">default&#95;value&#61;</span></code> | <code><span class="nw">0&#46;0</span></code> | value outside the input<span class="opt-help">ANTs: “Default voxel value to be used with input images only. Specifies the voxel value when the input point maps outside the output domain. With tensor input images, specifies the default voxel eigenvalues. Default tensor eigenvalues are also are used in voxels where the tensor data is all zero.”</span> |
+| <code><span class="nw">&#45;u</span> <span class="nw">type</span></code>, <code><span class="nw">&#45;&#45;output&#45;data&#45;type</span></code> | <code><span class="nw">dtype&#61;</span></code> | <code><span class="nw">None</span></code> | <code><span class="nw">char</span></code>, <code><span class="nw">uchar</span></code>, <code><span class="nw">short</span></code>, <code><span class="nw">int</span></code>, <code><span class="nw">float</span></code>, <code><span class="nw">double</span></code>; default: the computation type (float64, or float32 with <code><span class="nw">precision&#61;&#34;float32&#34;</span></code>). Integers truncate toward zero; out-of-range values clamp (ANTs wraps them, ANTS-06 in [Upstream defects](repo:docs/api/ants-apply-transforms.md#upstream-defects-d13); [finding](repo:docs/findings/ants-cli.md))<span class="opt-help">ANTs: “Output image data type. This is a direct typecast; output values are not rescaled. Default is to use the internal data type (float or double). uchar is unsigned char; others are signed. WARNING: Outputs will be incorrect (overflowed/reinterpreted) if values exceed the range allowed by your choice. Note that some pixel types are not supported by some image formats. e.g. int is not supported by jpg. ”</span> |
+| <code><span class="nw">&#45;&#45;float</span> <span class="nw">1</span></code> | <code><span class="nw">precision&#61;&#34;float32&#34;</span></code> | <code><span class="nw">&#34;float64&#34;</span></code> | single precision exactly as ANTs computes it ([finding](repo:docs/findings/ants-float.md)); <code><span class="nw">&#45;&#45;float</span> <span class="nw">0</span></code> is <code><span class="nw">&#34;float64&#34;</span></code>, the default<span class="opt-help">ANTs: “Use 'float' instead of 'double' for computations.”</span> |
+| <code><span class="nw">&#45;z</span></code>, <code><span class="nw">&#45;&#45;static&#45;cast&#45;for&#45;R</span></code> | (command line only) |  | accepted; it changes nothing the port writes<span class="opt-help">ANTs: “forces static cast in ReadTransform (for R)”</span> |
+| <code><span class="nw">&#45;v</span> <span class="nw">1</span></code>, <code><span class="nw">&#45;&#45;verbose</span></code> | – |  | <span class="opt-help">ANTs: “Verbose output.”</span> |
+| <code><span class="nw">&#45;h</span></code>, <code><span class="nw">&#45;&#45;help</span></code> | (command line only) |  | ANTs' help<span class="opt-help">ANTs: “Print the help menu (short version).”</span><span class="opt-help">ANTs: “Print the help menu.”</span> |
 | <code><span class="nw">ITK&#95;GLOBAL&#95;DEFAULT&#95;NUMBER&#95;OF&#95;THREADS</span></code> (or <code><span class="nw">NSLOTS</span></code>, as ITK reads them) | <code><span class="nw">n&#95;threads&#61;1</span></code> (0 = all CPUs) | <code><span class="nw">1</span></code> | the result does not depend on it |
 | <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> | <code><span class="nw">upstream&#95;defects</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> | <code><span class="nw">fix</span></code> (default) or <code><span class="nw">reproduce</span></code> ([Upstream defects](repo:docs/api/ants-apply-transforms.md#upstream-defects-d13)) |
 
@@ -204,7 +191,7 @@ They stand between `larmorx` and `ants` on the command line (`larmorx --n-thread
 |---|---|
 | <code><span class="nw">&#45;&#45;n&#45;threads</span></code> <code><span class="nw">N</span></code><br><code><span class="nw">n&#95;threads&#61;1</span></code> | Worker threads (0 = all). The result does not depend on it. Default: every logical CPU on the command line (<code><span class="nw">0</span></code>), <code><span class="nw">1</span></code> in Python. The variable <code><span class="nw">OMP&#95;NUM&#95;THREADS</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;implementation</span></code> <code><span class="nw">auto&#124;replica&#124;clean&#45;room</span></code><br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;ants&#46;apply&#95;transforms</span></code> takes no <code><span class="nw">implementation</span></code>. The variable <code><span class="nw">LARMORX&#95;IMPLEMENTATION</span></code> in 0.1.0rc1. |
-| <code><span class="nw">&#45;&#45;upstream&#45;defects</span></code> <code><span class="nw">fix&#124;reproduce</span></code><br><code><span class="nw">upstream&#95;defects&#61;&#34;fix&#34;</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> (the default) corrects ITK's and ANTs' defects: the floor of indices just below an integer (ITK-01), versors that fail to load in single precision (ITK-10), the <code><span class="nw">dtype</span></code> cast (ANTS-06); <code><span class="nw">&#34;reproduce&#34;</span></code> gives ANTs' result, MultiLabel's <code><span class="nw">alpha</span></code> ignored as ANTs ignores it (ANTS-33). An <code><span class="nw">UpstreamDefectWarning</span></code> names each defect that changed the result (<code><span class="nw">docs&#47;api&#47;upstream&#45;defects&#46;md</span></code>). The variable <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> in 0.1.0rc1. |
+| <code><span class="nw">&#45;&#45;upstream&#45;defects</span></code> <code><span class="nw">fix&#124;reproduce</span></code><br><code><span class="nw">upstream&#95;defects&#61;&#34;fix&#34;</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> (the default) corrects ITK's and ANTs' defects: the floor of indices just below an integer (ITK-01), versors that fail to load in single precision (ITK-10), the <code><span class="nw">dtype</span></code> cast (ANTS-06), the order in which a chain's rotations turn vectors and tensors (ANTS-187, ITK-120), a scale in the header of a vector image (ITK-121); <code><span class="nw">&#34;reproduce&#34;</span></code> gives ANTs' result, MultiLabel's <code><span class="nw">alpha</span></code> ignored as ANTs ignores it (ANTS-33). An <code><span class="nw">UpstreamDefectWarning</span></code> names each defect that changed the result (<code><span class="nw">docs&#47;api&#47;upstream&#45;defects&#46;md</span></code>). The variable <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> in 0.1.0rc1. |
 
 ## Examples {#examples}
 
@@ -216,6 +203,17 @@ import larmorx as lx
 # No transform (the identity), Lanczos interpolation, onto the image's own grid.
 out = lx.ants.apply_transforms("t1w.nii.gz", "t1w.nii.gz", interpolation="lanczos")
 out.data.dtype  # -> dtype('float64')
+```
+
+```python
+import numpy as np
+import larmorx as lx
+
+# Three channels resampled together, onto a grid of half the voxels.
+channels = np.random.default_rng(0).normal(size=(16, 16, 10, 3)).astype("float32")
+grid = lx.Image(np.zeros((8, 8, 10), "uint8"), np.diag([2.0, 2.0, 1.0, 1.0]))
+out = lx.ants.apply_transforms((channels, np.eye(4)), grid, image_type="multichannel")
+out.shape  # -> (8, 8, 10, 1, 3)
 ```
 
 ```bash
@@ -231,29 +229,32 @@ larmorx ants antsApplyTransforms -d 3 -i t1w.nii.gz -r t1w.nii.gz -t identity -n
 | replica | <code><span class="nw">larmorx</span></code> (built in) | Apache-2.0 | validated | [ants-apply-transforms](repo:docs/validation/ants-apply-transforms.md) |
 
 **The replica: status `validated`** against antsApplyTransforms itself (its
-[record](repo:docs/validation/ants-apply-transforms.md), 2026-10-22). The record covers 258 cases:
-- every interpolator;
+[record](repo:docs/validation/ants-apply-transforms.md), 2026-12-24). The record covers 550 cases:
+- every interpolator, in 2D, 3D and 4D;
+- every kind of image `-e` names, in every dimension ANTs has it for;
 - every transform type and file format, `.h5` files written by ITK (linear, inverted, float,
   six types in one composite, a dense group of nine affines, a float field) and by larmorx
-  included, and B-spline transforms (antsRegistration's `BSpline` stage output, A5 part 3: text,
-  MATLAB and HDF5 files, float coefficients, inside composites and chains, the inverse refused);
+  included, B-spline transforms (antsRegistration's `BSpline` stage output: text,
+  MATLAB and HDF5 files, float coefficients, inside composites and chains, the inverse refused), and
+  every class of linear transform ITK reads, forward and inverted, in each dimension;
 - awkward geometries, output types and time series;
 - real fMRIPrep derivatives;
-- all of them again with `--float 1`, ANTs' single-precision pipeline;
-- the transform outputs, every form and format, and the errors around them.
+- the 3D scalar cases again with `--float 1`, ANTs' single-precision pipeline;
+- the transform outputs, every form and format, in 2D, 3D and 4D, and the errors around them;
+- ANTs' menus, messages and `--verbose` text.
 
-All 258 agree (20 of them errors both programs report; 4 expected divergences, where ANTs
-crashes and larmorx refuses, ANTS-48). Of the 200 resampling cases compared, 185 are
-byte-identical to the unmodified ANTs program, among them all 102 `--float 1` cases; the other
-15 (two of them through fMRIPrep's `.h5` composite, one through a B-spline transform with
-Lanczos) differ only where ITK calls the platform's `exp`, `log`, `sin` or `cos` (Gaussian and
-windowed sinc in double), by at most about 1e-15 relative ([why](repo:docs/findings/platform-math.md)).
-With correctly rounded maths preloaded into ANTs, all 200 are byte-identical. The 40 cases of
-B-spline transforms (A5 part 3: text, MATLAB and HDF5 files, float coefficients, composites,
-chains, interpolators, time series, `--float 1`, the transform outputs, and the inverses both
-programs refuse) all agree. The 46 transform-output cases (`-o Linear[...]`,
-`-o CompositeTransform[...]`, `-o DisplacementField[...]`) write ANTs's files: text and MATLAB
-byte for byte, NIfTI fields bit for bit, HDF5 dataset for dataset. All 14 of fMRIPrep's
+All 550 agree: 492 pass, 53 are errors both programs report, 5 are expected divergences (ANTs
+crashes and larmorx refuses, ANTS-48, or larmorx refuses a class whose file loses its geometry,
+ITK-125). Of the 200 cases of 3D scalar images and series, 185 are byte-identical to the unmodified
+ANTs program, among them all 102 `--float 1` cases; the other 15 differ only where ITK calls the
+platform's `exp`, `log`, `sin` or `cos` (Gaussian and windowed sinc in double), by at most about 1e-15
+relative ([why](repo:docs/findings/platform-math.md)). With correctly rounded maths preloaded into ANTs, all
+200 are byte-identical. Of the other kinds, dimensions and classes, 240 cases compared: the 175 that
+do not call the platform's maths are bit-identical to ANTs as built, the 65 that do to ANTs with
+correctly rounded maths, headers and printed text included. The 52 transform-output cases write
+ANTs' files: text and MATLAB byte for byte, NIfTI fields bit for bit, HDF5 dataset for dataset.
+The corrected order of a chain's rotations (ANTS-187, ITK-120) is checked against ANTs itself, through
+the one affine transform it collapses the chain to. All 14 of fMRIPrep's
 `--float 1` outputs in the ds000005 oracle run are byte-identical to fMRIPrep's own
 ([stage record](repo:docs/validation/fmriprep-stages.md)). Compared with ANTs' defects reproduced
 (`LARMORX_UPSTREAM_DEFECTS=reproduce`); the record's "D13 fix pass" lists what larmorx's
