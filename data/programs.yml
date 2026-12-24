@@ -768,10 +768,10 @@ groups:
   - id: freesurfer
     name: "FreeSurfer"
     original: "FreeSurfer 8.2.0"
-    count: "18 programs"
-    summary: "`mri_em_register` and `mri_ca_register`, recon-all's affine and nonlinear registrations to its atlas, and `talairach_avi`, its Talairach step. recon-all's other programs are being ported: a replica in its own package, `larmorx-freesurfer`, and a clean room built for speed."
+    count: "21 programs"
+    summary: "`mri_em_register` and `mri_ca_register`, recon-all's affine and nonlinear registrations to its atlas, `mri_ca_label`, its labels of the brain's structures, and `talairach_avi`, its Talairach step. recon-all's other programs are being ported: a replica in its own package, `larmorx-freesurfer`, and a clean room built for speed."
     ports:
-      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 18, next_release: true}
+      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 21, next_release: true}
     programs:
       - name: "mri_ca_register"
         kind: program
@@ -781,6 +781,18 @@ groups:
         does: "Registers a head to a labelled atlas, node by node, for the labelling of the subcortical structures."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-ca-register.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_ca_label"
+        kind: program
+        command: "larmorx freesurfer mri_ca_label"
+        also: ""
+        python: "lx.freesurfer.mri_ca_label"
+        does: "Labels every voxel of a registered head with its brain structure: recon-all's subcortical labels."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-ca-label.md"
         evidence: ""
         reference: ""
         ports:
@@ -989,13 +1001,50 @@ groups:
         reference: ""
         ports:
           - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_normalize"
+        kind: program
+        command: "larmorx freesurfer mri_normalize"
+        also: ""
+        python: "lx.freesurfer.mri_normalize"
+        does: "Makes the white matter of a head 110 everywhere."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-normalize.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_segment"
+        kind: program
+        command: "larmorx freesurfer mri_segment"
+        also: ""
+        python: "lx.freesurfer.mri_segment"
+        does: "Finds the white matter of a normalised head."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-segment.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
   - id: workbench
     name: "Workbench"
-    original: "Connectome Workbench and MSM"
-    count: ""
-    planned: "Surface tools compatible with Connectome Workbench and MSM."
-    ports: []
-    programs: []
+    original: "Connectome Workbench 2.2.1"
+    count: "1 program"
+    summary: "`wb_command`'s surface commands that fMRIPrep runs, one after the other: ten of thirteen so far, from the signed distance to a surface to data resampled between meshes. A surface registration like MSM's is planned."
+    ports:
+      - {kind: replica, name: "replica", package: larmorx-gpl, licence: "GPL-3.0", count: 1, next_release: true}
+    programs:
+      - name: "wb_command"
+        kind: program
+        command: "larmorx workbench wb_command"
+        also: ""
+        python: "lx.workbench"
+        does: "Measures every voxel's signed distance to a surface, resamples values and surfaces between meshes, masks values and cleans regions, and moves surfaces and spheres by affine transforms and registrations."
+        original: "Connectome Workbench 2.2.1"
+        api: "docs/api/workbench.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-gpl, status: "experimental", next_release: true}
 # The ports marked validated before the statuses' present definition, which keep their
 # status (programs.py: DEFINED, VALIDATED_BEFORE; Validation's #statuses).
 validated_before:

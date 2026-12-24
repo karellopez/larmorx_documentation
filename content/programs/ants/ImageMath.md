@@ -15,19 +15,20 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "6b05d706d902e06b"
-    crates/larmorx-ants/src/cli/image_math/mod.rs: "96fcaac3e2fa5fde"
-    crates/larmorx-cli/src/replica.rs: "bdcff4968024a104"
-    crates/larmorx-core/src/cli.rs: "01fa0015abc1a111"
-    crates/larmorx-core/src/defects.rs: "4a2747e4204ba062"
-    docs/api/ants-image-math.md: "4df6eee49b1b5870"
-    python/larmorx/ants/image_math.py: "6844b6d286b9f0a8"
-    validation/tools.toml: "1b2b971c05fc3470"
+    CHANGELOG.md: "f79b0b971ab5069e"
+    crates/larmorx-ants/src/cli/image_math/mod.rs: "12f9f70246eefb76"
+    crates/larmorx-cli/src/replica.rs: "6d2eca4837f63e18"
+    crates/larmorx-core/src/cli.rs: "18de4947f1758703"
+    crates/larmorx-core/src/defects.rs: "91489128983f89ef"
+    docs/api/ants-image-math.md: "ba567cd3b797a9fa"
+    python/larmorx/ants/image_math.py: "536b663d2adc7613"
+    validation/tools.toml: "eca01ec7a092320b"
 ---
 
 ## What it does {#what-it-does}
 
-The implemented operations (the others answer "not supported yet"):
+The implemented operations (the others answer "not supported yet";
+[the list of every operation](repo:docs/completeness/ants.md)):
 
 | Group | Operations |
 |---|---|
@@ -36,9 +37,15 @@ The implemented operations (the others answer "not supported yet"):
 | gaussian | `G`, `Laplacian`, `Grad`, `UnsharpMask` |
 | morphology | `MD`, `ME`, `MO`, `MC`, `GD`, `GE`, `GO`, `GC`, `FillHoles`, `PadImage` |
 | components | `GetLargestComponent`, `D`, `MaurerDistance`, `ExtractContours` |
+| values and statistics | `Byte`, `WindowImage`, `SigmoidImage`, `FlattenImage`, `Finite`, `CorruptImage`, `PValueImage`, `HistogramMatch`, `NeighborhoodStats`, `CorrelationUpdate`, `PearsonCorrelation`, `CountVoxelDifference`, `MinMaxMean`, `Where`, `SetOrGetPixel` |
+| voting | `MajorityVoting`, `MostLikely`, `AverageLabels` |
+| grids and headers | `mresample`, `ExtractSlice`, `SetTimeSpacing`, `ClosestSimplifiedHeaderMatrix`, `CoordinateComponentImages`, `MakeImage`, `stack`, `stack2`, `TileImages`, `TriPlanarView`, `Project`, `Translate`, `CenterImage2inImage1`, `ReplicateImage`, `ShiftImageSlicesInTime`, `ConvertVectorToImage`, `ConvertImageToFile` |
+| time series | `nvols`, `TimeSeriesMask`, `TimeSeriesAssemble`, `TimeSeriesDisassemble`, `TimeSeriesSubset`, `TimeSeriesSimpleSubtraction`, `SplitAlternatingTimeSeries`, `AverageOverDimension`, `PCASLQuantifyCBF` |
 
-All of them run in 2, 3 and 4 dimensions, as in ANTs; the Gaussian and morphology operations
-work in all of the image's dimensions (a 4D image along time too).
+They run in the dimensions ANTs has them for: 2, 3 and 4, but `SetOrGetPixel` and
+`AverageLabels` in 2 and 3, `TileImages` in 2, `TriPlanarView` in 3 and 4 and the time series in
+4 only. The Gaussian and morphology operations and `NeighborhoodStats` work in all of the
+image's dimensions (a 4D image along time too).
 
 ## Command line {#command-line}
 
@@ -81,6 +88,18 @@ round-trip text). Returns the image the operation writes, in the type and geomet
 gives it. Raises `lx.ants.ImageMathError` with the program's messages when it fails or writes
 nothing. `lx.ants.image_math_operations()` lists the implemented operations.
 
+Operations that write several images or a text file, or print their result, go through
+`lx.ants.image_math_outputs(operation, *operands, dimension=3, n_threads=1,
+upstream_defects="fix")`, with the same arguments. It returns an `lx.ants.ImageMathOutputs`:
+
+- `images`: the images by what the operation adds to the output's name: `""` for the output
+  itself, `"0001"`, `"0002"` for `AverageLabels`, `"0"`, `"1"` for `CoordinateComponentImages`
+  and `SplitAlternatingTimeSeries`, `"1000"` and on for `TimeSeriesDisassemble`, `"_Mask"` for
+  `MajorityVoting` with a fraction;
+- `text`: the text file's content (`ConvertImageToFile`, `CountVoxelDifference`);
+- `printed`: what the operation prints (`PearsonCorrelation`, `MinMaxMean`, `Where`, `nvols`,
+  `total`, `mean`).
+
 In-memory images are placed by their affine (the spatial axes) and their header's
 repetition time (a fourth axis; spacing 1 without a header); files are read as ITK reads
 them. Each operation also has a typed function, `lx.ants.truncate_image_intensity` and the
@@ -98,6 +117,10 @@ both = lx.ants.add_to_zero(wm_mask, gm_mask)
 
 # The Laplacian feature channel of fMRIPrep's brain extraction (ImageMath 3 out Laplacian in 1.5 1)
 lap = lx.ants.laplacian(t1, 1.5, normalize=True)
+
+# Several images, and a printed result
+halves = lx.ants.image_math_outputs("SplitAlternatingTimeSeries", asl, dimension=4).images
+r = float(lx.ants.image_math_outputs("PearsonCorrelation", t1, t2, mask).printed)
 
 # sMRIPrep's mask clean-up steps (ImageMath MD 2, ME 10, FillHoles 2, PadImage 10)
 mask = lx.ants.morphological_dilate("brain_mask.nii.gz", 2)
@@ -171,20 +194,23 @@ larmorx ants ImageMath 3 filled.nii.gz FillHoles mask.nii.gz 2
 |---|---|---|---|---|
 | replica | <code><span class="nw">larmorx</span></code> (built in) | Apache-2.0 | validated | [ants-image-math](repo:docs/validation/ants-image-math.md) |
 
-**The replica: status `validated`** for the implemented operations, against ImageMath itself
-(its [record](repo:docs/validation/ants-image-math.md), 2026-10-24): 334 cases, 308 outputs compared,
-303 bit-identical, 24 rejected by both alike; every output has ANTs' exact header bytes. Of the 5
-others, 3 are `^`, where ANTs calls glibc's `powf`, which is not correctly rounded; larmorx's is,
-so up to 35 of 35,840 voxels differ by one ulp ([why](repo:docs/findings/platform-math.md#powf)); 2 are
-grayscale morphology on an image made to hold `-0.0` next to `+0.0`, where only the sign of a
-zero result differs ([why](repo:docs/findings/ants-morphology.md#grayscale-morphology)). Every Gaussian
-case (`G`, `Laplacian`, `Grad`, `UnsharpMask`; 47 compared, in 2, 3 and 4 dimensions, fMRIPrep's
-`Laplacian 1.5 1` on real T1w, boldref and template images included) is bit-identical, and so is
-every other morphology case (100 compared: `MD`, `ME`, `MO`, `MC`, `GD`, `GE`, `GO`, `GC`,
-`FillHoles`, `PadImage` in 2, 3 and 4 dimensions, sMRIPrep's `MD 2/5`, `ME 2/10`, `FillHoles 2`
-and `PadImage ±10` on real masks included), and every component and distance-map case (61
-compared: `GetLargestComponent`, `D`, `MaurerDistance`, `ExtractContours`, `ThresholdAtMean`,
-`ReplaceVoxelValue`, in 2, 3 and 4 dimensions, on real masks and probability maps too).
+**The replica: status `validated`** for the operations the pipelines call and `experimental` for
+those on values, votes, grids and time series (2026-12-23; the final validation phase's evidence
+is to come), against ImageMath itself (its [record](repo:docs/validation/ants-image-math.md),
+2026-12-23): 649 cases, 552 outputs compared, 546 bit-identical, 65 rejected by both alike (or
+that ANTs cannot run); every output has ANTs' exact header bytes, and every text file and printed
+line its exact characters. Of the 6 others, 4 are `^`, where ANTs calls glibc's `powf`, which is
+not correctly rounded; larmorx's is, so up to 35 of 35,840 voxels differ by one ulp
+([why](repo:docs/findings/platform-math.md#powf)); 2 are grayscale morphology on an image made to hold
+`-0.0` next to `+0.0`, where only the sign of a zero result differs
+([why](repo:docs/findings/ants-morphology.md#grayscale-morphology)). Every Gaussian case is
+bit-identical (fMRIPrep's `Laplacian 1.5 1` on real T1w, boldref and template images included),
+and so is every other morphology case (sMRIPrep's `MD 2/5`, `ME 2/10`, `FillHoles 2` and
+`PadImage ±10` on real masks included), every component and distance-map case, and every case of
+the operations on values, votes, grids and time series (each option, each dimension ANTs has the
+operation for, real T1w, probability maps, boldref and BOLD series among them).
+The corrections of ANTS-167, -169, -175, -180, -184 and ITK-118 are checked against NumPy and
+SciPy.
 Compared with ANTs' defects reproduced (`LARMORX_UPSTREAM_DEFECTS=reproduce`); the record's "D13
 fix pass" lists what larmorx's default changes. One more case, `FillHoles 0.5` with a hole on the
 first slice, compares everything but the values, which ANTs takes from memory outside the image
@@ -213,6 +239,7 @@ The API page [docs/api/ants-image-math.md](repo:docs/api/ants-image-math.md) hol
 
 - [Speed](repo:docs/api/ants-image-math.md#speed)
 - [Typed functions](repo:docs/api/ants-image-math.md#typed-functions)
+- [Values, votes, grids and time series](repo:docs/api/ants-image-math.md#values-votes-grids-and-time-series)
 - [Command-line behaviour (as in ANTs)](repo:docs/api/ants-image-math.md#command-line-behaviour-as-in-ants)
 - [Behaviour worth knowing](repo:docs/api/ants-image-math.md#behaviour-worth-knowing)
 - [Upstream defects (D13)](repo:docs/api/ants-image-math.md#upstream-defects-d13)
