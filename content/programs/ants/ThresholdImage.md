@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "e788379678f0d071"
-    crates/larmorx-ants/src/cli/threshold_image.rs: "69402d431da56215"
-    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    CHANGELOG.md: "7a94472a1aaa3c5e"
+    crates/larmorx-ants/src/cli/threshold_image.rs: "398b1ea99a3bfc19"
+    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
     crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
-    docs/api/ants-threshold-image.md: "90b2e3a5d56fc99e"
-    python/larmorx/ants/threshold.py: "8eb31db682525d28"
-    validation/tools.toml: "6c6d21238099af01"
+    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    docs/api/ants-threshold-image.md: "29aec916751265c0"
+    python/larmorx/ants/threshold.py: "2ee0e7e548c22b72"
+    validation/tools.toml: "e3b8062870e7069f"
 ---
 
 ## What it does {#what-it-does}
@@ -55,7 +55,7 @@ larmorx
 ```text
 Usage: ThresholdImage   ImageDimension ImageIn.ext outImage.ext  threshlo threshhi <insideValue> <outsideValue>
    ImageDimension ImageIn.ext outImage.ext  Otsu NumberofThresholds <maskImage.ext>
-   ImageDimension ImageIn.ext outImage.ext  Kmeans NumberofThresholds <maskImage.ext> (not supported by larmorx yet)
+   ImageDimension ImageIn.ext outImage.ext  Kmeans NumberofThresholds <maskImage.ext>
  Inclusive thresholds
 ```
 
@@ -81,7 +81,9 @@ Returns a float32 `lx.Image`: `inside` where `lower <= v <= upper` (the bounds c
 float32), else `outside`; `lower > upper` raises `ValueError` (ANTs aborts). Otsu's mode is a
 function of its own, `lx.ants.otsu_threshold(image, n_thresholds=1, *, mask=None, n_threads=1,
 upstream_defects="fix")`, which returns `OtsuResult(image, thresholds)`, the thresholds being
-the upper bounds of the chosen histogram bins.
+the upper bounds of the chosen histogram bins; and so has K-means, `lx.ants.kmeans_threshold(image,
+n_thresholds=1, *, mask=None, n_threads=1, upstream_defects="fix")`, which returns
+`KmeansResult(image, means)`.
 
 ```python
 import larmorx as lx
@@ -118,7 +120,7 @@ Each row joins an option of the original's command line with the Python argument
 | 7 <code><span class="nw">outsideValue</span></code> | <code><span class="nw">outside</span></code> | <code><span class="nw">0&#46;0</span></code> | default 0 |
 | 4 <code><span class="nw">Otsu</span></code>, 5 <code><span class="nw">NumberofThresholds</span></code> | <code><span class="nw">lx&#46;ants&#46;otsu&#95;threshold&#40;image&#44;</span> <span class="nw">n&#95;thresholds&#41;</span></code> |  | ITK's <code><span class="nw">OtsuMultipleThresholdsImageFilter</span></code>, 128 bins, labels <code><span class="nw">0&#46;&#46;n</span></code> |
 | 6 <code><span class="nw">maskImage&#46;ext</span></code> (with <code><span class="nw">Otsu</span></code>) | <code><span class="nw">lx&#46;ants&#46;otsu&#95;threshold&#40;&#46;&#46;&#46;&#44;</span> <span class="nw">mask&#61;&#46;&#46;&#46;&#41;</span></code> |  | ANTs' own code: region = mask value 1 (as <code><span class="nw">int</span></code>), 200 bins, labels <code><span class="nw">1&#46;&#46;n&#43;1</span></code> inside, 0 outside; the output takes the mask's geometry |
-| 4 <code><span class="nw">Kmeans</span></code>, 5 <code><span class="nw">NumberofThresholds</span></code>, 6 <code><span class="nw">maskImage&#46;ext</span></code> | – |  | not supported yet |
+| 4 <code><span class="nw">Kmeans</span></code>, 5 <code><span class="nw">NumberofThresholds</span></code>, 6 <code><span class="nw">maskImage&#46;ext</span></code> | <code><span class="nw">lx&#46;ants&#46;kmeans&#95;threshold&#40;image&#44;</span> <span class="nw">n&#95;thresholds&#44;</span> <span class="nw">&#42;&#44;</span> <span class="nw">mask&#61;None&#41;</span></code> |  | ITK's k-means on a k-d tree, from means spread evenly over the range; labels <code><span class="nw">1&#46;&#46;n&#43;1</span></code> by the classes' means, 0 outside the mask (its value 1) |
 | <code><span class="nw">ITK&#95;GLOBAL&#95;DEFAULT&#95;NUMBER&#95;OF&#95;THREADS</span></code> (or <code><span class="nw">NSLOTS</span></code>, as ITK reads them) | <code><span class="nw">n&#95;threads</span></code> | <code><span class="nw">1</span></code> | the result does not depend on it |
 
 ### LARMORX's own options {#larmorx-options}

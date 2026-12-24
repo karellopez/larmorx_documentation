@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "e788379678f0d071"
-    crates/larmorx-ants/src/cli/denoise_image.rs: "261344b4db29b096"
-    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    CHANGELOG.md: "7a94472a1aaa3c5e"
+    crates/larmorx-ants/src/cli/denoise_image.rs: "47634ded2e1886da"
+    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
     crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
-    docs/api/ants-denoise.md: "c576e5bfacbda98c"
-    python/larmorx/ants/denoise.py: "87af5cf9ba5c5aa4"
-    validation/tools.toml: "6c6d21238099af01"
+    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    docs/api/ants-denoise.md: "b420e4eda48cf16a"
+    python/larmorx/ants/denoise.py: "63b71a32ffb9d53a"
+    validation/tools.toml: "e3b8062870e7069f"
 ---
 
 ## What it does {#what-it-does}
@@ -49,36 +49,6 @@ larmorx
 ```
 
 **From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
-
-<details class="usage"><summary><code>DenoiseImage</code>'s usage text, as the replica prints it</summary>
-
-```text
-COMMAND:
-     DenoiseImage (larmorx port of ANTs v2.6.5)
-          Denoise an image using a spatially adaptive filter originally described in J. V.
-          Manjon, P. Coupe, Luis Marti-Bonmati, D. L. Collins, and M. Robles. Adaptive
-          Non-Local Means Denoising of MR Images With Spatially Varying Noise Levels, Journal
-          of Magnetic Resonance Imaging, 31:192-203, June 2010.
-
-OPTIONS:
-     -d, --image-dimensionality 2/3/4
-     -i, --input-image inputImageFilename
-     -n, --noise-model Rician/(Gaussian)
-     -x, --mask-image maskImageFilename
-     -s, --shrink-factor (1)/2/3/...
-     -p, --patch-radius 1
-                        1x1x1
-     -r, --search-radius 2
-                         2x2x2
-     -o, --output correctedImage
-                  [correctedImage,<noiseImage>]
-     --version
-     -v, --verbose (0)/1
-     -h
-     --help
-```
-
-</details>
 
 ## Python {#python}
 
@@ -130,17 +100,17 @@ Each row joins an option of the original's command line with the Python argument
 
 | ANTs option | Python | Default | Notes |
 |---|---|---|---|
-| <code><span class="nw">&#45;d</span> <span class="nw">2&#47;3&#47;4</span></code>, <code><span class="nw">&#45;&#45;image&#45;dimensionality</span></code> | <code><span class="nw">dimension</span></code> | <code><span class="nw">None</span></code> | default: the image's; a 4D file read with <code><span class="nw">&#45;d</span> <span class="nw">3</span></code> gives its first volume; in 4D, patches and search boxes extend along time too |
-| <code><span class="nw">&#45;i</span> <span class="nw">image</span></code>, <code><span class="nw">&#45;&#45;input&#45;image</span></code> | <code><span class="nw">image</span></code> |  | path, <code><span class="nw">lx&#46;Image</span></code>, nibabel image or <code><span class="nw">&#40;array&#44;</span> <span class="nw">affine&#41;</span></code>; read as <code><span class="nw">float</span></code> |
-| <code><span class="nw">&#45;n</span> <span class="nw">Rician&#47;&#40;Gaussian&#41;</span></code>, <code><span class="nw">&#45;&#45;noise&#45;model</span></code> | <code><span class="nw">noise&#95;model&#61;&#34;Rician&#34;</span></code> | <code><span class="nw">&#34;Rician&#34;</span></code> | **different default**: the command line's is Gaussian, Python's is Rician (sMRIPrep's choice). Case does not matter |
-| <code><span class="nw">&#45;x</span> <span class="nw">mask</span></code>, <code><span class="nw">&#45;&#45;mask&#45;image</span></code> | <code><span class="nw">mask</span></code> | <code><span class="nw">None</span></code> | read as <code><span class="nw">unsigned</span> <span class="nw">char</span></code> (0.4 → 0; values beyond 0 to 255 clamped, ANTS-06 in [Upstream defects](repo:docs/api/ants-denoise.md#upstream-defects-d13)); only voxels where it is not 0 are patch centres. Must be on the grid the filter runs on (the shrunk grid with <code><span class="nw">&#45;s</span></code> above 1) |
-| <code><span class="nw">&#45;s</span> <span class="nw">1</span></code>, <code><span class="nw">&#45;&#45;shrink&#45;factor</span></code> | <code><span class="nw">shrink&#95;factor&#61;1</span></code> | <code><span class="nw">1</span></code> | <code><span class="nw">ShrinkImageFilter</span></code> along every axis (time too); 0 acts as 1. The noise is resampled linearly onto the full grid |
-| <code><span class="nw">&#45;p</span> <span class="nw">1</span></code> / <code><span class="nw">&#45;p</span> <span class="nw">1x1x1</span></code>, <code><span class="nw">&#45;&#45;patch&#45;radius</span></code> | <code><span class="nw">patch&#95;radius&#61;1</span></code> / <code><span class="nw">&#40;1&#44;</span> <span class="nw">1&#44;</span> <span class="nw">1&#41;</span></code> | <code><span class="nw">1</span></code> | one value for every axis or one per axis |
-| <code><span class="nw">&#45;r</span> <span class="nw">2</span></code> / <code><span class="nw">&#45;r</span> <span class="nw">2x2x2</span></code>, <code><span class="nw">&#45;&#45;search&#45;radius</span></code> | <code><span class="nw">search&#95;radius&#61;2</span></code> / <code><span class="nw">&#40;2&#44;</span> <span class="nw">2&#44;</span> <span class="nw">2&#41;</span></code> | <code><span class="nw">2</span></code> | one value for every axis or one per axis |
-| <code><span class="nw">&#45;o</span> <span class="nw">out</span></code> / <code><span class="nw">&#45;o</span> <span class="nw">&#91;out&#44;noise&#93;</span></code>, <code><span class="nw">&#45;&#45;output</span></code> | the result |  | its <code><span class="nw">denoised</span></code> and <code><span class="nw">noise</span></code>, float32 images on the input's grid |
-| <code><span class="nw">&#45;v</span> <span class="nw">1</span></code>, <code><span class="nw">&#45;&#45;verbose</span></code> | (command line only) |  | ANTs' progress characters and the elapsed time |
-| <code><span class="nw">&#45;&#45;version</span></code> | (command line only) |  | the version line |
-| <code><span class="nw">&#45;h</span></code>, <code><span class="nw">&#45;&#45;help</span></code> | (command line only) |  | ANTs' short and long help |
+| <code><span class="nw">&#45;d</span> <span class="nw">2&#47;3&#47;4</span></code>, <code><span class="nw">&#45;&#45;image&#45;dimensionality</span></code> | <code><span class="nw">dimension</span></code> | <code><span class="nw">None</span></code> | default: the image's; a 4D file read with <code><span class="nw">&#45;d</span> <span class="nw">3</span></code> gives its first volume; in 4D, patches and search boxes extend along time too<span class="opt-help">ANTs: “This option forces the image to be treated as a specified-dimensional image.  If not specified, the program tries to infer the dimensionality from the input image.”</span> |
+| <code><span class="nw">&#45;i</span> <span class="nw">image</span></code>, <code><span class="nw">&#45;&#45;input&#45;image</span></code> | <code><span class="nw">image</span></code> |  | path, <code><span class="nw">lx&#46;Image</span></code>, nibabel image or <code><span class="nw">&#40;array&#44;</span> <span class="nw">affine&#41;</span></code>; read as <code><span class="nw">float</span></code><span class="opt-help">ANTs: “A scalar image is expected as input for noise correction.  ”</span> |
+| <code><span class="nw">&#45;n</span> <span class="nw">Rician&#47;&#40;Gaussian&#41;</span></code>, <code><span class="nw">&#45;&#45;noise&#45;model</span></code> | <code><span class="nw">noise&#95;model&#61;&#34;Rician&#34;</span></code> | <code><span class="nw">&#34;Rician&#34;</span></code> | **different default**: the command line's is Gaussian, Python's is Rician (sMRIPrep's choice). Case does not matter<span class="opt-help">ANTs: “Employ a Rician or Gaussian noise model.  ”</span> |
+| <code><span class="nw">&#45;x</span> <span class="nw">mask</span></code>, <code><span class="nw">&#45;&#45;mask&#45;image</span></code> | <code><span class="nw">mask</span></code> | <code><span class="nw">None</span></code> | read as <code><span class="nw">unsigned</span> <span class="nw">char</span></code> (0.4 → 0; values beyond 0 to 255 clamped, ANTS-06 in [Upstream defects](repo:docs/api/ants-denoise.md#upstream-defects-d13)); only voxels where it is not 0 are patch centres. Must be on the grid the filter runs on (the shrunk grid with <code><span class="nw">&#45;s</span></code> above 1)<span class="opt-help">ANTs: “If a mask image is specified, denoising is only performed in the mask region.  ”</span> |
+| <code><span class="nw">&#45;s</span> <span class="nw">1</span></code>, <code><span class="nw">&#45;&#45;shrink&#45;factor</span></code> | <code><span class="nw">shrink&#95;factor&#61;1</span></code> | <code><span class="nw">1</span></code> | <code><span class="nw">ShrinkImageFilter</span></code> along every axis (time too); 0 acts as 1. The noise is resampled linearly onto the full grid<span class="opt-help">ANTs: “Running noise correction on large images can be time consuming. To lessen computation time, the input image can be resampled. The shrink factor, specified as a single integer, describes this resampling.  Shrink factor = 1 is the default.”</span> |
+| <code><span class="nw">&#45;p</span> <span class="nw">1</span></code> / <code><span class="nw">&#45;p</span> <span class="nw">1x1x1</span></code>, <code><span class="nw">&#45;&#45;patch&#45;radius</span></code> | <code><span class="nw">patch&#95;radius&#61;1</span></code> / <code><span class="nw">&#40;1&#44;</span> <span class="nw">1&#44;</span> <span class="nw">1&#41;</span></code> | <code><span class="nw">1</span></code> | one value for every axis or one per axis<span class="opt-help">ANTs: “Patch radius.  Default = 1x1x1”</span> |
+| <code><span class="nw">&#45;r</span> <span class="nw">2</span></code> / <code><span class="nw">&#45;r</span> <span class="nw">2x2x2</span></code>, <code><span class="nw">&#45;&#45;search&#45;radius</span></code> | <code><span class="nw">search&#95;radius&#61;2</span></code> / <code><span class="nw">&#40;2&#44;</span> <span class="nw">2&#44;</span> <span class="nw">2&#41;</span></code> | <code><span class="nw">2</span></code> | one value for every axis or one per axis<span class="opt-help">ANTs: “Search radius.  Default = 2x2x2.”</span> |
+| <code><span class="nw">&#45;o</span> <span class="nw">out</span></code> / <code><span class="nw">&#45;o</span> <span class="nw">&#91;out&#44;noise&#93;</span></code>, <code><span class="nw">&#45;&#45;output</span></code> | the result |  | its <code><span class="nw">denoised</span></code> and <code><span class="nw">noise</span></code>, float32 images on the input's grid<span class="opt-help">ANTs: “The output consists of the noise corrected version of the input image.  Optionally, one can also output the estimated noise image.”</span> |
+| <code><span class="nw">&#45;v</span> <span class="nw">1</span></code>, <code><span class="nw">&#45;&#45;verbose</span></code> | (command line only) |  | ANTs' progress characters and the elapsed time<span class="opt-help">ANTs: “Verbose output.”</span> |
+| <code><span class="nw">&#45;&#45;version</span></code> | (command line only) |  | the version line<span class="opt-help">ANTs: “Get Version Information.”</span> |
+| <code><span class="nw">&#45;h</span></code>, <code><span class="nw">&#45;&#45;help</span></code> | (command line only) |  | ANTs' short and long help<span class="opt-help">ANTs: “Print the help menu (short version).”</span><span class="opt-help">ANTs: “Print the help menu.”</span> |
 | <code><span class="nw">ITK&#95;GLOBAL&#95;DEFAULT&#95;NUMBER&#95;OF&#95;THREADS</span></code> (or <code><span class="nw">NSLOTS</span></code>, as ITK reads them) | <code><span class="nw">n&#95;threads</span></code> | <code><span class="nw">1</span></code> | **ANTs' result depends on it; larmorx's does not**: it always gives ANTs' one-thread result |
 | <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> | <code><span class="nw">upstream&#95;defects</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> | <code><span class="nw">fix</span></code> (default) or <code><span class="nw">reproduce</span></code> ([Upstream defects](repo:docs/api/ants-denoise.md#upstream-defects-d13)) |
 

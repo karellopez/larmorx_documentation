@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "e788379678f0d071"
-    crates/larmorx-ants/src/cli/multiply_images.rs: "a2e58461cd050ee9"
-    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    CHANGELOG.md: "7a94472a1aaa3c5e"
+    crates/larmorx-ants/src/cli/multiply_images.rs: "2c976d7a1f4a3173"
+    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
     crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
-    docs/api/ants-multiply-images.md: "8654b5d953c88013"
-    python/larmorx/ants/threshold.py: "8eb31db682525d28"
-    validation/tools.toml: "6c6d21238099af01"
+    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    docs/api/ants-multiply-images.md: "87b90fe8a70b8d99"
+    python/larmorx/ants/threshold.py: "2ee0e7e548c22b72"
+    validation/tools.toml: "e3b8062870e7069f"
 ---
 
 ## What it does {#what-it-does}
@@ -102,7 +102,7 @@ Each row joins an option of the original's command line with the Python argument
 
 | ANTs argument (positional) | Python | Default | Notes |
 |---|---|---|---|
-| 1 <code><span class="nw">ImageDimension</span></code> | – |  | 2, 3, 4 (ANTs also accepts 1); Python takes any array shape |
+| 1 <code><span class="nw">ImageDimension</span></code> | – |  | 1, 2, 3, 4; Python takes any array shape |
 | 2 <code><span class="nw">img1</span></code> | <code><span class="nw">image</span></code> |  | the product is at its voxel indices |
 | 3 <code><span class="nw">img2</span></code> or a number | <code><span class="nw">other</span></code> |  | an image (its geometry is ignored: it may be larger; smaller is ANTS-07 in [Upstream defects](repo:docs/api/ants-multiply-images.md#upstream-defects-d13)) or a number. On the command line images of vectors or tensors (2 or 3 components in 2D, 3, 6 or 7 in 3D, 2, 3, 4, 6 or 7 in 4D) are multiplied component by component, by an image of as many, a scalar image or a number; in Python by an array of the same shape or a number |
 | 4 <code><span class="nw">product</span></code> | the result |  | without an output name ANTs prints "missing output filename" and aborts; larmorx exits 1 |

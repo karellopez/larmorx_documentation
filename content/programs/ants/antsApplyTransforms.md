@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "e788379678f0d071"
-    crates/larmorx-ants/src/cli/apply_transforms.rs: "cf49a7a221ecbca1"
-    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    CHANGELOG.md: "7a94472a1aaa3c5e"
+    crates/larmorx-ants/src/cli/apply_transforms.rs: "5a295965739293e0"
+    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
     crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
-    docs/api/ants-apply-transforms.md: "6edb70cd0c130d3e"
-    python/larmorx/ants/apply_transforms.py: "b0ccb0ba60b0f449"
-    validation/tools.toml: "6c6d21238099af01"
+    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    docs/api/ants-apply-transforms.md: "7cc3e87654ea5377"
+    python/larmorx/ants/apply_transforms.py: "37f072e96d158115"
+    validation/tools.toml: "e3b8062870e7069f"
 ---
 
 ## What it does {#what-it-does}
@@ -254,7 +254,8 @@ do not call the platform's maths are bit-identical to ANTs as built, the 65 that
 correctly rounded maths, headers and printed text included. The 52 transform-output cases write
 ANTs' files: text and MATLAB byte for byte, NIfTI fields bit for bit, HDF5 dataset for dataset.
 The corrected order of a chain's rotations (ANTS-187, ITK-120) is checked against ANTs itself, through
-the one affine transform it collapses the chain to. All 14 of fMRIPrep's
+the one affine transform it collapses the chain to, and against the mapping measured from ANTs' own
+resampling ([how far ANTs's directions are off](repo:docs/api/ants-apply-transforms.md#how-far-antss-directions-are-off)). All 14 of fMRIPrep's
 `--float 1` outputs in the ds000005 oracle run are byte-identical to fMRIPrep's own
 ([stage record](repo:docs/validation/fmriprep-stages.md)). Compared with ANTs' defects reproduced
 (`LARMORX_UPSTREAM_DEFECTS=reproduce`); the record's "D13 fix pass" lists what larmorx's

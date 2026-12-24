@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "e788379678f0d071"
+    CHANGELOG.md: "7a94472a1aaa3c5e"
     crates/larmorx-ants/src/cli/image_math/mod.rs: "f9f3cb4b0d860130"
-    crates/larmorx-cli/src/replica.rs: "a90725182dacf49d"
+    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
     crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "2e6af97f04edad55"
-    docs/api/ants-image-math.md: "1edcf3ed4dca018e"
+    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    docs/api/ants-image-math.md: "eae57ba1498ab6e1"
     python/larmorx/ants/image_math.py: "50187f18532861d3"
-    validation/tools.toml: "6c6d21238099af01"
+    validation/tools.toml: "e3b8062870e7069f"
 ---
 
 ## What it does {#what-it-does}
@@ -245,6 +245,7 @@ The API page [docs/api/ants-image-math.md](repo:docs/api/ants-image-math.md) hol
 - [Typed functions](repo:docs/api/ants-image-math.md#typed-functions)
 - [Values, votes, grids and time series](repo:docs/api/ants-image-math.md#values-votes-grids-and-time-series)
 - [Command-line behaviour (as in ANTs)](repo:docs/api/ants-image-math.md#command-line-behaviour-as-in-ants)
+- [Checked on known values](repo:docs/api/ants-image-math.md#checked-on-known-values)
 - [Behaviour worth knowing](repo:docs/api/ants-image-math.md#behaviour-worth-knowing)
 - [Upstream defects (D13)](repo:docs/api/ants-image-math.md#upstream-defects-d13)
 - [Deliberate differences](repo:docs/api/ants-image-math.md#deliberate-differences)
