@@ -15,15 +15,15 @@ reference:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0 AND CC-BY-4.0", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "7a94472a1aaa3c5e"
+    CHANGELOG.md: "f0499fa07c8b1fd4"
     crates/larmorx-afni/src/cli/automask.rs: "b2304a19276b469c"
     crates/larmorx-afni/src/settings.rs: "8b2560253b92f512"
-    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
-    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    crates/larmorx-cli/src/replica.rs: "7a30023c4ff46d25"
+    crates/larmorx-core/src/cli.rs: "aa1d72c24ab76be8"
+    crates/larmorx-core/src/defects.rs: "95e30caba03c314e"
     docs/api/afni-automask.md: "5ea70d6aa84dab74"
     python/larmorx/afni/automask.py: "4bf4fd465a0d0a8b"
-    validation/tools.toml: "e3b8062870e7069f"
+    validation/tools.toml: "c8cbeb047822a664"
 ---
 
 ## What it does {#what-it-does}
@@ -43,10 +43,11 @@ larmorx
         [--n-threads N]
         [--implementation auto|replica|clean-room]
         [--upstream-defects fix|reproduce]
+        [--personal-details ]
         afni 3dAutomask ...
 ```
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
 <details class="usage"><summary><code>3dAutomask</code>'s usage text, as the clean room prints it</summary>
 
@@ -158,15 +159,16 @@ Each row joins an option of the original's command line with the Python argument
 
 ### LARMORX's own options {#larmorx-options}
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
-They stand between `larmorx` and `afni` on the command line (`larmorx --n-threads 4 afni 3dAutomask ...`) and are arguments of `lx.afni.automask`. Each one given wins over its environment variable, which keeps working.
+They stand between `larmorx` and `afni` on the command line (`larmorx --n-threads 4 afni 3dAutomask ...`); `lx.afni.automask` takes `n_threads` and `implementation` and `upstream_defects` as arguments, and the other is the command line's only. Each one given wins over its environment variable, which keeps working.
 
 | Command line, then Python | What it does |
 |---|---|
 | <code><span class="nw">&#45;&#45;n&#45;threads</span></code> <code><span class="nw">N</span></code><br><code><span class="nw">n&#95;threads&#61;1</span></code> | Threads (0 = all); the result does not depend on it. Default: every logical CPU on the command line (<code><span class="nw">0</span></code>), <code><span class="nw">1</span></code> in Python. The variable <code><span class="nw">OMP&#95;NUM&#95;THREADS</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;implementation</span></code> <code><span class="nw">auto&#124;replica&#124;clean&#45;room</span></code><br><code><span class="nw">implementation&#61;&#34;auto&#34;</span></code> | <code><span class="nw">&#34;auto&#34;</span></code> (default) and <code><span class="nw">&#34;replica&#34;</span></code>: the bit-exact replica; <code><span class="nw">&#34;clean&#45;room&#34;</span></code> (<code><span class="nw">&#34;original&#34;</span></code>, 0.1.0rc1's spelling, still works): the clean room. The variable <code><span class="nw">LARMORX&#95;IMPLEMENTATION</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;upstream&#45;defects</span></code> <code><span class="nw">fix&#124;reproduce</span></code><br><code><span class="nw">upstream&#95;defects&#61;&#34;fix&#34;</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> (default) or <code><span class="nw">&#34;reproduce&#34;</span></code> (AFNI's output); a <code><span class="nw">UpstreamDefectWarning</span></code> names each defect that changed the result. The variable <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> in 0.1.0rc1. |
+| <code><span class="nw">&#45;&#45;personal&#45;details</span></code> ``<br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;afni&#46;automask</span></code> takes no <code><span class="nw">personal&#95;details</span></code>. The variable `` in 0.1.0rc1. |
 
 ## Examples {#examples}
 

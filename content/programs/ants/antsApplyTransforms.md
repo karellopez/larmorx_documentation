@@ -15,14 +15,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "7a94472a1aaa3c5e"
-    crates/larmorx-ants/src/cli/apply_transforms.rs: "5a295965739293e0"
-    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
-    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
-    docs/api/ants-apply-transforms.md: "7cc3e87654ea5377"
+    CHANGELOG.md: "f0499fa07c8b1fd4"
+    crates/larmorx-ants/src/cli/apply_transforms.rs: "664306bb5b82cba9"
+    crates/larmorx-cli/src/replica.rs: "7a30023c4ff46d25"
+    crates/larmorx-core/src/cli.rs: "aa1d72c24ab76be8"
+    crates/larmorx-core/src/defects.rs: "95e30caba03c314e"
+    docs/api/ants-apply-transforms.md: "03cdeb16dc130726"
     python/larmorx/ants/apply_transforms.py: "37f072e96d158115"
-    validation/tools.toml: "e3b8062870e7069f"
+    validation/tools.toml: "c8cbeb047822a664"
 ---
 
 ## What it does {#what-it-does}
@@ -44,10 +44,11 @@ larmorx
         [--n-threads N]
         [--implementation auto|replica|clean-room]
         [--upstream-defects fix|reproduce]
+        [--personal-details ]
         ants antsApplyTransforms ...
 ```
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
 ## Python {#python}
 
@@ -183,15 +184,16 @@ Each row joins an option of the original's command line with the Python argument
 
 ### LARMORX's own options {#larmorx-options}
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
-They stand between `larmorx` and `ants` on the command line (`larmorx --n-threads 4 ants antsApplyTransforms ...`); `lx.ants.apply_transforms` takes `n_threads` and `upstream_defects` as arguments, and the other is the command line's only. Each one given wins over its environment variable, which keeps working.
+They stand between `larmorx` and `ants` on the command line (`larmorx --n-threads 4 ants antsApplyTransforms ...`); `lx.ants.apply_transforms` takes `n_threads` and `upstream_defects` as arguments, and the others are the command line's only. Each one given wins over its environment variable, which keeps working.
 
 | Command line, then Python | What it does |
 |---|---|
 | <code><span class="nw">&#45;&#45;n&#45;threads</span></code> <code><span class="nw">N</span></code><br><code><span class="nw">n&#95;threads&#61;1</span></code> | Worker threads (0 = all). The result does not depend on it. Default: every logical CPU on the command line (<code><span class="nw">0</span></code>), <code><span class="nw">1</span></code> in Python. The variable <code><span class="nw">OMP&#95;NUM&#95;THREADS</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;implementation</span></code> <code><span class="nw">auto&#124;replica&#124;clean&#45;room</span></code><br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;ants&#46;apply&#95;transforms</span></code> takes no <code><span class="nw">implementation</span></code>. The variable <code><span class="nw">LARMORX&#95;IMPLEMENTATION</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;upstream&#45;defects</span></code> <code><span class="nw">fix&#124;reproduce</span></code><br><code><span class="nw">upstream&#95;defects&#61;&#34;fix&#34;</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> (the default) corrects ITK's and ANTs' defects: the floor of indices just below an integer (ITK-01), versors that fail to load in single precision (ITK-10), the <code><span class="nw">dtype</span></code> cast (ANTS-06), the order in which a chain's rotations turn vectors and tensors (ANTS-187, ITK-120), a scale in the header of a vector image (ITK-121); <code><span class="nw">&#34;reproduce&#34;</span></code> gives ANTs' result, MultiLabel's <code><span class="nw">alpha</span></code> ignored as ANTs ignores it (ANTS-33). An <code><span class="nw">UpstreamDefectWarning</span></code> names each defect that changed the result (<code><span class="nw">docs&#47;api&#47;upstream&#45;defects&#46;md</span></code>). The variable <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> in 0.1.0rc1. |
+| <code><span class="nw">&#45;&#45;personal&#45;details</span></code> ``<br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;ants&#46;apply&#95;transforms</span></code> takes no <code><span class="nw">personal&#95;details</span></code>. The variable `` in 0.1.0rc1. |
 
 ## Examples {#examples}
 

@@ -15,13 +15,13 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "7a94472a1aaa3c5e"
-    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
-    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    CHANGELOG.md: "f0499fa07c8b1fd4"
+    crates/larmorx-cli/src/replica.rs: "7a30023c4ff46d25"
+    crates/larmorx-core/src/cli.rs: "aa1d72c24ab76be8"
+    crates/larmorx-core/src/defects.rs: "95e30caba03c314e"
     docs/api/nipype-run.md: "50047e270afff29e"
     python/larmorx/nipype/_run.py: "1257e62ec85512cb"
-    validation/tools.toml: "e3b8062870e7069f"
+    validation/tools.toml: "c8cbeb047822a664"
 ---
 
 ## What it does {#what-it-does}
@@ -65,10 +65,11 @@ larmorx
         [--n-threads N]
         [--implementation auto|replica|clean-room]
         [--upstream-defects fix|reproduce]
+        [--personal-details ]
         nipype run ...
 ```
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
 ## Python {#python}
 
@@ -105,15 +106,16 @@ Each row joins an option of the original's command line with the Python argument
 
 ### LARMORX's own options {#larmorx-options}
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
-They stand between `larmorx` and `fmriprep` on the command line (`larmorx --n-threads 4 nipype run ...`); `lx.nipype.run` takes `n_threads` and `upstream_defects` as arguments, and the other is the command line's only. Each one given wins over its environment variable, which keeps working.
+They stand between `larmorx` and `fmriprep` on the command line (`larmorx --n-threads 4 nipype run ...`); `lx.nipype.run` takes `n_threads` and `upstream_defects` as arguments, and the others are the command line's only. Each one given wins over its environment variable, which keeps working.
 
 | Command line, then Python | What it does |
 |---|---|
 | <code><span class="nw">&#45;&#45;n&#45;threads</span></code> <code><span class="nw">N</span></code><br><code><span class="nw">n&#95;threads&#61;None</span></code> | Default: every logical CPU on the command line (<code><span class="nw">0</span></code>), <code><span class="nw">None</span></code> in Python. The variable <code><span class="nw">OMP&#95;NUM&#95;THREADS</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;implementation</span></code> <code><span class="nw">auto&#124;replica&#124;clean&#45;room</span></code><br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;nipype&#46;run</span></code> takes no <code><span class="nw">implementation</span></code>. The variable <code><span class="nw">LARMORX&#95;IMPLEMENTATION</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;upstream&#45;defects</span></code> <code><span class="nw">fix&#124;reproduce</span></code><br><code><span class="nw">upstream&#95;defects&#61;None</span></code> | The variable <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> in 0.1.0rc1. |
+| <code><span class="nw">&#45;&#45;personal&#45;details</span></code> ``<br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;nipype&#46;run</span></code> takes no <code><span class="nw">personal&#95;details</span></code>. The variable `` in 0.1.0rc1. |
 
 ## Examples {#examples}
 

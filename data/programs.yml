@@ -621,6 +621,26 @@ groups:
         ports:
           - {kind: replica, name: "replica", package: larmorx-gpl, status: "experimental", next_release: false}
           - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+  - id: dcm2niix
+    name: "dcm2niix"
+    original: "dcm2niix v1.0.20241211"
+    count: "1 program"
+    summary: "The scanner's DICOM files as images with BIDS sidecars, gradient tables and names by pattern: the whole program, on the command line and in Python."
+    ports:
+      - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", count: 1, next_release: true}
+    programs:
+      - name: "dcm2niix"
+        kind: program
+        command: "larmorx dcm2niix"
+        also: ""
+        python: "lx.dcm2niix"
+        does: "Turns a folder of DICOM files into images with BIDS sidecars and gradient tables, as NIfTI, NRRD, MGH or JNIfTI files or in memory."
+        original: "dcm2niix v1.0.20241211"
+        api: "docs/api/dcm2niix.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx, status: "experimental", next_release: true}
   - id: sdcflows
     name: "sdcflows"
     original: "sdcflows 2.17.1, with niworkflows 1.15.4 and pybids 0.22.0"
@@ -792,11 +812,11 @@ groups:
   - id: freesurfer
     name: "FreeSurfer"
     original: "FreeSurfer 8.2.0"
-    count: "40 programs"
+    count: "43 programs"
     summary: "`mri_em_register` and `mri_ca_register`, recon-all's affine and nonlinear registrations to its atlas, `mri_ca_label`, its labels of the brain's structures, and `talairach_avi`, its Talairach step. recon-all's other programs are being ported: a replica in its own package, `larmorx-freesurfer`, and a clean room built for speed."
     ports:
-      - {kind: replica, name: "replica", package: larmorx-freesurfer, licence: "FreeSurfer Software License: research use only", count: 39, next_release: true}
-      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 25, next_release: true}
+      - {kind: replica, name: "replica", package: larmorx-freesurfer, licence: "FreeSurfer Software License: research use only", count: 42, next_release: true}
+      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 29, next_release: true}
     programs:
       - name: "mri_ca_register"
         kind: program
@@ -1108,6 +1128,19 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+      - name: "mri_ca_normalize"
+        kind: program
+        command: "larmorx freesurfer mri_ca_normalize"
+        also: ""
+        python: "lx.freesurfer.mri_ca_normalize"
+        does: "Evens the brightness of a head, so that its white matter is equally bright everywhere, by an atlas of the brain."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-ca-normalize.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_convert"
         kind: program
         command: "larmorx freesurfer mri_convert"
@@ -1229,6 +1262,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_volsynth"
         kind: program
         command: "larmorx freesurfer mri_volsynth"
@@ -1285,6 +1319,32 @@ groups:
         does: "Inflates a surface of the cortex: the folds open, and each vertex says how deep it lay in them."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-inflate.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mris_place_surface"
+        kind: program
+        command: "larmorx freesurfer mris_place_surface"
+        also: ""
+        python: "lx.freesurfer.mris_place_surface"
+        does: "Moves a surface to where the gray matter begins (`white`) or ends (`pial`) in the image."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mris-place-surface.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mris_sphere"
+        kind: program
+        command: "larmorx freesurfer mris_sphere"
+        also: ""
+        python: "lx.freesurfer.mris_sphere"
+        does: "Spreads a closed surface of the cortex over a sphere, and keeps the distances along it as well as a sphere allows."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mris-sphere.md"
         evidence: ""
         reference: ""
         ports:

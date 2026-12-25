@@ -16,14 +16,14 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-nc, licence: "FSL Licence: non-commercial use only", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "7a94472a1aaa3c5e"
-    crates/larmorx-cli/src/replica.rs: "159fd8281e4fd406"
-    crates/larmorx-core/src/cli.rs: "efecd2d384954f74"
-    crates/larmorx-core/src/defects.rs: "5608c0a32d322a63"
+    CHANGELOG.md: "f0499fa07c8b1fd4"
+    crates/larmorx-cli/src/replica.rs: "7a30023c4ff46d25"
+    crates/larmorx-core/src/cli.rs: "aa1d72c24ab76be8"
+    crates/larmorx-core/src/defects.rs: "95e30caba03c314e"
     crates/larmorx-fsl/src/cli/ssroi.rs: "6e47240580da4547"
     docs/api/fsl-roi.md: "eaded1db765eeabc"
     python/larmorx/fsl/regions.py: "8b0848530989c81c"
-    validation/tools.toml: "e3b8062870e7069f"
+    validation/tools.toml: "c8cbeb047822a664"
 ---
 
 ## What it does {#what-it-does}
@@ -47,10 +47,11 @@ larmorx
         [--n-threads N]
         [--implementation auto|replica|clean-room]
         [--upstream-defects fix|reproduce]
+        [--personal-details ]
         fsl standard_space_roi ...
 ```
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
 <details class="usage"><summary><code>standard_space_roi</code>'s usage text, as the clean room prints it</summary>
 
@@ -135,15 +136,16 @@ Each row joins an option of the original's command line with the Python argument
 
 ### LARMORX's own options {#larmorx-options}
 
-**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room) and `LARMORX_UPSTREAM_DEFECTS`.
+**From the next release.** In 0.1.0rc1, set the variables instead: `OMP_NUM_THREADS`, `LARMORX_IMPLEMENTATION` (`original` for the clean room), `LARMORX_UPSTREAM_DEFECTS` and ``.
 
-They stand between `larmorx` and `fsl` on the command line (`larmorx --n-threads 4 fsl standard_space_roi ...`) and are arguments of `lx.fsl.standard_space_roi`. Each one given wins over its environment variable, which keeps working.
+They stand between `larmorx` and `fsl` on the command line (`larmorx --n-threads 4 fsl standard_space_roi ...`); `lx.fsl.standard_space_roi` takes `n_threads` and `implementation` and `upstream_defects` as arguments, and the other is the command line's only. Each one given wins over its environment variable, which keeps working.
 
 | Command line, then Python | What it does |
 |---|---|
 | <code><span class="nw">&#45;&#45;n&#45;threads</span></code> <code><span class="nw">N</span></code><br><code><span class="nw">n&#95;threads&#61;1</span></code> | Threads (0 = all), given to the program as <code><span class="nw">OMP&#95;NUM&#95;THREADS</span></code> and to the reading and writing of images; the result does not depend on it. Default: every logical CPU on the command line (<code><span class="nw">0</span></code>), <code><span class="nw">1</span></code> in Python. The variable <code><span class="nw">OMP&#95;NUM&#95;THREADS</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;implementation</span></code> <code><span class="nw">auto&#124;replica&#124;clean&#45;room</span></code><br><code><span class="nw">implementation&#61;&#34;auto&#34;</span></code> | <code><span class="nw">&#34;auto&#34;</span></code> (default): the replica when <code><span class="nw">larmorx&#45;nc</span></code> is installed, else the clean room; <code><span class="nw">&#34;replica&#34;</span></code> or <code><span class="nw">&#34;clean&#45;room&#34;</span></code> (<code><span class="nw">&#34;original&#34;</span></code>, 0.1.0rc1's spelling, still works). The variable <code><span class="nw">LARMORX&#95;IMPLEMENTATION</span></code> in 0.1.0rc1. |
 | <code><span class="nw">&#45;&#45;upstream&#45;defects</span></code> <code><span class="nw">fix&#124;reproduce</span></code><br><code><span class="nw">upstream&#95;defects&#61;&#34;fix&#34;</span></code> | <code><span class="nw">&#34;fix&#34;</span></code> (default) or <code><span class="nw">&#34;reproduce&#34;</span></code>: FSL's defects corrected, or FSL's behaviour (<code><span class="nw">docs&#47;api&#47;fsl&#45;roi&#46;md</span></code>, "Defects of the original, corrected by default"). The variable <code><span class="nw">LARMORX&#95;UPSTREAM&#95;DEFECTS</span></code> in 0.1.0rc1. |
+| <code><span class="nw">&#45;&#45;personal&#45;details</span></code> ``<br>(no Python argument) | The command line's only: <code><span class="nw">lx&#46;fsl&#46;standard&#95;space&#95;roi</span></code> takes no <code><span class="nw">personal&#95;details</span></code>. The variable `` in 0.1.0rc1. |
 
 ## Examples {#examples}
 
