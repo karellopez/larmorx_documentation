@@ -4,7 +4,7 @@ kicker: Evidence · LARMORX's own
 lede: >-
   To compare people's brains on the cortical surface, each person's folds are laid on those of a standard. fMRIPrep
   uses MSM for it, a program whose licence and patents keep it out of LARMORX. `lx.surface.register` is LARMORX's own method in its
-  place: it takes one to three seconds a hemisphere instead of half an hour. This page sets it beside MSM and FreeSurfer's
+  place: it takes one to four seconds a hemisphere instead of half an hour. This page sets it beside MSM and FreeSurfer's
   registration on people who were never used to tune it, with what is better, what is not, and what nobody can say.
 description: >-
   LARMORX's own registration of cortical surfaces beside MSM and FreeSurfer's: five people's and fifty people's results on a
