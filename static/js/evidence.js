@@ -22,7 +22,7 @@
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
-  var EV = window.LX_EVIDENCE = { docs: {}, viewers: [] };
+  var EV = window.LX_EVIDENCE = window.LX_EVIDENCE || { docs: {}, viewers: [] };
 
   /* ------------------------------------------------------------------ util */
   function el(tag, attrs, kids) {
@@ -68,7 +68,7 @@
     var expo = Math.abs(v) < 1e-3 || Math.abs(v) >= 1e7;
     for (var p = 1; p <= max; p++) {
       var s = expo ? v.toExponential(p - 1) : v.toPrecision(p);
-      if (same(parseFloat(s))) return tidy(s);
+      if (same(parseFloat(s))) return tidy(!expo && s.indexOf('e') >= 0 ? String(v) : s); // 30, not 3e1
     }
     return tidy(expo ? v.toExponential(max - 1) : v.toPrecision(max));
   }
@@ -110,9 +110,16 @@
     i4: { arr: Int32Array, bits: Uint32Array, size: 4 },
     u4: { arr: Uint32Array, bits: Uint32Array, size: 4 }
   };
+  /* A connection dropped on the way (an example asks for a dozen files at once) is tried again, twice. */
+  function tryFetch(url, more) {
+    return fetch(url).catch(function (e) {
+      if (!more) throw e;
+      return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return tryFetch(url, more - 1); });
+    });
+  }
   var blobCache = {};
   function fetchBlob(base, name) {
-    if (!blobCache[base + name]) blobCache[base + name] = fetch(base + name).then(function (r) {
+    if (!blobCache[base + name]) blobCache[base + name] = tryFetch(base + name, 2).then(function (r) {
       if (!r.ok) throw new Error(name + ': ' + r.status);
       if (!window.DecompressionStream) throw new Error('this browser cannot decompress the images');
       return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
@@ -221,6 +228,7 @@
       scale: def.scale || 'linear', win: {}, panels: def.panels.slice(), diffs: def.diffs.slice(), swipe: 0.5
     };
     this.cells = {}; this.loaded = {};
+    this.focus();
     this.build();
     this.store.getMask().then(function () { self.update(); }).catch(function (e) { self.fail(e); });
   }
@@ -299,7 +307,7 @@
     var reset = el('button', { type: 'button', class: 'ev-btn', text: 'Reset view' });
     zoomIn.addEventListener('click', function () { self.zoomBy(1.6); });
     zoomOut.addEventListener('click', function () { self.zoomBy(1 / 1.6); });
-    reset.addEventListener('click', function () { s.zoom = 1; s.cx = s.cy = 0.5; var d = ex['default']; s.voxel = d.voxel.slice(0, 3); s.t = d.t || 0; s.plane = d.plane; self.syncControls(); self.layout(); self.update(); });
+    reset.addEventListener('click', function () { var d = ex['default']; s.voxel = d.voxel.slice(0, 3); s.t = d.t || 0; s.plane = d.plane; self.focus(); self.syncControls(); self.layout(); self.update(); });
     if (this.goSel.options.length) { tools.appendChild(this.goSel); tools.appendChild(go); }
     tools.appendChild(zoomOut); tools.appendChild(zoomIn); tools.appendChild(reset);
     bar2.appendChild(tools);
@@ -547,6 +555,12 @@
       e.preventDefault(); self.syncControls(); self.update();
     });
   };
+  /* An example about a few voxels opens near its crosshair (the default view's zoom). */
+  Viewer.prototype.focus = function () {
+    var s = this.s, z = this.ex['default'].zoom || 1, P = PLANES[s.plane], nu = this.shape[P.u], nv = this.shape[P.v];
+    s.zoom = z; s.cx = s.cy = 0.5;
+    if (z > 1) { s.cx = ((P.flipU ? nu - 1 - s.voxel[P.u] : s.voxel[P.u]) + 0.5) / nu; s.cy = (nv - 1 - s.voxel[P.v] + 0.5) / nv; }
+  };
   Viewer.prototype.zoomBy = function (f) {
     this.s.zoom = clamp(this.s.zoom * f, 1, 16);
     if (this.s.zoom === 1) this.s.cx = this.s.cy = 0.5;
@@ -688,7 +702,8 @@
   };
   Viewer.prototype.diffRange = function (ids) {
     var o = this.s.output, self = this, m = 0;
-    ids.forEach(function (id) { var d = self.ex.diffById[id].display; if (d && d[o]) m = Math.max(m, d[o].max_abs); });
+    // a comparison may state its own range (what a program changed: a few voxels change far more)
+    ids.forEach(function (id) { var x = self.ex.diffById[id], d = x.display; if (d && d[o]) m = Math.max(m, x.range && x.range[o] || d[o].max_abs); });
     return m;
   };
   Viewer.prototype.diffImg = function (did, range) {
@@ -819,7 +834,7 @@
     this.colorbar.appendChild(el('span', { class: 'ev-cb-l', text: MINUS + sig(r) }));
     this.colorbar.appendChild(el('span', { class: 'ev-cb-bar', style: 'background:' + grad }));
     this.colorbar.appendChild(el('span', { class: 'ev-cb-r', text: '+' + sig(r) + unit }));
-    this.colorbar.appendChild(el('span', { class: 'ev-cb-note', text: 'Differences, A − B, on one symmetric scale: ± the largest |Δ| of the shown differences inside the displayed brain' + (s.scale === 'log' ? '; log scale over six decades below it' : '') + '. Any non-zero difference is tinted; zero is the paper.' }));
+    this.colorbar.appendChild(el('span', { class: 'ev-cb-note', text: 'Differences, A − B, on one symmetric scale: ± ' + (shown.some(function (d) { var x = self.ex.diffById[d]; return x.range && x.range[o]; }) ? 'the size that 99.5 % of the changed voxels stay within' : 'the largest |Δ| of the shown differences inside the displayed brain') + (s.scale === 'log' ? '; log scale over six decades below it' : '') + '. Any non-zero difference is tinted; zero is the paper.' }));
   };
 
   /* The crosshair's voxel: its coordinates and the exact value of every panel there. */
@@ -1190,6 +1205,7 @@
   EV.checkViewers = function () {
     var out = [];
     return Promise.all(EV.viewers.map(function (vw) {
+      if (vw.check) return vw.check().then(function (rows) { rows.forEach(function (x) { out.push(x); }); });
       var ex = vw.ex;
       return Promise.all(ex.diffs.map(function (x) {
         return Promise.all(Object.keys(x.display || {}).map(function (o) {
@@ -1207,13 +1223,19 @@
     })).then(function () { return out; });
   };
 
+  /* What the surface viewer shares with this one. */
+  EV.kit = { el: el, clamp: clamp, sig: sig, count: count, f32: f32, segmented: segmented, field: field, pmark: pmark, pal: pal, mix: mix, reduced: reduced,
+    Store: Store, PORTS: PORTS, shownPanels: shownPanels, shownDiffs: shownDiffs, MINUS: MINUS };
+
   /* ================================================================ start */
   function start() {
     doc.querySelectorAll('.ev-example').forEach(function (sec) {
       var go = function () {
         loadDoc(sec.getAttribute('data-ev-src')).then(function (d) {
           var ex = d.examples.filter(function (e) { return e.id === sec.getAttribute('data-ev-example'); })[0];
-          EV.viewers.push(new Viewer(sec, d, ex, sec.getAttribute('data-ev-blobs')));
+          // an example on a surface has its own viewer (static/js/surface-example.js)
+          var V = ex.surface ? EV.SurfaceViewer : Viewer;
+          EV.viewers.push(new V(sec, d, ex, sec.getAttribute('data-ev-blobs')));
         }).catch(function (e) { sec.classList.add('ev-failed'); console.error(e); });
       };
       if ('IntersectionObserver' in window) {

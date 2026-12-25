@@ -1,0 +1,7170 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-mris-curvature",
+ "title": "mris_curvature",
+ "provenance": {
+  "exporter": "1d6bba00ac31a5e574db0d7d155a517c52cda815",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-mris-curvature.json",
+    "sha256": "4ea70d37feccbaedc4e7f2f77998e4a01dd9a347c80a87a429049a548f9f4139",
+    "generated": "2026-12-25",
+    "larmorx_commit": "f1e7542e6"
+   },
+   {
+    "path": "docs/validation/freesurfer-mris-curvature.md",
+    "sha256": "58fe0eddc5bf096d833c9dc132e3143b72ecec3a15f7d6a5f6aa04722e2e5bce",
+    "generated": "2026-12-25",
+    "larmorx_commit": "f1e7542e6"
+   },
+   {
+    "path": "docs/validation/freesurfer-curvature.json",
+    "sha256": "07b91316317487988494f7b3b7b53631194343515158411c7bf9b3789513807f",
+    "generated": "2026-12-25",
+    "larmorx_commit": "964121e624fc"
+   },
+   {
+    "path": "docs/validation/freesurfer-curvature.md",
+    "sha256": "6fbfd7deec83522a992d1223924e51d2898b4f5e35c271364a7ec045089df6bc",
+    "generated": "2026-12-25",
+    "larmorx_commit": "964121e624fc"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-mris-curvature/white-ds000005-sub-01-lh",
+    "description": "recon-all's mris_curvature call on the white surface, lh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:55:24+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.38
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.29
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.24
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.78
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.5
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.82
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "lh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.68
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-curvature/inflated-ds000005-sub-01-lh",
+    "description": "recon-all's mris_curvature call on the inflated surface, lh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:56:27+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 32.11
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 32.18
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 7.91
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 9.58
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 4.21
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 4.32
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 4.58
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-curvature/inflated-ds005003-sub-RS001-lh",
+    "description": "recon-all's mris_curvature call on the inflated surface, lh on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:57:41+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 42.65
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 50.81
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 15.25
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 12.12
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 6.24
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 6.79
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-seed",
+       "1234",
+       "-thresh",
+       ".999",
+       "-n",
+       "-a",
+       "5",
+       "-w",
+       "-distances",
+       "10",
+       "10",
+       "lh.inflated"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 8.38
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-curvature/white-ds000228-sub-pixar008-rh",
+    "description": "recon-all's mris_curvature call on the white surface, rh on ds000228-sub-pixar008-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:58:10+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.16
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.06
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.75
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.71
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.5
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.37
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_curvature",
+       "-w",
+       "-seed",
+       "1234",
+       "rh.white.preaparc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.49
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-mris-curvature --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "replica",
+   "label": "replica against the original: FreeSurfer mris_curvature 8.2.0 (standard comparison)",
+   "short": "replica",
+   "record": "docs/validation/freesurfer-mris-curvature.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 117,
+    "verdicts": {
+     "bit-identical": 99,
+     "both-reject": 18
+    }
+   },
+   "agreement": [
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 76
+     }
+    },
+    {
+     "category": "options",
+     "counts": {
+      "bit-identical": 23,
+      "both-reject": 18
+     }
+    }
+   ],
+   "title": "Agreement, replica against the original: FreeSurfer `mris_curvature` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "replica"
+  },
+  {
+   "id": "clean-room",
+   "label": "clean room against the original: FreeSurfer mris_curvature 8.2.0 (standard comparison)",
+   "short": "clean room",
+   "record": "docs/validation/freesurfer-curvature.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 22,
+    "verdicts": {
+     "bit-identical": 22
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 7
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 13
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mris_curvature` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "options, volumes and failures",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random",
+  "recorded": "recon-all's recorded calls"
+ },
+ "cases": [
+  {
+   "id": "ds000005-sub-01-classic/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic-1thread/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic-1thread/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic-1thread/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic-1thread/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0061-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0062-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic-1thread/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic-1thread/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic-1thread/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic-1thread/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0061-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0062-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic-1thread/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic-1thread/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic-1thread/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic-1thread/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0061-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0062-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic-1thread/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic-1thread/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic-1thread/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic-1thread/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0061-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0062-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic-1thread/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic-1thread/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic-1thread/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic-1thread/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0061-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0062-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic-1thread/0056-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic-1thread/0057-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic-1thread/0058-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic-1thread/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0059-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0060-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0061-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's first call: the white surface's curvatures",
+   "command": "mris_curvature -w -seed 1234 ?h.white.preaparc",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0062-mris_curvature",
+   "category": "recon-all",
+   "description": "recon-all's second call: the inflated surface's curvatures, comparable between people",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 ?h.inflated",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "options/00",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -w -seed 1234 lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/01",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 rh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/02",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -diff -ratio -contrast -neg -max -min -suffix .s lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/03",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -defect -a 2 -N -median -max -MIN lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/04",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -stretch -w lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/05",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -mgz -w -thresh 0.9 lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/06",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature --mgh -w -n -thresh 0 lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/07",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -nbrs 3 -w lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/08",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -vnum 4 6 -seed -7 -w lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/09",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -distance 2.5 -w lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/10",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -p -w -neg lh.cut.patch",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/11",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -curvs lh.round 2 cv",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/12",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -k lh.ball 1 kk",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/13",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -k1K2 lh.round 3 k12 more",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/14",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -H lh.missing 2 x",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/15",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -nparam lh.ball#2 -w",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/16",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/17",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -?",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/18",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -u lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/19",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature --help",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/20",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -help",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/21",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature --usage lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/22",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature --version",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/23",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature --version lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/24",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature ---version lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/25",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -x lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/26",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature - lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/27",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -w lh.missing",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/28",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -w",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/29",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -suffix",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/30",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -w lh.ball extra args",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/31",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -w lh.ball -a",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/32",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -a",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/33",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -distances 3",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/34",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -curvs lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/35",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -param map.tif lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/36",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -nparam -n#4 -param map.mgh -suffix .m lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/37",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -w -nparam -w -param map.tif lh.round",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/38",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -param map.tif#2 lh.ball",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/39",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -param missing.tif lh.round",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/40",
+   "category": "options",
+   "description": "small made-up surfaces, both programs' files, lines and exit status",
+   "command": "mris_curvature -param",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "messages",
+   "category": "lines",
+   "description": "37 command lines: the command line: the help, versions, unknown options, missing values, names",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "maps",
+   "category": "lines",
+   "description": "24 command lines: the maps on every kind of surface",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "sizes",
+   "category": "lines",
+   "description": "14 command lines: neighbourhoods of other sizes",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "share",
+   "category": "lines",
+   "description": "32 command lines: the extremes cut",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "sampled",
+   "category": "lines",
+   "description": "16 command lines: neighbours drawn from far rings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "sphere",
+   "category": "lines",
+   "description": "10 command lines: neighbours by their distance on the sphere",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "names",
+   "category": "lines",
+   "description": "5 command lines: other places and names",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "random-smoke",
+   "category": "random",
+   "description": "12 command lines: 12 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "random-standard",
+   "category": "random",
+   "description": "250 command lines: 250 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds000005-sub-01, every value, in `reproduce` and in `fix`"
+    }
+   },
+   "example": "white-ds000005"
+  },
+  {
+   "id": "calls-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds000005-sub-01, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds000228-sub-pixar008, every value, in `reproduce` and in `fix`"
+    }
+   },
+   "example": "white-ds000228"
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds000228-sub-pixar008, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds000256-sub-CTS203, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds002422-sub-02, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds002422-sub-02, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds004173-sub-603309, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds004173-sub-603309, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds005003-sub-RS001, every value, in `reproduce` and in `fix`"
+    }
+   },
+   "example": "inflated-ds005003"
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds005003-sub-RS001, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds005454-sub-16, every value, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's eight files of ds005454-sub-16, every value, in `reproduce` and in `fix`"
+    }
+   }
+  }
+ ],
+ "cases_total": 139,
+ "tables": [
+  {
+   "id": "heads",
+   "title": "recon-all's calls on every recorded head, both ports against the original: FreeSurfer `mris_curvature` 8.2.0",
+   "columns": [
+    {
+     "label": "Head"
+    },
+    {
+     "label": "Calls",
+     "num": true
+    },
+    {
+     "label": "replica, reproduce: FreeSurfer's values"
+    },
+    {
+     "label": "replica, fix: FreeSurfer's values"
+    },
+    {
+     "label": "clean room: FreeSurfer's values"
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000256-sub-CTS203",
+     "sub": "the classic stream, with a T2",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "Four calls a run: the white surface and the inflated one of each hemisphere, two files each. A call counts when both hold FreeSurfer's values, every byte, and the exit status is the same.",
+   "fold": "**76 calls in 19 runs of recon-all**: FreeSurfer's values, every one, from both ports; the clean room's record does not hold 6 of the runs yet."
+  }
+ ],
+ "examples": [
+  {
+   "id": "white-ds000005",
+   "title": "recon-all's first call: the white surface of ds000005",
+   "summary": "For each vertex the program fits a small bent sheet through its neighbours and reads two numbers from it. The mean curvature says which way the surface bends, into a valley or over a ridge. The Gaussian curvature tells a cap or a cup from a saddle. Draw the surfaces *Inflated* to see the valleys' floors.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 56 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_curvature -w -seed 1234 lh.white.preaparc`"
+    },
+    {
+     "label": "Mean curvature",
+     "text": "−0.51 to 0.34 1/mm for 9 of 10 vertices"
+    },
+    {
+     "label": "Gaussian curvature",
+     "text": "−0.1 to 0.11 1/mm² for 9 of 10 vertices"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_curvature took 1.4 s on 4 threads and 1.3 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "b09a2b2b561882323d63ae91.bin",
+      "dtype": "f4",
+      "bytes": 1145812
+     }
+    ],
+    "paints": [
+     {
+      "id": "H",
+      "label": "Mean curvature",
+      "range": 0.4129219949245453,
+      "palette": "diverging",
+      "unit": "1/mm",
+      "note": "as each program wrote it: apricot in the valleys, blue on the ridges (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "K",
+      "label": "Gaussian curvature",
+      "range": 0.10733666270971298,
+      "palette": "diverging",
+      "unit": "1/mm²",
+      "note": "as each program wrote it: apricot where the surface is a cap or a cup, blue where it is a saddle (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10850819945335388,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "35521e6b45b70c13831f8a66.bin",
+      "dtype": "f4",
+      "bytes": 412432
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "H",
+     "kind": "value",
+     "name": "Mean curvature",
+     "label": "lh.white.preaparc.H: mean curvature",
+     "unit": "1/mm",
+     "windows": [],
+     "where": "its mean curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    },
+    {
+     "id": "K",
+     "kind": "value",
+     "name": "Gaussian curvature",
+     "label": "lh.white.preaparc.K: gaussian curvature",
+     "unit": "1/mm²",
+     "windows": [],
+     "where": "its Gaussian curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white.preaparc",
+     "sub": "the white surface, on the border of the white matter",
+     "arrays": {},
+     "shape": "white"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "H": {
+       "blob": "a8790935b02f9f4a609a71ce.bin",
+       "dtype": "f4",
+       "bytes": 417523
+      },
+      "K": {
+       "blob": "8f368b292e9e491f0be41781.bin",
+       "dtype": "f4",
+       "bytes": 428303
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.preaparc.H` and in `lh.white.preaparc.K`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_curvature 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.14196881651878357,
+       "b_at": -0.14196881651878357,
+       "rms": 0.0,
+       "range": 16.88407325744629,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.011645074002444744,
+       "b_at": 0.011645074002444744,
+       "rms": 0.0,
+       "range": 117.88684844970703,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_curvature does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "H",
+    "shape": "white",
+    "paint": "H",
+    "side": "lateral",
+    "vertex": 64718,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "1c1d6c3838e6471196e7dd34.webp",
+     "fs": "4f1d2b7be55c876606429846.webp",
+     "replica-fix": "4f1d2b7be55c876606429846.webp",
+     "clean-fix": "4f1d2b7be55c876606429846.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere from its outer side, painted with its mean curvature: apricot in the valleys, blue on the ridges."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B, over the 123,004 values of each file, one a vertex, as stored. The records' threshold for both ports: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.white.preaparc.H (sha256 5ed1a56e54b330d5…); fs/lh.white.preaparc.K (sha256 77151c8f0bab6edb…); fs-1/lh.white.preaparc.H (sha256 5ed1a56e54b330d5…); fs-1/lh.white.preaparc.K (sha256 77151c8f0bab6edb…); lh.white.preaparc (sha256 3cc25ad692aaffa7…)",
+    "Runs: figures cache entry `freesurfer-mris-curvature/white-ds000005-sub-01-lh`, computed 2026-12-25T10:55:24+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "At 53 % of the vertices the surface bends into a valley, at the others over a ridge; 52 % lie on a saddle. Both ports give FreeSurfer's two curvature files, all 246,008 values.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "inflated-ds000005",
+   "title": "The second call: the inflated surface, measured so that people can be compared",
+   "summary": "The inflated surface keeps only the large shapes. The program measures them over a wide neighbourhood (10 vertices at each of 10 distances, drawn at random from a seed), averages five times and gives the values as standard deviations from the average. recon-all's registration starts from this map: it shows the shapes that everybody has.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 57 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 lh.inflated`"
+    },
+    {
+     "label": "Mean curvature",
+     "text": "−1.3 to 1.2 for 9 of 10 vertices"
+    },
+    {
+     "label": "Gaussian curvature",
+     "text": "−0.69 to 1 for 9 of 10 vertices"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_curvature took 32.1 s on 4 threads and 32.2 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "b09a2b2b561882323d63ae91.bin",
+      "dtype": "f4",
+      "bytes": 1145812
+     }
+    ],
+    "paints": [
+     {
+      "id": "H",
+      "label": "Mean curvature",
+      "range": 1.2412605285644531,
+      "palette": "diverging",
+      "unit": "",
+      "note": "as each program wrote it, in standard deviations from the average (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "K",
+      "label": "Gaussian curvature",
+      "range": 0.849989652633667,
+      "palette": "diverging",
+      "unit": "",
+      "note": "as each program wrote it, in standard deviations from the average (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10850819945335388,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "35521e6b45b70c13831f8a66.bin",
+      "dtype": "f4",
+      "bytes": 412432
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "H",
+     "kind": "value",
+     "name": "Mean curvature",
+     "label": "lh.inflated.H: mean curvature",
+     "unit": "",
+     "windows": [],
+     "where": "its mean curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    },
+    {
+     "id": "K",
+     "kind": "value",
+     "name": "Gaussian curvature",
+     "label": "lh.inflated.K: gaussian curvature",
+     "unit": "",
+     "windows": [],
+     "where": "its Gaussian curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.inflated",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "H": {
+       "blob": "0ec8d7709db0e90e93c1fc77.bin",
+       "dtype": "f4",
+       "bytes": 407382
+      },
+      "K": {
+       "blob": "21cdf1f69c2dc5f1c8aa5b90.bin",
+       "dtype": "f4",
+       "bytes": 404763
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_curvature 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.2990359663963318,
+       "b_at": -0.2990359663963318,
+       "rms": 0.0,
+       "range": 18.863868236541748,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.14687806367874146,
+       "b_at": 0.14687806367874146,
+       "rms": 0.0,
+       "range": 30.595088958740234,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_curvature does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "H",
+    "shape": "inflated",
+    "paint": "H",
+    "side": "lateral",
+    "vertex": 39850,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "2a89f286bba9da62b49ba493.webp",
+     "fs": "cbb951512ee514bb3b09027b.webp",
+     "replica-fix": "cbb951512ee514bb3b09027b.webp",
+     "clean-fix": "cbb951512ee514bb3b09027b.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere from its outer side, inflated, painted with the mean curvature it keeps."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B, over the 123,004 values of each file, one a vertex, as stored. The records' threshold for both ports: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.inflated.H (sha256 dd205017f0d56fbb…); fs/lh.inflated.K (sha256 9862d20acd592a03…); fs-1/lh.inflated.H (sha256 dd205017f0d56fbb…); fs-1/lh.inflated.K (sha256 9862d20acd592a03…); lh.inflated (sha256 7eff39b02a7fa31d…)",
+    "Runs: figures cache entry `freesurfer-mris-curvature/inflated-ds000005-sub-01-lh`, computed 2026-12-25T10:56:27+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Both ports give FreeSurfer's two files, all 246,008 values, the random draws included.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "inflated-ds005003",
+   "title": "The second call on a hemisphere with a glioma",
+   "summary": "A frontal tumour of about 70 ml pushes this hemisphere's folds aside, and the inflated surface keeps some of that.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds005003, sub-RS001 (CC0-1.0): an adult with a glioma; the left hemisphere, 172,151 vertices and 344,298 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 57 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_curvature -seed 1234 -thresh .999 -n -a 5 -w -distances 10 10 lh.inflated`"
+    },
+    {
+     "label": "Mean curvature",
+     "text": "−1.3 to 1.4 for 9 of 10 vertices"
+    },
+    {
+     "label": "Gaussian curvature",
+     "text": "−0.36 to 0.7 for 9 of 10 vertices"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_curvature took 42.6 s on 4 threads and 50.8 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 172151,
+    "faces": 344298,
+    "mesh": {
+     "blob": "1c100d02a05adc7fff4555bd.bin",
+     "dtype": "i4",
+     "bytes": 2223392,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e1b687839bf502e7507d1c87.bin",
+      "dtype": "f4",
+      "bytes": 1620193
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "0cd6d63bbc1e79e842f4fb86.bin",
+      "dtype": "f4",
+      "bytes": 1614099
+     }
+    ],
+    "paints": [
+     {
+      "id": "H",
+      "label": "Mean curvature",
+      "range": 1.3212577104568481,
+      "palette": "diverging",
+      "unit": "",
+      "note": "as each program wrote it, in standard deviations from the average (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "K",
+      "label": "Gaussian curvature",
+      "range": 0.552322506904602,
+      "palette": "diverging",
+      "unit": "",
+      "note": "as each program wrote it, in standard deviations from the average (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.11075238138437271,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "3dbb068ac5edea4cbb144d8f.bin",
+      "dtype": "f4",
+      "bytes": 577318
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "H",
+     "kind": "value",
+     "name": "Mean curvature",
+     "label": "lh.inflated.H: mean curvature",
+     "unit": "",
+     "windows": [],
+     "where": "its mean curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    },
+    {
+     "id": "K",
+     "kind": "value",
+     "name": "Gaussian curvature",
+     "label": "lh.inflated.K: gaussian curvature",
+     "unit": "",
+     "windows": [],
+     "where": "its Gaussian curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.inflated",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "H": {
+       "blob": "280108f2aec283000f685ea3.bin",
+       "dtype": "f4",
+       "bytes": 569347
+      },
+      "K": {
+       "blob": "a22f9e715971a9730b95d102.bin",
+       "dtype": "f4",
+       "bytes": 574205
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.inflated.H` and in `lh.inflated.K`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_curvature 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.12505602836608887,
+       "b_at": -0.12505602836608887,
+       "rms": 0.0,
+       "range": 16.872225284576416,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.08820589631795883,
+       "b_at": 0.08820589631795883,
+       "rms": 0.0,
+       "range": 33.158968925476074,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_curvature does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "H",
+    "shape": "inflated",
+    "paint": "H",
+    "side": "lateral",
+    "vertex": 84548,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "580f6ed83ad90470b97e0cc6.webp",
+     "fs": "067c820ce8f0c2e71728aa8f.webp",
+     "replica-fix": "067c820ce8f0c2e71728aa8f.webp",
+     "clean-fix": "067c820ce8f0c2e71728aa8f.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere from its outer side, inflated, painted with the mean curvature it keeps."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B, over the 172,151 values of each file, one a vertex, as stored. The records' threshold for both ports: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds005003, sub-RS001, CC0-1.0",
+    "Inputs: fs/lh.inflated.H (sha256 8343adb388a4a807…); fs/lh.inflated.K (sha256 76ca03464b4769db…); fs-1/lh.inflated.H (sha256 8343adb388a4a807…); fs-1/lh.inflated.K (sha256 76ca03464b4769db…); lh.inflated (sha256 be098ead459befa6…)",
+    "Runs: figures cache entry `freesurfer-mris-curvature/inflated-ds005003-sub-RS001-lh`, computed 2026-12-25T10:57:41+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Both ports give FreeSurfer's two files, all 344,302 values.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds005003"
+   ]
+  },
+  {
+   "id": "white-ds000228",
+   "title": "The first call on a child of three and a half years, the right hemisphere",
+   "summary": "A smaller brain, folded as much as the adult's.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000228, sub-pixar008 (CC0-1.0): a child of three and a half years; the right hemisphere, 121,260 vertices and 242,516 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 58 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_curvature -w -seed 1234 rh.white.preaparc`"
+    },
+    {
+     "label": "Mean curvature",
+     "text": "−0.64 to 0.3 1/mm for 9 of 10 vertices"
+    },
+    {
+     "label": "Gaussian curvature",
+     "text": "−0.11 to 0.12 1/mm² for 9 of 10 vertices"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_curvature took 1.2 s on 4 threads and 1.1 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "rh",
+    "vertices": 121260,
+    "faces": 242516,
+    "mesh": {
+     "blob": "d49c4fbd9d67c5b1e0529d89.bin",
+     "dtype": "i4",
+     "bytes": 1530014,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "b074e4020cdf41c2d6da6155.bin",
+      "dtype": "f4",
+      "bytes": 1144719
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "193029626a26cdb6d7f6282d.bin",
+      "dtype": "f4",
+      "bytes": 1129486
+     }
+    ],
+    "paints": [
+     {
+      "id": "H",
+      "label": "Mean curvature",
+      "range": 0.423794686794281,
+      "palette": "diverging",
+      "unit": "1/mm",
+      "note": "as each program wrote it: apricot in the valleys, blue on the ridges (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "K",
+      "label": "Gaussian curvature",
+      "range": 0.1138884574174881,
+      "palette": "diverging",
+      "unit": "1/mm²",
+      "note": "as each program wrote it: apricot where the surface is a cap or a cup, blue where it is a saddle (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.09761432558298111,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "fae6808cdbdc31250cbe7295.bin",
+      "dtype": "f4",
+      "bytes": 405234
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "H",
+     "kind": "value",
+     "name": "Mean curvature",
+     "label": "rh.white.preaparc.H: mean curvature",
+     "unit": "1/mm",
+     "windows": [],
+     "where": "its mean curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    },
+    {
+     "id": "K",
+     "kind": "value",
+     "name": "Gaussian curvature",
+     "label": "rh.white.preaparc.K: gaussian curvature",
+     "unit": "1/mm²",
+     "windows": [],
+     "where": "its Gaussian curvature, as the files store it",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: rh.white.preaparc",
+     "sub": "the white surface, on the border of the white matter",
+     "arrays": {},
+     "shape": "white"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "H": {
+       "blob": "8fb9be1961db552e639dec01.bin",
+       "dtype": "f4",
+       "bytes": 411832
+      },
+      "K": {
+       "blob": "b71d171aad8c631517cf347a.bin",
+       "dtype": "f4",
+       "bytes": 423310
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_curvature 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "H": {
+       "same": "fs:H",
+       "dtype": "f4"
+      },
+      "K": {
+       "same": "fs:K",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_curvature 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `rh.white.preaparc.H` and in `rh.white.preaparc.K`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_curvature 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "H": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.3283579349517822,
+       "b_at": -0.3283579349517822,
+       "rms": 0.0,
+       "range": 16.69986915588379,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "K": {
+       "identical": true,
+       "voxels": 121260,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -0.006902034394443035,
+       "b_at": -0.006902034394443035,
+       "rms": 0.0,
+       "range": 106.70859813690186,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "H": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "K": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_curvature does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "H",
+    "shape": "white",
+    "paint": "H",
+    "side": "lateral",
+    "vertex": 51255,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "7b07946972983b6ca61c8c6d.webp",
+     "fs": "55f937da3397134e2489f175.webp",
+     "replica-fix": "55f937da3397134e2489f175.webp",
+     "clean-fix": "55f937da3397134e2489f175.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The right hemisphere from its outer side, painted with its mean curvature: apricot in the valleys, blue on the ridges."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B, over the 121,260 values of each file, one a vertex, as stored. The records' threshold for both ports: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000228, sub-pixar008, CC0-1.0",
+    "Inputs: fs/rh.white.preaparc.H (sha256 21edc76098c9a389…); fs/rh.white.preaparc.K (sha256 1df0a51e895dffa9…); fs-1/rh.white.preaparc.H (sha256 21edc76098c9a389…); fs-1/rh.white.preaparc.K (sha256 1df0a51e895dffa9…); rh.white.preaparc (sha256 4cdeff445f1c692f…)",
+    "Runs: figures cache entry `freesurfer-mris-curvature/white-ds000228-sub-pixar008-rh`, computed 2026-12-25T10:58:10+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Both ports give FreeSurfer's two files, all 242,520 values.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000228"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, both ports against the original: FreeSurfer `mris_curvature` 8.2.0",
+  "axis": [
+   0.1,
+   100.0
+  ],
+  "ticks": [
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ],
+   [
+    100.0,
+    "100 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer mris_curvature 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer mris_curvature 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "replica|1",
+    "label": "replica, 1 thread",
+    "mark": "replica",
+    "port": "replica"
+   },
+   {
+    "id": "replica|4",
+    "label": "replica, 4 threads",
+    "mark": "replica-open",
+    "port": "replica"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "the white surface, left, ds000005-sub-01",
+    "input": "the white surface, left, ds000005-sub-01",
+    "seconds": {
+     "original|1": 2.16,
+     "original|4": 1.82,
+     "replica|1": 1.07,
+     "replica|4": 0.72,
+     "clean-room|1": 0.49,
+     "clean-room|4": 0.27
+    },
+    "speedup": 6.7407407407407405
+   },
+   {
+    "label": "the inflated surface, left, ds000005-sub-01",
+    "input": "the inflated surface, left, ds000005-sub-01",
+    "seconds": {
+     "original|1": 39.04,
+     "original|4": 41.69,
+     "replica|1": 10.08,
+     "replica|4": 7.55,
+     "clean-room|1": 4.55,
+     "clean-room|4": 2.63
+    },
+    "speedup": 15.85171102661597
+   },
+   {
+    "label": "the white surface, left, ds000228-sub-pixar008",
+    "input": "the white surface, left, ds000228-sub-pixar008",
+    "seconds": {
+     "original|1": 1.64,
+     "original|4": 1.99,
+     "replica|1": 0.83,
+     "replica|4": 0.85,
+     "clean-room|1": 0.5,
+     "clean-room|4": 0.38
+    },
+    "speedup": 5.2368421052631575
+   },
+   {
+    "label": "the inflated surface, left, ds000228-sub-pixar008",
+    "input": "the inflated surface, left, ds000228-sub-pixar008",
+    "seconds": {
+     "original|1": 36.48,
+     "original|4": 43.17,
+     "replica|1": 9.87,
+     "replica|4": 8.98,
+     "clean-room|1": 4.81,
+     "clean-room|4": 3.41
+    },
+    "speedup": 12.659824046920821
+   }
+  ],
+  "note": "FreeSurfer, the replica and the clean room in turns, beside other work (load 40 to 80): a first estimate.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds005003",
+  "openneuro-ds000228",
+  "openneuro-ds000256",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005454"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}
