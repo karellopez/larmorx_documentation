@@ -55,6 +55,10 @@ Try *Drawn on: Inflated* to see where on the cortex the spheres differ, and *Com
 
 {{ ev.example('freesurfer-mris-sphere', 'full-ds000005') }}
 
+### A hemisphere with a glioma {#glioma}
+
+{{ ev.example('freesurfer-mris-sphere', 'full-ds005003') }}
+
 ## The quick call, before the surface is repaired {#quick-call}
 
 {{ ev.example('freesurfer-mris-sphere', 'quick-ds000005') }}
