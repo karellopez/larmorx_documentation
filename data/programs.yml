@@ -621,6 +621,26 @@ groups:
         ports:
           - {kind: replica, name: "replica", package: larmorx-gpl, status: "experimental", next_release: false}
           - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+  - id: dcm2niix
+    name: "dcm2niix"
+    original: "dcm2niix v1.0.20241211"
+    count: "1 program"
+    summary: "The scanner's DICOM files as images with BIDS sidecars, gradient tables and names by pattern: the whole program, on the command line and in Python."
+    ports:
+      - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", count: 1, next_release: true}
+    programs:
+      - name: "dcm2niix"
+        kind: program
+        command: "larmorx dcm2niix"
+        also: ""
+        python: "lx.dcm2niix"
+        does: "Turns a folder of DICOM files (or Philips PAR/REC, or ECAT 7) into images with BIDS sidecars and gradient tables, as NIfTI, NRRD, MGH or JNIfTI files or in memory."
+        original: "dcm2niix v1.0.20241211"
+        api: "docs/api/dcm2niix.md"
+        evidence: "/evidence/dcm2niix/"
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx, status: "experimental", next_release: true}
   - id: sdcflows
     name: "sdcflows"
     original: "sdcflows 2.17.1, with niworkflows 1.15.4 and pybids 0.22.0"
