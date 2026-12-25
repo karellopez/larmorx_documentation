@@ -428,6 +428,8 @@ class Evidence:
         )
         body, equal, counts = [], [], []  # equal: the comparisons with the same bytes, behind one line
         fold = self.doc(tool).get("fold_same")
+        if not fold:  # the older pages' tables keep the breaks in their heads that their widths were made with
+            head = head.replace("&nbsp;", " ")
         ordered = ex.get("order", {}).get("groups")
         index = {d["id"]: j for j, d in enumerate(ex["diffs"])}
         for kinds, title in ordered or ex.get("groups") or self.GROUPS:
