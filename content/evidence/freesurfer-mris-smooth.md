@@ -77,7 +77,7 @@ A case of the clean room's record is a group of command lines, up to several hun
 
 ## Speed {#speed}
 
-The averages themselves take little time. FreeSurfer spends most of the program on what comes before and after them: reading the surface, finding every vertex's neighbours and measuring the result. Both ports do that on several threads.
+The averages themselves take little time. FreeSurfer spends most of the program on what comes before and after them: reading the surface, finding every vertex's neighbours and measuring the result. The replica does that work on several threads; the clean room needs a fraction of the time even on one.
 
 {{ ev.speed('freesurfer-mris-smooth') }}
 

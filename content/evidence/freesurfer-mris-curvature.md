@@ -81,7 +81,7 @@ A case of the clean room's record is a group of command lines, up to several hun
 
 ## Speed {#speed}
 
-Most of FreeSurfer's time in the second call goes into walking outwards from every vertex, ring by ring, to find the vertices at each distance. Both ports walk with lists that fit the processor's cache, and fit the sheets on several threads; the random draws follow one after the other in every program.
+Most of FreeSurfer's time in the second call goes into walking outwards from every vertex, ring by ring, to find the vertices at each distance. The replica walks with lists that fit the processor's cache and fits the sheets on several threads. In the clean room little is left but the random draws, which have to follow one after the other.
 
 {{ ev.speed('freesurfer-mris-curvature') }}
 
