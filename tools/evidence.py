@@ -142,6 +142,9 @@ FORMATS = {
     "f64": fmt_f64,
     "share": fmt_share,
     "seconds": fmt_seconds,
+    "fixed2": lambda v: f"{v:.2f}",
+    "fixed3": lambda v: f"{v:.3f}",
+    "fixed4": lambda v: f"{v:.4f}",
 }
 
 
@@ -503,7 +506,9 @@ class Evidence:
             f'<li data-credit="{esc(c["id"])}"><a href="{esc(c["url"])}">{esc(c["title"])}</a> '
             f'({esc(c["source"])}, version {esc(c["version"])}{doi}), {lic}.'
         )
-        if c.get("attribution"):
+        if c.get("text_after"):  # a page's own credit, for data the catalog does not hold
+            out += f' <span class="ev-attr">{esc(c["text_after"])}</span>'
+        elif c.get("attribution"):
             out += (
                 f' <span class="ev-attr">Attribution: {esc(c["citation"])} The images shown are '
                 "adapted from it: reoriented to RAS, cropped to the region shown, masked outside "
@@ -852,6 +857,8 @@ class Evidence:
                 elif "v" in c:
                     fmt = FORMATS.get(c.get("fmt", "sig"), FORMATS["sig"])
                     inner = self.num(tool, f"{base}/rows/{i}/cells/{j}/v", fmt(c["v"]))
+                    if c.get("best"):
+                        inner = f"<strong>{inner}</strong>"
                     if c.get("unit"):
                         inner += f" <small>{esc(c['unit'])}</small>"
                 else:
@@ -874,6 +881,87 @@ class Evidence:
             raise SystemExit(f"evidence {tool}: no table {tid!r}")
         ported = " ev-ported" if doc.get("presentation") == PRESENTATION else ""  # titles keep the case
         return Markup(f'<figure class="ev-chart ev-tablefig{ported}">{self.table_html(tool, t, ptr("tables", k))}</figure>')
+
+    # ------------------------------------------------- maps on a surface
+
+    def surface(self, tool: str, sid: str) -> Markup:
+        """A worked example on a cortical surface (the JSON's ``surfaces``): one map a panel, the still
+        pictures of its first output; ``static/js/surface.js`` turns them, on a page with
+        ``surfaces: true``."""
+        doc = self.doc(tool)
+        k, ex = next(((i, x) for i, x in enumerate(doc["surfaces"]) if x["id"] == sid), (None, None))
+        if ex is None:
+            raise SystemExit(f"evidence {tool}: no surface {sid!r}")
+        out = ex["outputs"][0]
+        blobs = self.link("/static/evidence/blobs/")
+        cells = []
+        for p in ex["panels"]:
+            m = out["maps"].get(p["id"])
+            v = out.get("numbers", {}).get("values", {}).get(p["id"])
+            number = ""
+            if v is not None:
+                where = ptr("surfaces", k, "outputs", 0, "numbers", "values", p["id"])
+                shown = f"{v:.2f}" if abs(v) >= 1.5 else f"{v:.3f}"
+                number = f'{self.num(tool, where, shown)} {esc(out["numbers"]["label"])}'
+            img = (
+                f'<img src="{blobs}{esc(m["poster"])}" alt="{esc(p["label"])}: {esc(out["label"].lower())}" '
+                'width="440" height="294" loading="lazy">'
+                if m
+                else ""
+            )
+            cells.append(
+                f'<figure class="sv-panel" data-panel="{esc(p["id"])}" data-label="{esc(p["label"])}"{"" if m else " hidden"}>'
+                f'<figcaption><i class="sv-mark m-{esc(p["mark"])}" aria-hidden="true"></i><span>{esc(p["label"])}</span>'
+                f'<small>{esc(p["note"])}</small></figcaption>'
+                f'<div class="sv-stage">{img}</div><p class="sv-number">{number}</p></figure>'
+            )
+        steps = ",".join(doc["scales"][out["scale"]])
+        return Markup(
+            f'<section class="sv" id="surface-{esc(sid)}" data-id="{esc(sid)}" data-blobs="{blobs}" '
+            f'data-src="{self.link(f"/static/evidence/{tool}.json")}">'
+            f'<p class="ev-metrics-title">{self.text(ex["title"])}</p><p class="sv-what">{self.text(ex["what"])}</p>'
+            f'<div class="sv-controls"></div><p class="sv-says">{esc(out["says"])}</p>'
+            f'<div class="sv-grid">{"".join(cells)}</div>'
+            f'<div class="sv-scale"><span class="sv-end">{esc(out["ends"][0])}</span>'
+            f'<span class="sv-bar" style="background:linear-gradient(90deg,{steps})"></span>'
+            f'<span class="sv-end">{esc(out["ends"][1])}</span><span class="sv-none">no value</span></div></section>'
+        )
+
+    def strip(self, tool: str, sid: str) -> Markup:
+        """Methods beside each other, judge by judge (the JSON's ``strips``): a row each with a scale of its own,
+        better to the right; the values stand in the tables beside it."""
+        doc = self.doc(tool)
+        k, s = next(((i, x) for i, x in enumerate(doc["strips"]) if x["id"] == sid), (None, None))
+        if s is None:
+            raise SystemExit(f"evidence {tool}: no strip {sid!r}")
+        rows = []
+        for i, r in enumerate(s["rows"]):
+            lo, hi = r["axis"]
+            fmt = FORMATS[r["fmt"]]
+            dots = []
+            for ser in s["series"]:
+                v = r["values"][ser["id"]]
+                pp = ptr("strips", k, "rows", i, "values", ser["id"])
+                tip = f'{ser["label"]}: {fmt(v)}{" " + r["unit"] if r["unit"] else ""}'
+                dots.append(
+                    f'<span class="sv-dot m-{esc(ser["mark"])}" style="left:{100 * (v - lo) / (hi - lo):.2f}%" tabindex="0" '
+                    f'data-tip="{esc(tip)}"><b class="visually-hidden">{esc(ser["label"])} {self.num(tool, pp, fmt(v))}</b></span>'
+                )
+            ends = sorted(r["values"].items(), key=lambda x: (x[1] - lo) / (hi - lo))
+            low, high = (
+                self.num(tool, ptr("strips", k, "rows", i, "values", m), fmt(v)) for m, v in (ends[0], ends[-1])
+            )
+            rows.append(
+                f'<li><span class="sv-judge">{esc(r["label"])}<small>{esc(r["unit"])}</small></span>'
+                f'<span class="sv-low">{low}</span><span class="sv-track">{"".join(dots)}</span><span class="sv-high">{high}</span></li>'
+            )
+        key = "".join(f'<li><i class="sv-mark m-{esc(x["mark"])}"></i>{esc(x["label"])}</li>' for x in s["series"])
+        return Markup(
+            f'<figure class="ev-chart ev-ported sv-strip"><figcaption class="ev-chart-title">{self.text(s["title"])}</figcaption>'
+            f'<ul class="sv-key">{key}</ul><ol class="sv-rows">{"".join(rows)}</ol>'
+            f'<p class="sv-sides"><span>← worse</span><span>better →</span></p>'
+            f'<p class="ev-chart-note">{self.text(s["note"])}</p></figure>'
+        )
 
     # ------------------------------------------------------------------ dots
 

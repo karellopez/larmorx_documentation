@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block head %}{% if page.meta.get('evidence') %}
-<link rel="stylesheet" href="{{ link('/static/css/evidence.css') }}">{% endif %}{% endblock %}
+<link rel="stylesheet" href="{{ link('/static/css/evidence.css') }}">{% endif %}{% if page.meta.get('surfaces') %}
+<link rel="stylesheet" href="{{ link('/static/css/surface.css') }}">{% endif %}{% endblock %}
 {% block body_class %}page-doc{% if page.meta.get('wide') %} page-wide{% endif %}{% endblock %}
 {% block main %}
 {%- set wide = page.meta.get('wide') %}
@@ -62,4 +63,5 @@
 </div>
 {% endblock %}
 {% block scripts %}{% if page.meta.get('evidence') %}
-<script src="{{ link('/static/js/evidence.js') }}" defer></script>{% endif %}{% endblock %}
+<script src="{{ link('/static/js/evidence.js') }}" defer></script>{% endif %}{% if page.meta.get('surfaces') %}
+<script src="{{ link('/static/js/surface.js') }}" defer></script>{% endif %}{% endblock %}
