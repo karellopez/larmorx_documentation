@@ -1,7 +1,7 @@
 ---
 title: "`ImageMath`"
 kicker: "Programs · ANTs and ITK"
-lede: "`ImageMath` applies one operation to an image (and to a second image or numbers): arithmetic, intensity clipping and scaling, Gaussian filters, binary and grayscale morphology, hole filling, padding, connected components and distance maps."
+lede: "`ImageMath` applies one operation to an image (and to a second image or numbers): arithmetic, intensity clipping and scaling, Gaussian filters, binary and grayscale morphology, hole filling, padding, connected components, distance maps, filters, diffusion tensors, displacement fields, metrics between two images, tables, time series and perfusion."
 description: "LARMORX reference for ANTs 2.6.5 `ImageMath`: its command line, its Python call, every option, tested examples and its ports."
 template: reference
 reference:
@@ -15,20 +15,19 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "f0499fa07c8b1fd4"
-    crates/larmorx-ants/src/cli/image_math/mod.rs: "124f56e88a196785"
-    crates/larmorx-cli/src/replica.rs: "7a30023c4ff46d25"
-    crates/larmorx-core/src/cli.rs: "aa1d72c24ab76be8"
-    crates/larmorx-core/src/defects.rs: "95e30caba03c314e"
-    docs/api/ants-image-math.md: "9490e2c28c445652"
-    python/larmorx/ants/image_math.py: "50187f18532861d3"
-    validation/tools.toml: "c8cbeb047822a664"
+    CHANGELOG.md: "4a726fe0e13926aa"
+    crates/larmorx-ants/src/cli/image_math/mod.rs: "71c645ae12005095"
+    crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
+    crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
+    crates/larmorx-core/src/defects.rs: "b498872528e0c594"
+    docs/api/ants-image-math.md: "d608bf5847379314"
+    python/larmorx/ants/image_math.py: "6f5def0b7a765aca"
+    validation/tools.toml: "8e0b9286d271156c"
 ---
 
 ## What it does {#what-it-does}
 
-The implemented operations (the others answer "not supported yet";
-[the list of every operation](repo:docs/completeness/ants.md)):
+The operations ([the list with each one's state](repo:docs/completeness/ants.md)):
 
 | Group | Operations |
 |---|---|
@@ -43,13 +42,20 @@ The implemented operations (the others answer "not supported yet";
 | time series | `nvols`, `TimeSeriesMask`, `TimeSeriesAssemble`, `TimeSeriesDisassemble`, `TimeSeriesSubset`, `TimeSeriesSimpleSubtraction`, `SplitAlternatingTimeSeries`, `AverageOverDimension`, `PCASLQuantifyCBF`, `TimeSeriesInterpolationSubtraction`, `SliceTimingCorrection` |
 | tables of a series | `TimeSeriesToMatrix`, `ComputeTimeSeriesLeverage`, `ThreeTissueConfounds`, `CompCorrAuto` |
 | perfusion and magnetization transfer | `PASL`, `pCASL`, `PASLQuantifyCBF`, `MTR` |
+| labels grown by fast marching | `PropagateLabelsThroughMask`, `oldPropagateLabelsThroughMask`, `FastMarchingExtension` (`FastMarchingSegmentation` is disabled in ANTs) |
+| filters | `Sharpen`, `Canny`, `PeronaMalik`, `Convolve`, `InPaint`, `PoissonDiffusion` |
+| vectors and displacement fields | `vm`, `v+`, `v-`, `vmresample`, `ExtractVectorComponent`, `ComponentToVector`, `FuseNImagesIntoNDVectorField`, `SetTimeSpacingWarp`, `ReplicateDisplacement`, `InvId`, `Lipschitz`, `KinematicTensor` |
+| transforms | `ReflectionMatrix`, `MakeAffineTransform` |
+| diffusion tensors | `4DTensorTo3DTensor`, `ComponentTo3DTensor`, `FSLTensorToITK`, `ITKTensorToFSL`, `ExtractComponentFrom3DTensor`, `SmoothTensorImage`, `TensorColor`, `TensorFA`, `TensorFADenominator`, `TensorFANumerator`, `TensorIOTest`, `TensorMeanDiffusion`, `TensorRadialDiffusion`, `TensorAxialDiffusion`, `TensorEigenvalue`, `TensorToVector`, `TensorToVectorComponent`, `TensorMask`, `TensorToPhysicalSpace`, `TensorToLocalSpace`, `ValidTensor` |
+| metrics between two images | `NeighborhoodCorrelation`, `NormalizedCorrelation`, `Demons`, `Mattes` |
+| tables of images and regions | `ConvertImageSetToMatrix`, `RandomlySampleImageSetToCSV`, `ConvertImageSetToEigenvectors`, `TimeSeriesRegionCorr`, `TimeSeriesRegionSCCA` |
+| headers | `CompareHeadersAndImages`, `PH` |
+| features | `BlobDetector`, `MatchBlobs`, `ConvertLandmarkFile` |
 | labels | `LabelStats`, `ROIStatistics`, `LabelThickness`, `LabelSurfaceArea`, `DiceAndMinDistSum`, `RemoveLabelInterfaces`, `EnumerateLabelInterfaces`, `ClusterThresholdVariate`, `STAPLE`, `CorrelationVoting`, `Check3TissueLabeling`, `PureTissueN4WeightMask` |
 
-They run in the dimensions ANTs has them for: 2, 3 and 4, but `SetOrGetPixel` and
-`AverageLabels`, `STAPLE` and `Check3TissueLabeling` in 2 and 3, `TileImages` in 2,
-`TriPlanarView`, `PASL`, `pCASL` and `PASLQuantifyCBF` in 3 and 4, `MTR` in 3, and the time series
-and their tables in 4 only. The Gaussian and morphology operations and `NeighborhoodStats` work in all of the
-image's dimensions (a 4D image along time too).
+They run in the dimensions ANTs has them for, which the completeness page lists: most in 2, 3 and 4,
+the tensors in 3, the time series and their tables in 4. The Gaussian and morphology operations and
+`NeighborhoodStats` work in all of the image's dimensions (a 4D image along time too).
 
 ## Command line {#command-line}
 
@@ -101,9 +107,16 @@ upstream_defects="fix")`, with the same arguments. It returns an `lx.ants.ImageM
   itself, `"0001"`, `"0002"` for `AverageLabels`, `"0"`, `"1"` for `CoordinateComponentImages`
   and `SplitAlternatingTimeSeries`, `"1000"` and on for `TimeSeriesDisassemble`, `"_Mask"` for
   `MajorityVoting` with a fraction;
-- `text`: the text file's content (`ConvertImageToFile`, `CountVoxelDifference`);
+- `text`: the text file's content (`ConvertImageToFile`, `CountVoxelDifference`, a transform of
+  `ReflectionMatrix` or `MakeAffineTransform` as ITK's text);
+- `texts`: every text file by what the operation adds to the output's name, where there are several;
 - `printed`: what the operation prints (`PearsonCorrelation`, `MinMaxMean`, `Where`, `nvols`,
-  `total`, `mean`).
+  `total`, `mean`, `Mattes`, `PH`).
+
+An image of vectors or tensors has its components on the array's fifth axis, as in a NIfTI file
+(`(x, y, z, 1, 3)` for a field, `(x, y, z, 1, 6)` for tensors). ITK tells displacement
+fields, vectors and tensors apart by the NIfTI file's intent; the images `lx.ants` returns carry it,
+and a nibabel image passed in keeps its own.
 
 In-memory images are placed by their affine (the spatial axes) and their header's
 repetition time (a fourth axis; spacing 1 without a header); files are read as ITK reads

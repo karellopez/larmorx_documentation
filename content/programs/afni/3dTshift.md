@@ -16,15 +16,15 @@ reference:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0 AND CC-BY-4.0", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "f0499fa07c8b1fd4"
+    CHANGELOG.md: "4a726fe0e13926aa"
     crates/larmorx-afni/src/cli/tshift.rs: "ed663773458414fa"
     crates/larmorx-afni/src/settings.rs: "8b2560253b92f512"
-    crates/larmorx-cli/src/replica.rs: "7a30023c4ff46d25"
-    crates/larmorx-core/src/cli.rs: "aa1d72c24ab76be8"
-    crates/larmorx-core/src/defects.rs: "95e30caba03c314e"
+    crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
+    crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
+    crates/larmorx-core/src/defects.rs: "b498872528e0c594"
     docs/api/afni-tshift.md: "3e7ceb5513115003"
     python/larmorx/afni/tshift.py: "109d8c664b0d6d2f"
-    validation/tools.toml: "c8cbeb047822a664"
+    validation/tools.toml: "8e0b9286d271156c"
 ---
 
 ## What it does {#what-it-does}
