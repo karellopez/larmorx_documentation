@@ -56,7 +56,7 @@ static/evidence/  the interactive evidence, exported by the main repository
                   (larmorx_validation.evidence): <page>.json, summary.json, panel.json, difftest.json,
                   blobs.sha256 (the manifest); blobs/ is git-ignored (the branch evidence-blobs)
 static/js/        also evidence.js (the viewer, charts, case explorer, number check)
-                  and surface.js (the viewer of examples on a surface: `surface: true`)
+                  and surface-example.js (the viewer of examples on a surface: `surface: true`)
 static/css/       also evidence.css (the verdicts, the viewer, the evidence tables and charts)
 data/verdicts.yml the verdict taxonomy: one legend for the whole site
 tools/evidence.py the evidence's HTML, used by the builder

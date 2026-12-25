@@ -1219,7 +1219,7 @@
       var go = function () {
         loadDoc(sec.getAttribute('data-ev-src')).then(function (d) {
           var ex = d.examples.filter(function (e) { return e.id === sec.getAttribute('data-ev-example'); })[0];
-          // an example on a surface has its own viewer (static/js/surface.js)
+          // an example on a surface has its own viewer (static/js/surface-example.js)
           var V = ex.surface ? EV.SurfaceViewer : Viewer;
           EV.viewers.push(new V(sec, d, ex, sec.getAttribute('data-ev-blobs')));
         }).catch(function (e) { sec.classList.add('ev-failed'); console.error(e); });
