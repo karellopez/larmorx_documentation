@@ -1,0 +1,80 @@
+/* LARMORX documentation: maps on a cortical surface (static/js/surface.js) and the strips that set several
+ * programs beside each other. Loaded by pages with `surfaces: true`; the tokens are site.css's.
+ * The programs' marks: a colour and a form each (validated for colour-vision deficiency on both papers;
+ * two of them only with their forms), always beside the name.
+ */
+:root { --m-freesurfer: #8a5cf0; --m-msm: #1f8a5f; --m-own: #c76717; --m-input: var(--port-input); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --m-freesurfer: #9670f5; --m-msm: #2fa57c; --m-own: #d97530; } }
+:root[data-theme="dark"] { --m-freesurfer: #9670f5; --m-msm: #2fa57c; --m-own: #d97530; }
+
+.sv-mark, .sv-dot { display: inline-block; width: 11px; height: 11px; background: var(--m, var(--ink-3)); }
+.m-freesurfer { --m: var(--m-freesurfer); border-radius: 2px; }
+.m-msm { --m: var(--m-msm); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.m-own { --m: var(--m-own); border-radius: 50%; }
+.m-gentle { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 3px var(--m-own); }
+.m-input { --m: var(--m-input); border-radius: 50%; transform: scale(0.7); }
+
+/* ------------------------------------------------------------ an example */
+.sv { margin: 30px 0 40px; padding: 20px 22px 18px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-elev); }
+.sv .ev-metrics-title { margin: 0; text-transform: none; letter-spacing: 0; font-family: var(--serif); font-size: 1.45rem; color: var(--ink); }
+.sv-what { margin: 6px 0 16px; max-width: 760px; color: var(--ink-2); font-size: 0.95rem; }
+.sv-controls { display: grid; gap: 10px; }
+.sv-second { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.sv-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.sv-group button { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2);
+  font: 500 12px/1.4 var(--mono); cursor: pointer; }
+.sv-second .sv-group button { padding: 3px 9px; font-size: 11px; }
+.sv-group button:hover { background: var(--bg-hover); color: var(--ink); }
+.sv-group button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.sv-group button:focus-visible, .sv-stage canvas:focus-visible, .sv-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sv-says { margin: 14px 0 10px; max-width: 760px; min-height: 2.6em; font-size: 0.95rem; }
+.sv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px 18px; }
+/* (three rows of the grid each: the names, the pictures and the numbers stand level) */
+.sv-panel { margin: 0; min-width: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 3px; }
+.sv-panel[hidden] { display: none; }
+.sv-panel figcaption { display: grid; grid-template-columns: 12px 1fr; align-content: start; gap: 0 8px; font-weight: 600; font-size: 0.92rem; line-height: 1.35;
+  color: var(--ink); }
+.sv-panel figcaption .sv-mark { margin-top: 4px; }
+.sv-panel figcaption small { grid-column: 2; font-weight: 400; font-size: 0.78rem; color: var(--ink-3); }
+.sv-stage { position: relative; aspect-ratio: 440 / 294; margin-top: 2px; }
+.sv-stage img, .sv-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sv-stage canvas { cursor: grab; touch-action: pan-y; }
+.sv-stage canvas:active { cursor: grabbing; }
+.sv-live .sv-stage img { visibility: hidden; }
+.sv-busy .sv-stage { opacity: 0.55; transition: opacity var(--t); }
+.sv-read { position: absolute; right: 2px; bottom: 2px; padding: 1px 7px; border-radius: 999px; background: var(--ink); color: var(--bg);
+  font: 500 11px/1.6 var(--mono); }
+.sv-read:empty { display: none; }
+.sv-number { margin: 2px 0 0; min-height: 1.5em; font-size: 0.8rem; line-height: 1.35; color: var(--ink-3); }
+.sv-number .num { font-family: var(--mono); font-size: 0.86rem; color: var(--ink); }
+.sv-scale { display: flex; align-items: center; gap: 10px; margin-top: 14px; font: 11.5px/1.4 var(--mono); color: var(--ink-2); }
+.sv-bar { flex: 0 1 220px; height: 9px; border-radius: 3px; }
+.sv-none::before { content: ""; display: inline-block; width: 11px; height: 9px; margin: 0 6px 0 14px; border-radius: 2px; background: #a59d8f; }
+
+/* ---------------------------------------------------------------- strips */
+.sv-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 8px; padding: 0; font-size: 0.9rem; }
+.prose .sv-key li + li { margin-top: 0; }
+.sv-key .sv-mark { margin-right: 8px; }
+.sv-rows { list-style: none; margin: 0; padding: 0; }
+.sv-rows li { display: grid; grid-template-columns: minmax(150px, 300px) 52px 1fr 52px; align-items: center; gap: 12px; padding: 7px 0;
+  border-top: 1px solid var(--line-soft); }
+.prose .sv-rows li + li { margin-top: 0; }
+.sv-judge { font-size: 0.92rem; line-height: 1.35; }
+.sv-judge small { display: block; color: var(--ink-3); font-size: 0.76rem; }
+.sv-low, .sv-high { font: 11.5px/1 var(--mono); color: var(--ink-2); }
+.sv-low { text-align: right; }
+.sv-track { position: relative; height: 22px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+.sv-track .sv-dot { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+.sv-track .sv-dot.m-gentle { background: var(--bg-elev); }
+/* (a little above and below the line, so that two at one place are both seen) */
+.sv-track .sv-dot.m-gentle { margin-top: -12px; }
+.sv-track .sv-dot.m-msm { margin-top: -1px; }
+.sv-sides { display: flex; justify-content: space-between; max-width: none; margin: 6px 0 0; padding-left: calc(min(300px, 38%) + 76px); padding-right: 64px;
+  font: 11px/1.4 var(--mono); color: var(--ink-3); }
+@media (max-width: 640px) {
+  .sv { padding: 16px 14px; }
+  .sv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .sv-rows li { grid-template-columns: 44px 1fr 44px; gap: 6px 8px; }
+  .sv-judge { grid-column: 1 / -1; }
+  .sv-sides { padding: 0 52px; }
+}
