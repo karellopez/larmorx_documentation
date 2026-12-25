@@ -4,12 +4,13 @@
  * `surface`): one mesh, one panel for each program's run, one map for each comparison. Every
  * panel shows the same vertices from the same side and turns with the others:
  *
- *   - drawn on: each program's own sphere, the inflated surface or the folded one;
- *   - painted with: the folds, how much the sphere changes each vertex's area, the folded faces;
- *   - the comparisons' maps: how far apart two spheres put each vertex, on one scale;
- *   - a selected vertex, marked in every panel, with its exact coordinates in every file.
+ *   - drawn on: each program's own surface, or one that all share (the inflated, the folded);
+ *   - painted with: values all share (the folds) or each program's own (its sulcal depth, its curvature);
+ *   - the comparisons' maps: how far apart two surfaces put each vertex, or the difference of two
+ *     values, on one scale; a program with several outputs has a map for each, chosen above;
+ *   - a selected vertex, marked in every panel, with its exact numbers in every file.
  *
- * Coordinates and values are the files' own float32 numbers. WebGL2 draws one panel after the
+ * What an example holds: larmorx_validation.evidence.surface. Coordinates and values are the files' own float32 numbers. WebGL2 draws one panel after the
  * other in one hidden canvas and copies it into the panel's own (a page may hold only a few WebGL
  * contexts). Without JavaScript or WebGL2 the still pictures and the metrics remain. Vanilla
  * JavaScript, no dependencies. Apache-2.0, as the site.
@@ -113,10 +114,10 @@
     var names = { shapes: { arrays: {} }, paints: { arrays: {} }, maps: { arrays: {} } };
     this.sf.shapes.forEach(function (s) { if (!s.own) names.shapes.arrays[s.id] = s; });
     this.sf.paints.forEach(function (s) { if (!s.own) names.paints.arrays[s.id] = s; });
-    ex.diffs.forEach(function (x) { if (x.map && x.map.blob) names.maps.arrays[x.id] = x.map; });
+    ex.diffs.forEach(function (x) { Object.keys(x.maps).forEach(function (o) { if (x.maps[o].blob) names.maps.arrays[x.id + '|' + o] = x.maps[o]; }); });
     this.store = new K.Store({ panelById: Object.assign({}, ex.panelById, names) }, base);
     var def = ex['default'];
-    this.s = { shape: def.shape, paint: def.paint, side: def.side, rot: side(def.side, this.sf.hemisphere), zoom: 1, vertex: def.vertex,
+    this.s = { output: def.output, shape: def.shape, paint: def.paint, side: def.side, rot: side(def.side, this.sf.hemisphere), zoom: def.zoom || 1, vertex: def.vertex,
       panels: def.panels.slice(), diffs: def.diffs.slice(), mode: 'grid', a: def.compare.a, b: def.compare.b, blinkB: false };
     this.arrays = {}; this.geometry = {}; this.colours = {};
     if (!renderer()) {
@@ -152,16 +153,23 @@
   };
   P.shapeOf = function (id) { return this.sf.shapes.filter(function (s) { return s.id === id; })[0]; };
   P.paintOf = function (id) { return this.sf.paints.filter(function (s) { return s.id === id; })[0]; };
-  /* A cell's shape: a panel's own sphere, or the shape all share. A comparison is drawn on B's. */
+  P.outputOf = function (id) { return this.ex.outputs.filter(function (o) { return o.id === id; })[0]; };
+  /* A comparison's map of the output looked at; null where it has none (an input has no such output). */
+  P.mapOf = function (id) { return this.ex.diffById[id].maps[this.s.output] || null; };
+  /* The paint a panel shows: the chosen one, or the one that stands in where the panel has no such value. */
+  P.paintFor = function (id) {
+    var p = this.paintOf(this.s.paint);
+    return p.own && !this.ex.panelById[id].arrays[p.id] ? (p['else'] ? this.paintOf(p['else']) : null) : p;
+  };
+  /* A cell's shape: a panel's own surface, or the shape all share. A comparison is drawn on B's (or on A's: `on`). */
   P.shapeKey = function (kind, id) {
-    var p = this.ex.panelById[kind === 'd' ? this.ex.diffById[id].b : id], s = this.shapeOf(p.shape || this.s.shape);
+    var x = this.ex.diffById[id], p = this.ex.panelById[kind === 'd' ? (x.on ? x[x.on] : x.b) : id], s = this.shapeOf(p.shape || this.s.shape);
     return s.own ? p.id + ':position' : 'shapes:' + s.id;
   };
   P.paintKey = function (kind, id) {
-    if (kind === 'd') return 'maps:' + id;
-    var p = this.paintOf(this.s.paint);
-    if (!p.own) return 'paints:' + p.id;
-    return this.ex.panelById[id].arrays[p.id] ? id + ':' + p.id : null; // the input has no sphere
+    if (kind === 'd') return 'maps:' + id + '|' + this.s.output;
+    var p = this.paintFor(id);
+    return p ? (p.own ? id + ':' : 'paints:') + p.id : null; // null: nothing to show (the input has no sphere)
   };
 
   /* ---------------------------------------------------------- the controls */
@@ -170,6 +178,7 @@
     var viewer = this.viewer = this.section.querySelector('.ev-viewer');
     viewer.classList.add('is-live');
     var bar = el('div', { class: 'ev-toolbar' });
+    if (ex.outputs.length > 1) bar.appendChild(K.field('Compared', K.segmented('Compared', ex.outputs.map(function (o) { return { id: o.id, label: o.name || o.label }; }), s.output, function (id) { s.output = id; self.places(); self.layout(); self.update(); })));
     bar.appendChild(K.field('Drawn on', K.segmented('Drawn on', this.sf.shapes.map(function (x) { return { id: x.id, label: x.label }; }), s.shape, function (id) { s.shape = id; self.update(); })));
     bar.appendChild(K.field('Painted with', K.segmented('Painted with', this.sf.paints.map(function (x) { return { id: x.id, label: x.label, title: x.note || null }; }), s.paint, function (id) { s.paint = id; self.update(); })));
     bar.appendChild(K.field('Side', K.segmented('Side', [['lateral', 'Outer'], ['medial', 'Inner'], ['front', 'Front'], ['back', 'Back'], ['top', 'Top'], ['bottom', 'Bottom']].map(function (x) { return { id: x[0], label: x[1] }; }), s.side, function (id) { s.side = id; s.rot = side(id, self.sf.hemisphere); self.update(); })));
@@ -188,20 +197,17 @@
     this.blinkBtn.addEventListener('click', function () { s.blinkB = !s.blinkB; self.update(); });
     this.ab = el('div', { class: 'ev-toolbar ev-ab', hidden: true }, [K.field('A', this.aSel), K.field('B', this.bSel), this.blinkBtn]);
     var tools = el('div', { class: 'ev-field ev-actions' });
-    var differ = ex.diffs.filter(function (x) { return x.map && x.map.blob; });
-    if (differ.length) {
-      this.goSel = el('select', { 'aria-label': 'Comparison to look at' }, differ.map(function (x) { return el('option', { value: x.id, text: x.label }); }));
-      var go = el('button', { type: 'button', class: 'ev-btn', text: 'Go to the largest distance' });
-      go.addEventListener('click', function () { self.face(ex.diffById[self.goSel.value].map.at); });
-      tools.appendChild(this.goSel); tools.appendChild(go);
-    }
+    this.goSel = el('select', { 'aria-label': 'Comparison to look at' });
+    this.goBtn = el('button', { type: 'button', class: 'ev-btn' });
+    this.goBtn.addEventListener('click', function () { self.face(self.mapOf(self.goSel.value).at); });
+    tools.appendChild(this.goSel); tools.appendChild(this.goBtn);
     [['Zoom out', K.MINUS, 1 / 1.4], ['Zoom in', '+', 1.4]].forEach(function (z) {
       var b = el('button', { type: 'button', class: 'ev-btn ev-icon', 'aria-label': z[0], text: z[1] });
       b.addEventListener('click', function () { self.zoomBy(z[2]); });
       tools.appendChild(b);
     });
     var reset = el('button', { type: 'button', class: 'ev-btn', text: 'Reset view' });
-    reset.addEventListener('click', function () { s.zoom = 1; s.side = ex['default'].side; s.rot = side(s.side, self.sf.hemisphere); s.vertex = ex['default'].vertex; self.press('Side', s.side); self.update(); });
+    reset.addEventListener('click', function () { s.zoom = ex['default'].zoom || 1; s.side = ex['default'].side; s.rot = side(s.side, self.sf.hemisphere); s.vertex = ex['default'].vertex; self.press('Side', s.side); self.update(); });
     tools.appendChild(reset); bar2.appendChild(tools);
     var chooser = el('details', { class: 'ev-chooser' }, [el('summary', { text: 'Panels shown' })]), list = el('div', { class: 'ev-chooser-list' });
     function box(kind, id, label, sub) {
@@ -217,7 +223,7 @@
     }
     list.appendChild(el('p', { class: 'ev-chooser-head', text: 'Surfaces' }));
     K.shownPanels(ex).forEach(function (p) { list.appendChild(box('p', p.id, p.label, p.sub)); });
-    list.appendChild(el('p', { class: 'ev-chooser-head', text: 'Distances' }));
+    list.appendChild(el('p', { class: 'ev-chooser-head', text: 'Comparisons' }));
     K.shownDiffs(ex).forEach(function (x) { list.appendChild(box('d', x.id, x.label, x.role_label)); });
     chooser.appendChild(list);
     this.status = el('p', { class: 'ev-status', role: 'status', hidden: true });
@@ -232,9 +238,19 @@
     old.replaceWith(this.grid);
     if (still) still.remove();
     [this.legend, help, this.readout].forEach(function (x) { viewer.appendChild(x); });
-    this.layout();
+    this.places(); this.layout();
     new MutationObserver(function () { self.colours = {}; self.update(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('resize', function () { self.update(); });
+  };
+  /* The comparisons that differ in the output looked at, whose largest difference can be visited. */
+  P.places = function () {
+    var self = this, el = this.K.el, was = this.goSel.value;
+    var differ = this.K.shownDiffs(this.ex).filter(function (x) { return (x.maps[self.s.output] || {}).blob; });
+    this.goSel.innerHTML = '';
+    differ.forEach(function (x) { self.goSel.appendChild(el('option', { value: x.id, text: x.label })); });
+    if (differ.some(function (x) { return x.id === was; })) this.goSel.value = was;
+    this.goSel.hidden = this.goBtn.hidden = !differ.length;
+    this.goBtn.textContent = 'Go to the largest ' + (this.outputOf(this.s.output).kind === 'value' ? 'difference' : 'distance');
   };
   P.press = function (label, id) {
     Array.prototype.forEach.call(this.viewer.querySelectorAll('.ev-seg[aria-label="' + label + '"] button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === id)); });
@@ -247,11 +263,11 @@
     this.grid.classList.toggle('ev-sf-one', s.mode !== 'grid');
     if (s.mode === 'grid') {
       s.panels.forEach(function (id) { self.cell('p', id); });
-      s.diffs.forEach(function (id) { self.cell('d', id); });
+      s.diffs.forEach(function (id) { if (self.mapOf(id)) self.cell('d', id); });
     } else this.cell('ab', 'ab');
   };
   P.cell = function (kind, id) {
-    var K = this.K, el = K.el, ex = this.ex, canvas = el('canvas', { tabindex: 0, role: 'img' });
+    var K = this.K, el = K.el, ex = this.ex, s = this.s, canvas = el('canvas', { tabindex: 0, role: 'img' });
     var box = el('div', { class: 'ev-canvas ev-sf-canvas', style: 'aspect-ratio:1' }, [canvas]), cap, cls, label, c = { kind: kind, id: id, canvas: canvas, box: box };
     if (kind === 'p') {
       var p = ex.panelById[id]; label = p.label;
@@ -261,9 +277,10 @@
       var x = ex.diffById[id]; label = x.label; c.note = el('span', { class: 'ev-sub ev-range' });
       cap = [el('span', { class: 'ev-role' }, [K.pmark(x.port), x.role_label]), el('span', { class: 'ev-label', text: x.label }), c.note];
       cls = 'ev-panel ev-diff kind-' + x.kind + ' port-' + x.port;
-      if (!(x.map && x.map.blob)) {
-        box.appendChild(el('p', { class: 'ev-identical' }, [el('b', { text: 'Bit-identical' }), el('span', { text: K.count(this.sf.vertices) + ' of ' + K.count(this.sf.vertices) + ' vertices at the same place' })]));
-        c.note.textContent = 'every coordinate equal'; c.same = true;
+      if (!this.mapOf(id).blob) {
+        var value = this.outputOf(s.output).kind === 'value';
+        box.appendChild(el('p', { class: 'ev-identical' }, [el('b', { text: 'Bit-identical' }), el('span', { text: K.count(this.sf.vertices) + ' of ' + K.count(this.sf.vertices) + (value ? ' vertices with the same value' : ' vertices at the same place') })]));
+        c.note.textContent = value ? 'every value equal' : 'every coordinate equal'; c.same = true;
       }
     } else { label = 'A and B'; c.cap = el('span', { class: 'ev-label' }); cap = [c.cap]; cls = 'ev-panel ev-abpanel'; }
     canvas.setAttribute('aria-label', label);
@@ -362,7 +379,6 @@
   P.render = function () {
     var self = this, need = { mesh: 1 }, jobs = this.jobs();
     jobs.forEach(function (j) { need[self.shapeKey(j.kind, j.id)] = 1; var k = self.paintKey(j.kind, j.id); if (k) need[k] = 1; });
-    this.s.panels.forEach(function (id) { if (self.ex.panelById[id].arrays.position) need[id + ':position'] = 1; });
     var missing = Object.keys(need).filter(function (k) { return !self.arrays[k]; });
     if (missing.length) {
       this.status.textContent = 'Loading the surfaces…'; this.status.hidden = false;
@@ -383,7 +399,7 @@
   P.buffers = function (key) {
     if (this.geometry[key]) return this.geometry[key];
     var gl = renderer().gl, xyz = this.arrays[key], faces = this.arrays.mesh, g = frame(xyz);
-    g.xyz = xyz; g.normal = /:position$/.test(key) ? outwards(xyz) : normalsOf(xyz, faces);
+    g.xyz = xyz; g.normal = /:position$/.test(key) && this.sf.shapes.some(function (h) { return h.own && h.ball; }) ? outwards(xyz) : normalsOf(xyz, faces);
     g.pos = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, g.pos); gl.bufferData(gl.ARRAY_BUFFER, xyz, gl.STATIC_DRAW);
     g.nor = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, g.nor); gl.bufferData(gl.ARRAY_BUFFER, g.normal, gl.STATIC_DRAW);
     if (!this.index) { this.index = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.index); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, faces, gl.STATIC_DRAW); }
@@ -399,13 +415,13 @@
   };
   /* The comparisons shown share one scale. */
   P.mapRange = function () {
-    var ex = this.ex, m = 0;
-    this.s.diffs.forEach(function (id) { var x = ex.diffById[id]; if (x.map && x.map.blob) m = Math.max(m, x.map.scale); });
+    var self = this, m = 0;
+    this.s.diffs.forEach(function (id) { var x = self.mapOf(id); if (x && x.blob) m = Math.max(m, x.scale); });
     return m || 1;
   };
   P.colourBuffer = function (kind, id) {
-    var key = this.paintKey(kind, id), range = kind === 'd' ? this.mapRange() : this.paintOf(this.s.paint).range;
-    var palette = kind === 'd' ? 'sequential' : this.paintOf(this.s.paint).palette, name = key + '|' + range;
+    var key = this.paintKey(kind, id), p = kind === 'd' ? null : this.paintFor(id), range = kind === 'd' ? this.mapRange() : p ? p.range : 1;
+    var palette = kind === 'd' ? (this.outputOf(this.s.output).kind === 'value' ? 'diverging' : 'sequential') : p ? p.palette : 'folds', name = key + '|' + range;
     if (this.colours[name]) return this.colours[name];
     var gl = renderer().gl, n = this.sf.vertices, out = new Uint8Array(3 * n), a = key ? this.arrays[key] : null;
     for (var i = 0; i < n; i++) { var c = a ? this.colour(palette, a[i] / range) : [158, 153, 145]; out[3 * i] = c[0]; out[3 * i + 1] = c[1]; out[3 * i + 2] = c[2]; }
@@ -429,8 +445,8 @@
     var x = c.canvas.getContext('2d'); x.clearRect(0, 0, W, W); x.drawImage(R.canvas, 0, 0);
     this.mark(x, W, dpr, v, g);
     if (c.note && j.kind === 'd') {
-      var m = this.ex.diffById[j.id].map;
-      c.note.textContent = 'on average ' + this.K.sig(m.mean) + ' mm, 95 % within ' + this.K.sig(m.p95) + ' mm, at most ' + this.K.sig(m.max) + ' mm';
+      var m = this.mapOf(j.id), u = this.outputOf(this.s.output).unit, sig = this.K.sig; u = u ? ' ' + u : '';
+      c.note.textContent = 'on average ' + sig(m.mean) + u + ', 95 % within ' + sig(m.p95) + u + ', at most ' + sig(m.max) + u;
     }
   };
   /* The selected vertex: a ring where it faces the reader, a dashed one where it is behind. */
@@ -449,37 +465,53 @@
     return el('div', { class: 'ev-sf-bar' }, [el('span', { class: 'ev-cb-l', text: lo }), el('span', { class: 'ev-cb-bar', style: 'background:linear-gradient(90deg,' + stops.join(',') + ')' }), el('span', { class: 'ev-cb-r', text: hi }), el('span', { class: 'ev-cb-note', text: note })]);
   };
   P.drawLegend = function () {
-    var p = this.paintOf(this.s.paint), sig = this.K.sig, unit = p.unit ? ' ' + p.unit : '';
+    var p = this.paintOf(this.s.paint), sig = this.K.sig, unit = p.unit ? ' ' + p.unit : '', o = this.outputOf(this.s.output), u = o.unit ? ' ' + o.unit : '';
     this.legend.innerHTML = '';
-    this.legend.appendChild(this.bar(p.palette, (p.palette === 'sequential' ? '0' : this.K.MINUS + sig(p.range)), (p.palette === 'sequential' ? '' : '+') + sig(p.range) + unit, p.label + (p.note ? ': ' + p.note : '')));
-    if (this.s.mode === 'grid' && this.cells.some(function (c) { return c.kind === 'd' && !c.same; })) this.legend.appendChild(this.bar('sequential', '0', sig(this.mapRange()) + ' mm or more', 'The distance maps: how far apart A and B put each vertex, along the sphere (radius 100 mm), after the rotation that brings them closest; one scale for all'));
+    var ends = p.ends || [(p.palette === 'sequential' ? '0' : this.K.MINUS + sig(p.range)), (p.palette === 'sequential' ? '' : '+') + sig(p.range) + unit];
+    this.legend.appendChild(this.bar(p.palette, ends[0], ends[1], p.label + (p.note ? ': ' + p.note : '')));
+    if (this.s.mode === 'grid' && this.cells.some(function (c) { return c.kind === 'd' && !c.same; })) {
+      var value = o.kind === 'value', r = sig(this.mapRange());
+      this.legend.appendChild(this.bar(value ? 'diverging' : 'sequential', value ? this.K.MINUS + r : '0', (value ? '+' : '') + r + u + ' or more', o.map_note));
+    }
   };
   P.drawReadout = function () {
-    var K = this.K, el = K.el, self = this, i = this.s.vertex, ex = this.ex, rows = [];
+    var K = this.K, el = K.el, self = this, i = this.s.vertex, ex = this.ex, rows = [], o = this.outputOf(this.s.output), unit = o.unit ? ' ' + o.unit : '';
     this.readout.innerHTML = '';
     if (i === null) return;
-    var val = function (key) { var a = self.arrays[key]; return a ? K.f32(a[i]) : null; };
+    var key = o.array || o.id, wait = [];
     ex.panels.forEach(function (p) {
-      if (self.s.panels.indexOf(p.id) < 0 || !p.arrays.position) return;
-      var a = self.arrays[p.id + ':position']; if (!a) return;
-      rows.push(el('tr', {}, [el('th', { scope: 'row', text: p.label + (p.sub ? ', ' + p.sub : '') }), el('td', { class: 'n', text: K.f32(a[3 * i]) + ', ' + K.f32(a[3 * i + 1]) + ', ' + K.f32(a[3 * i + 2]) })]));
+      var spec = p.arrays[key];
+      if (self.s.panels.indexOf(p.id) < 0 || !spec) return;
+      var a = self.arrays[p.id + ':' + key];
+      if (!a) { wait.push(p.id + ':' + key); return; }
+      var text = o.kind === 'value' ? K.f32(a[i]) + unit : K.f32(a[3 * i]) + ', ' + K.f32(a[3 * i + 1]) + ', ' + K.f32(a[3 * i + 2]);
+      rows.push(el('tr', {}, [el('th', { scope: 'row', text: p.label + (p.sub ? ', ' + p.sub : '') }), el('td', { class: 'n', text: text })]));
     });
+    if (wait.length) { Promise.all(wait.map(function (k) { return self.load(k); })).then(function () { self.drawReadout(); }); return; }
     this.s.diffs.forEach(function (id) {
-      var x = ex.diffById[id], t = x.map && x.map.blob ? val('maps:' + id) : '0 (equal)';
-      if (t !== null) rows.push(el('tr', { class: 'is-diff' }, [el('th', { scope: 'row', text: x.label }), el('td', { class: 'n', text: t + (x.map && x.map.blob ? ' mm apart' : '') })]));
+      var x = ex.diffById[id], m = self.mapOf(id);
+      if (!m) return;
+      var a = m.blob ? self.arrays['maps:' + id + '|' + o.id] : null;
+      if (m.blob && !a) return;
+      var text = !m.blob ? '0 (equal)' : o.kind === 'value' ? (a[i] > 0 ? '+' : '') + K.f32(a[i]) + unit : K.f32(a[i]) + unit + ' apart';
+      rows.push(el('tr', { class: 'is-diff' }, [el('th', { scope: 'row', text: x.label }), el('td', { class: 'n', text: text })]));
     });
-    this.readout.appendChild(el('p', { class: 'ev-where', text: 'Vertex ' + K.count(i) + ' of ' + K.count(this.sf.vertices) + ': its x, y, z on each sphere (mm), as the files store them' }));
+    this.readout.appendChild(el('p', { class: 'ev-where', text: 'Vertex ' + K.count(i) + ' of ' + K.count(this.sf.vertices) + ': ' + o.where }));
     this.readout.appendChild(el('table', {}, [el('tbody', {}, rows)]));
   };
 
   /* The maps against the JSON: each one's largest value and where. */
   P.check = function () {
-    var self = this;
-    return Promise.all(this.ex.diffs.filter(function (x) { return x.map && x.map.blob; }).map(function (x) {
-      return self.load('maps:' + x.id).then(function (a) {
-        var at = 0; for (var i = 1; i < a.length; i++) if (a[i] > a[at]) at = i;
-        return { diff: x.id, output: 'map', ok: at === x.map.at && a[at] === Math.fround(x.map.max), shown: [at, a[at]], json: [x.map.at, x.map.max] };
+    var self = this, out = [];
+    this.ex.diffs.forEach(function (x) {
+      Object.keys(x.maps).forEach(function (o) {
+        var m = x.maps[o]; if (!m.blob) return;
+        out.push(self.load('maps:' + x.id + '|' + o).then(function (a) {
+          var at = 0; for (var i = 1; i < a.length; i++) if (Math.abs(a[i]) > Math.abs(a[at])) at = i;
+          return { diff: x.id, output: o, ok: at === m.at && Math.abs(a[at]) === Math.fround(m.max), shown: [at, a[at]], json: [m.at, m.max] };
+        }));
       });
-    }));
+    });
+    return Promise.all(out);
   };
 })();

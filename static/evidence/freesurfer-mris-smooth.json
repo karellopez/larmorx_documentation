@@ -1,0 +1,4955 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-mris-smooth",
+ "title": "mris_smooth",
+ "provenance": {
+  "exporter": "59cfac1afde2a2fc159a042768d6bbddaadf4d4a",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-mris-smooth.json",
+    "sha256": "ed8aefdca8f4ccec060dc49c3268adae31ae799ac650c05fad845477a8e7ca50",
+    "generated": "2026-12-25",
+    "larmorx_commit": "547ea127f"
+   },
+   {
+    "path": "docs/validation/freesurfer-mris-smooth.md",
+    "sha256": "83f464cb2bc811efb2b39288971f52496581d55638823dfef079126c5f7d601b",
+    "generated": "2026-12-25",
+    "larmorx_commit": "547ea127f"
+   },
+   {
+    "path": "docs/validation/freesurfer-smooth.json",
+    "sha256": "fb4ecf42544381cc518361ef2673f0f86cc061ca30cabd9681016ab9fd834773",
+    "generated": "2026-12-25",
+    "larmorx_commit": "d2126df6c8b9"
+   },
+   {
+    "path": "docs/validation/freesurfer-smooth.md",
+    "sha256": "0a305154452639ef87c3dfa34824e0437e66a49c1c214fb9087c6380e7ecabbc",
+    "generated": "2026-12-25",
+    "larmorx_commit": "d2126df6c8b9"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-mris-smooth/first-ds000005-sub-01-lh",
+    "description": "recon-all's first mris_smooth call, lh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:49:40+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.51
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.74
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.37
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.23
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.12
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.15
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.15
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-smooth/second-ds000005-sub-01-lh",
+    "description": "recon-all's second mris_smooth call, lh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:52:07+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.41
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.6
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 7.98
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 10.18
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.41
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.21
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-n",
+       "3",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.white.preaparc",
+       "../surf/lh.smoothwm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.27
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-smooth/first-ds005003-sub-RS001-lh",
+    "description": "recon-all's first mris_smooth call, lh on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-25T10:54:29+00:00",
+    "larmorx_commit": "9b843558aabc7786ac883edee1e295c5f9a85ab6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.74
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.8
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 3.39
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/lxfs-a",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 5.27
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.53
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.03
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay84/crs/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_smooth",
+       "-nw",
+       "-seed",
+       "1234",
+       "../surf/lh.orig.nofix",
+       "../surf/lh.smoothwm.nofix"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.28
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…)",
+     "clean-room": "the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-mris-smooth --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "replica",
+   "label": "replica against the original: FreeSurfer mris_smooth 8.2.0 (standard comparison)",
+   "short": "replica",
+   "record": "docs/validation/freesurfer-mris-smooth.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 88,
+    "verdicts": {
+     "bit-identical": 72,
+     "both-reject": 15,
+     "divergence": 1
+    }
+   },
+   "agreement": [
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 52
+     }
+    },
+    {
+     "category": "options",
+     "counts": {
+      "bit-identical": 20,
+      "divergence": 1,
+      "both-reject": 15
+     }
+    }
+   ],
+   "title": "Agreement, replica against the original: FreeSurfer `mris_smooth` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "replica"
+  },
+  {
+   "id": "clean-room",
+   "label": "clean room against the original: FreeSurfer mris_smooth 8.2.0 (standard comparison)",
+   "short": "clean room",
+   "record": "docs/validation/freesurfer-smooth.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 20,
+    "verdicts": {
+     "bit-identical": 20
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 5
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 13
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mris_smooth` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "options, volumes and failures",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random",
+  "recorded": "recon-all's recorded calls"
+ },
+ "cases": [
+  {
+   "id": "ds000005-sub-01-classic/0031-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic/0052-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0034-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0035-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0055-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0056-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0031-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0052-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0034-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0035-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0055-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0056-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0033-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0054-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0031-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0052-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0034-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0035-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0055-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0056-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0031-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0052-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0034-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0035-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0055-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0056-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0031-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0052-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0034-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0035-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0055-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0056-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0031-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0032-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0052-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0053-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0034-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0035-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's first call: the surface as it was cut out of the voxels",
+   "command": "mris_smooth -nw -seed 1234 ?h.orig.nofix ?h.smoothwm.nofix",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0055-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0056-mris_smooth",
+   "category": "recon-all",
+   "description": "recon-all's second call: the white surface, smoothed a little",
+   "command": "mris_smooth -n 3 -nw -seed 1234 ?h.white.preaparc ?h.smoothwm",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "options/recon1",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -nw -seed 1234 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/recon2",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -n 3 -nw -seed 1234 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/default",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/navgs",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -a 3 -normalize -n 2 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/names",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -c mycurv -b myarea -n 2 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/rescale",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -r -n 2 -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/nbrs1",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -nbrs 1 -n 2 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/nbrs3",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -nbrs 3 -n 2 -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/nbrs4",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -nbrs 4 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/nbrs0",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -nbrs 0 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/misc",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -area -m 0.5 -d 3 -p 2 -n 1 -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/n0",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -n 0 -a 0 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/rh",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -n 2 rh.in rh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/nohemi",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -n 2 surf.in surf.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/gt",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -gt 0.9 -d 2 -p 2 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/gt-high",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -gt 2 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/g2",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -g 20 2 -n 1 -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/g4",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -g 20 4 -n 1 -m 0.5 lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/g3",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -g 20 3 -n 1 -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "expected-divergence",
+     "verdict": "divergence",
+     "checks": "0/0",
+     "reason": "a call that FreeSurfer never ends (FS-1137): there is no answer to compare"
+    }
+   }
+  },
+  {
+   "id": "options/noargs",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/onearg",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth lh.in",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/help",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth --help",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/usage",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -u lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/question",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -?",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/version",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth --version",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/version2",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth --version lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/pversion",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -n 2 --version lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 3 files it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/unknown",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -z lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/dash",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth - lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/missing",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -n",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/missing2",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -g 20",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/missing3",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -gt 0.9 -area -n",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/longb",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -area -b cccccccc…(1100 letters) lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/noinput",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth nosuch.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/longc",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -c cccccccc…(1100 letters) -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines (it writes no file), every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options/trunc",
+   "category": "options",
+   "description": "a small cortical surface (10,242 vertices)",
+   "command": "mris_smooth -c yyyyyyyy…(1021 letters) -nw lh.in lh.out",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status and lines and the 1 file it writes, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "messages",
+   "category": "lines",
+   "description": "29 command lines: the command line: the help, versions, unknown options, missing values, names",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "surfaces",
+   "category": "lines",
+   "description": "24 command lines: recon-all's two calls and the maps on every kind of surface",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "options",
+   "category": "lines",
+   "description": "22 command lines: averages, neighbourhoods, names, other formats",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "bends",
+   "category": "lines",
+   "description": "18 command lines: the vertices that bend most alone (-gt)",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "drawn",
+   "category": "lines",
+   "description": "9 command lines: the vertices that bend most drawn to their neighbours (-g)",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "random-smoke",
+   "category": "random",
+   "description": "10 command lines: 10 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "random-standard",
+   "category": "random",
+   "description": "150 command lines: 150 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds000005-sub-01, every coordinate, in `reproduce` and in `fix`"
+    }
+   },
+   "example": "first-ds000005"
+  },
+  {
+   "id": "calls-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds000005-sub-01, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds000228-sub-pixar008, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds000228-sub-pixar008, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds000256-sub-CTS203, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds002422-sub-02, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds002422-sub-02, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds004173-sub-603309, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds004173-sub-603309, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds005003-sub-RS001, every coordinate, in `reproduce` and in `fix`"
+    }
+   },
+   "example": "first-ds005003"
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds005003-sub-RS001, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds005454-sub-16, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's four surfaces of ds005454-sub-16, every coordinate, in `reproduce` and in `fix`"
+    }
+   }
+  }
+ ],
+ "cases_total": 108,
+ "tables": [
+  {
+   "id": "heads",
+   "title": "recon-all's calls on every recorded head, both ports against the original: FreeSurfer `mris_smooth` 8.2.0",
+   "columns": [
+    {
+     "label": "Head"
+    },
+    {
+     "label": "Calls",
+     "num": true
+    },
+    {
+     "label": "replica, reproduce: FreeSurfer's surface"
+    },
+    {
+     "label": "replica, fix: FreeSurfer's surface"
+    },
+    {
+     "label": "clean room: FreeSurfer's surface"
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000256-sub-CTS203",
+     "sub": "the classic stream, with a T2",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 4,
+       "fmt": "count"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "4 of 4"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "Four calls a run: the first and the second one of each hemisphere. A call counts when the surface it writes holds FreeSurfer's coordinates and faces, every byte but the command line it keeps, and the exit status is the same.",
+   "fold": "**52 calls in 13 runs of recon-all**: FreeSurfer's surface, every one, from both ports."
+  }
+ ],
+ "examples": [
+  {
+   "id": "first-ds000005",
+   "title": "recon-all's first call: the stairs of the voxels smoothed away",
+   "summary": "The first surface runs along the sides of the white matter's voxels, cubes of 1 mm: it is all steps. The program puts every vertex at the average of itself and its neighbours, ten times. What is left are the folds.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 119,308 vertices and 238,644 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 31 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_smooth -nw -seed 1234 lh.orig.nofix lh.smoothwm.nofix`"
+    },
+    {
+     "label": "Roughness",
+     "text": "neighbouring faces meet at an angle of 36° on average before and 8° after"
+    },
+    {
+     "label": "Area",
+     "text": "1,193 cm² before and 643 cm² after: the steps' sides are gone"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_smooth took 1.5 s on 4 threads and 1.7 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 119308,
+    "faces": 238644,
+    "mesh": {
+     "blob": "84afadd6c32027b7088f7529.bin",
+     "dtype": "i4",
+     "bytes": 498880,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "own",
+      "label": "Smoothed",
+      "own": true
+     },
+     {
+      "id": "before",
+      "label": "As it was",
+      "blob": "8471b28cb745febb5ed630cb.bin",
+      "dtype": "f4",
+      "bytes": 257486
+     }
+    ],
+    "paints": [
+     {
+      "id": "tilt",
+      "label": "Roughness",
+      "range": 67.5,
+      "palette": "sequential",
+      "unit": "degrees",
+      "note": "the average angle between neighbouring faces around each vertex",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.06603939831256866,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the smoothed surface lies below its neighbours, computed here, valleys dark",
+      "blob": "db6fd87a584666a5c9976ca8.bin",
+      "dtype": "f4",
+      "bytes": 391828
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "position",
+     "kind": "position",
+     "name": "Smoothed surface",
+     "label": "lh.smoothwm.nofix: smoothed surface",
+     "unit": "mm",
+     "windows": [],
+     "where": "its x, y, z (mm), as the files store them",
+     "map_note": "How far apart A and B put each vertex"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.orig.nofix",
+     "sub": "the surface as it was cut out of the white matter's voxels",
+     "arrays": {
+      "position": {
+       "same": "shapes:before",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "blob": "1d8e3e8ece16c3db9c9aa50e.bin",
+       "dtype": "f4",
+       "bytes": 100623
+      }
+     },
+     "shape": "before"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_smooth 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "position": {
+       "blob": "629ea00e81dcc26c3cf9348f.bin",
+       "dtype": "f4",
+       "bytes": 1086877
+      },
+      "tilt": {
+       "blob": "ae18fc7b0f5315dc994ec3b5.bin",
+       "dtype": "f4",
+       "bytes": 382089
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_smooth 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_smooth 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 357924,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.068181991577148,
+       "b_at": -9.068181991577148,
+       "rms": 0.0,
+       "range": 143.72455596923828,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_smooth does not depend on them here."
+    },
+    {
+     "id": "fs-in",
+     "a": "fs",
+     "b": "in",
+     "kind": "effect",
+     "label": "FreeSurfer mris_smooth 8.2.0 − its input",
+     "port": "original",
+     "links": [],
+     "role_label": "the original against its input: what the program changed",
+     "on": "a",
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 357924,
+       "differ": 357922,
+       "share": 0.9999944122215889,
+       "max_abs": 1.6851253509521484,
+       "at": [
+        305114
+       ],
+       "a_at": -20.81487464904785,
+       "b_at": -22.5,
+       "rms": 0.4713974271088904,
+       "range": 145.0,
+       "max_rel_range": 0.011621554144497575,
+       "one_minus_ncc": 0.00012017519248839073
+      }
+     },
+     "maps": {
+      "position": {
+       "blob": "c126764d1b17f04d38dca1b9.bin",
+       "dtype": "f4",
+       "bytes": 377919,
+       "mean": 0.725763701835859,
+       "p95": 1.4181868612766264,
+       "max": 2.2240712642669678,
+       "at": 104383,
+       "scale": 1.676959753036499
+      }
+     },
+     "verdict": null,
+     "reason": "What the program does: it moves each vertex 0.73 mm on average, 99 of 100 by less than 1.68 mm, one by 2.2 mm."
+    }
+   ],
+   "default": {
+    "output": "position",
+    "shape": "own",
+    "paint": "tilt",
+    "side": "lateral",
+    "vertex": 70652,
+    "zoom": 3.5,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-in",
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "in",
+     "b": "fs"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "06a993ba6ecef085db30ac68.webp",
+     "fs": "d29743a96fe9df2014429f16.webp",
+     "replica-fix": "d29743a96fe9df2014429f16.webp",
+     "clean-fix": "d29743a96fe9df2014429f16.webp"
+    },
+    "diffs": {
+     "fs-in": "6ff78123dc0cb52ff8fcad51.webp"
+    },
+    "ranges": {
+     "fs-in": 1.676959753036499
+    },
+    "caption": "The left hemisphere from its outer side, 3.5 times enlarged; apricot: neighbouring faces at an angle. The first map shows how far the program moved each vertex."
+   },
+   "chain": null,
+   "metrics_note": "Distances in millimetres, over the 119,308 vertices; *numbers that differ* counts the coordinates (x, y, z of every vertex) as the files store them. The records' threshold for both ports: every coordinate FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.smoothwm.nofix (sha256 c2b32d223d2eaa0c…); fs-1/lh.smoothwm.nofix (sha256 ad4213c0f6b9dd12…); lh.orig.nofix (sha256 08987b56b30b7910…)",
+    "Runs: figures cache entry `freesurfer-mris-smooth/first-ds000005-sub-01-lh`, computed 2026-12-25T10:49:40+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs",
+     "fs-in"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ],
+     [
+      "The original against its input: what the program changed",
+      [
+       "fs-in"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Neighbouring faces meet at 36° on average before and at 8° after, and for that a vertex moves 0.73 mm on average. Both ports give FreeSurfer's surface, every coordinate.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "second-ds000005",
+   "title": "The second call: the white surface, smoothed a little",
+   "summary": "By now the surface lies on the border of the white matter. Three averages take out what is left of the noise; the inflation starts from the result.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 52 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_smooth -n 3 -nw -seed 1234 lh.white.preaparc lh.smoothwm`"
+    },
+    {
+     "label": "Roughness",
+     "text": "neighbouring faces meet at an angle of 10° on average before and 8° after"
+    },
+    {
+     "label": "Area",
+     "text": "841 cm² before and 763 cm² after: the steps' sides are gone"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_smooth took 2.4 s on 4 threads and 2.6 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "own",
+      "label": "Smoothed",
+      "own": true
+     },
+     {
+      "id": "before",
+      "label": "As it was",
+      "blob": "b09a2b2b561882323d63ae91.bin",
+      "dtype": "f4",
+      "bytes": 1145812
+     }
+    ],
+    "paints": [
+     {
+      "id": "tilt",
+      "label": "Roughness",
+      "range": 21.969482421875,
+      "palette": "sequential",
+      "unit": "degrees",
+      "note": "the average angle between neighbouring faces around each vertex",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.08967264741659164,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the smoothed surface lies below its neighbours, computed here, valleys dark",
+      "blob": "0249cbef1ca12ec419f12ea5.bin",
+      "dtype": "f4",
+      "bytes": 409677
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "position",
+     "kind": "position",
+     "name": "Smoothed surface",
+     "label": "lh.smoothwm: smoothed surface",
+     "unit": "mm",
+     "windows": [],
+     "where": "its x, y, z (mm), as the files store them",
+     "map_note": "How far apart A and B put each vertex"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white.preaparc",
+     "sub": "the white surface, placed on the border of the white matter",
+     "arrays": {
+      "position": {
+       "same": "shapes:before",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "blob": "42519e932b57c8418bf1529d.bin",
+       "dtype": "f4",
+       "bytes": 393045
+      }
+     },
+     "shape": "before"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_smooth 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "position": {
+       "blob": "7491fcdc10349b7b5e0859a8.bin",
+       "dtype": "f4",
+       "bytes": 1145086
+      },
+      "tilt": {
+       "blob": "5719f0064f3c6f2cdcb2aedb.bin",
+       "dtype": "f4",
+       "bytes": 393658
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_smooth 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_smooth 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -8.844298362731934,
+       "b_at": -8.844298362731934,
+       "rms": 0.0,
+       "range": 144.6917495727539,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_smooth does not depend on them here."
+    },
+    {
+     "id": "fs-in",
+     "a": "fs",
+     "b": "in",
+     "kind": "effect",
+     "label": "FreeSurfer mris_smooth 8.2.0 − its input",
+     "port": "original",
+     "links": [],
+     "role_label": "the original against its input: what the program changed",
+     "on": "a",
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 369012,
+       "differ": 369005,
+       "share": 0.9999810304271948,
+       "max_abs": 1.6920013427734375,
+       "at": [
+        76942
+       ],
+       "a_at": -65.4547119140625,
+       "b_at": -67.14671325683594,
+       "rms": 0.14649478949313882,
+       "range": 145.37499618530273,
+       "max_rel_range": 0.011638874546326538,
+       "one_minus_ncc": 1.1577787685202238e-05
+      }
+     },
+     "maps": {
+      "position": {
+       "blob": "6aed7eadd2f25ea7fef57a41.bin",
+       "dtype": "f4",
+       "bytes": 395122,
+       "mean": 0.20763065793293523,
+       "p95": 0.4856371685862539,
+       "max": 1.6991827487945557,
+       "at": 25647,
+       "scale": 0.6939762234687805
+      }
+     },
+     "verdict": null,
+     "reason": "What the program does: it moves each vertex 0.21 mm on average, 99 of 100 by less than 0.69 mm, one by 1.7 mm."
+    }
+   ],
+   "default": {
+    "output": "position",
+    "shape": "own",
+    "paint": "tilt",
+    "side": "lateral",
+    "vertex": 61700,
+    "zoom": 3.5,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-in",
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "in",
+     "b": "fs"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "10e3da630b8f3cd8f084e9c6.webp",
+     "fs": "1bde281ee92c4237756c5e38.webp",
+     "replica-fix": "1bde281ee92c4237756c5e38.webp",
+     "clean-fix": "1bde281ee92c4237756c5e38.webp"
+    },
+    "diffs": {
+     "fs-in": "f3286e9d858ee94f4537a05f.webp"
+    },
+    "ranges": {
+     "fs-in": 0.6939762234687805
+    },
+    "caption": "The left hemisphere from its outer side, 3.5 times enlarged; apricot: neighbouring faces at an angle. The first map shows how far the program moved each vertex."
+   },
+   "chain": null,
+   "metrics_note": "Distances in millimetres, over the 123,004 vertices; *numbers that differ* counts the coordinates (x, y, z of every vertex) as the files store them. The records' threshold for both ports: every coordinate FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.smoothwm (sha256 7eb152b2420f0c76…); fs-1/lh.smoothwm (sha256 8bc22ae47f5414b6…); lh.white.preaparc (sha256 3cc25ad692aaffa7…)",
+    "Runs: figures cache entry `freesurfer-mris-smooth/second-ds000005-sub-01-lh`, computed 2026-12-25T10:52:07+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs",
+     "fs-in"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ],
+     [
+      "The original against its input: what the program changed",
+      [
+       "fs-in"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "The angle between neighbouring faces goes from 10° to 8° on average, and a vertex moves 0.21 mm. Both ports give FreeSurfer's surface, every coordinate.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "first-ds005003",
+   "title": "The first call on a hemisphere with a glioma",
+   "summary": "The whole hemisphere, not enlarged. A frontal tumour of about 70 ml pushes its folds aside, and its unrepaired surface has more faults than a healthy one's.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds005003, sub-RS001 (CC0-1.0): an adult with a glioma; the left hemisphere, 174,858 vertices and 349,956 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 31 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_smooth -nw -seed 1234 lh.orig.nofix lh.smoothwm.nofix`"
+    },
+    {
+     "label": "Roughness",
+     "text": "neighbouring faces meet at an angle of 37° on average before and 8° after"
+    },
+    {
+     "label": "Area",
+     "text": "1,750 cm² before and 928 cm² after: the steps' sides are gone"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_smooth took 2.7 s on 4 threads and 2.8 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 174858,
+    "faces": 349956,
+    "mesh": {
+     "blob": "a63fe5a2cc2f138d8025e9dd.bin",
+     "dtype": "i4",
+     "bytes": 738481,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "own",
+      "label": "Smoothed",
+      "own": true
+     },
+     {
+      "id": "before",
+      "label": "As it was",
+      "blob": "27d575d9eb02699ba9f3634e.bin",
+      "dtype": "f4",
+      "bytes": 385316
+     }
+    ],
+    "paints": [
+     {
+      "id": "tilt",
+      "label": "Roughness",
+      "range": 67.5,
+      "palette": "sequential",
+      "unit": "degrees",
+      "note": "the average angle between neighbouring faces around each vertex",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.06649689376354218,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the smoothed surface lies below its neighbours, computed here, valleys dark",
+      "blob": "1fadfbd6e16b5626face3bac.bin",
+      "dtype": "f4",
+      "bytes": 573135
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "position",
+     "kind": "position",
+     "name": "Smoothed surface",
+     "label": "lh.smoothwm.nofix: smoothed surface",
+     "unit": "mm",
+     "windows": [],
+     "where": "its x, y, z (mm), as the files store them",
+     "map_note": "How far apart A and B put each vertex"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.orig.nofix",
+     "sub": "the surface as it was cut out of the white matter's voxels",
+     "arrays": {
+      "position": {
+       "same": "shapes:before",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "blob": "fff9320ff1d397dc5cf90097.bin",
+       "dtype": "f4",
+       "bytes": 144866
+      }
+     },
+     "shape": "before"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_smooth 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "position": {
+       "blob": "b1fcb28ac5dbf3c1990279d5.bin",
+       "dtype": "f4",
+       "bytes": 1598709
+      },
+      "tilt": {
+       "blob": "061707f2ab31bb28a6faace0.bin",
+       "dtype": "f4",
+       "bytes": 558790
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_smooth 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "port": "replica",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      },
+      "tilt": {
+       "same": "fs:tilt",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_smooth 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.smoothwm.nofix`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_smooth 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 524574,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -10.019773483276367,
+       "b_at": -10.019773483276367,
+       "rms": 0.0,
+       "range": 172.97875213623047,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_smooth does not depend on them here."
+    },
+    {
+     "id": "fs-in",
+     "a": "fs",
+     "b": "in",
+     "kind": "effect",
+     "label": "FreeSurfer mris_smooth 8.2.0 − its input",
+     "port": "original",
+     "links": [],
+     "role_label": "the original against its input: what the program changed",
+     "on": "a",
+     "metrics": {
+      "position": {
+       "identical": false,
+       "voxels": 524574,
+       "differ": 524574,
+       "share": 1.0,
+       "max_abs": 1.7644805908203125,
+       "at": [
+        452294
+       ],
+       "a_at": 45.73551940917969,
+       "b_at": 47.5,
+       "rms": 0.48114286343847656,
+       "range": 174.0,
+       "max_rel_range": 0.010140693050691452,
+       "one_minus_ncc": 8.674298536682067e-05
+      }
+     },
+     "maps": {
+      "position": {
+       "blob": "b79b1d7f0d6e27fdbee03de8.bin",
+       "dtype": "f4",
+       "bytes": 551900,
+       "mean": 0.7406583502683889,
+       "p95": 1.4504519939422607,
+       "max": 2.266918659210205,
+       "at": 150790,
+       "scale": 1.7093003988265991
+      }
+     },
+     "verdict": null,
+     "reason": "What the program does: it moves each vertex 0.74 mm on average, 99 of 100 by less than 1.71 mm, one by 2.3 mm."
+    }
+   ],
+   "default": {
+    "output": "position",
+    "shape": "own",
+    "paint": "tilt",
+    "side": "lateral",
+    "vertex": 64827,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-in",
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "in",
+     "b": "fs"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "3e3005df97d0f2e5d3d23f4b.webp",
+     "fs": "8719130a39622948a5887094.webp",
+     "replica-fix": "8719130a39622948a5887094.webp",
+     "clean-fix": "8719130a39622948a5887094.webp"
+    },
+    "diffs": {
+     "fs-in": "088519f122bb93d729183579.webp"
+    },
+    "ranges": {
+     "fs-in": 1.7093003988265991
+    },
+    "caption": "The left hemisphere from its outer side; apricot: neighbouring faces at an angle. The first map shows how far the program moved each vertex."
+   },
+   "chain": null,
+   "metrics_note": "Distances in millimetres, over the 174,858 vertices; *numbers that differ* counts the coordinates (x, y, z of every vertex) as the files store them. The records' threshold for both ports: every coordinate FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds005003, sub-RS001, CC0-1.0",
+    "Inputs: fs/lh.smoothwm.nofix (sha256 6854d79918a29b7f…); fs-1/lh.smoothwm.nofix (sha256 b722d4a338a58b37…); lh.orig.nofix (sha256 02a624afa1ed5adc…)",
+    "Runs: figures cache entry `freesurfer-mris-smooth/first-ds005003-sub-RS001-lh`, computed 2026-12-25T10:54:29+00:00 with larmorx `9b843558aabc`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `9b843558aabc` (sha256 d3d493b31687b46f…); the clean room: larmorx built from commit `3abfa978e` (sha256 02986cd9911d3cb2…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs",
+     "fs-in"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ],
+     [
+      "The original against its input: what the program changed",
+      [
+       "fs-in"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Neighbouring faces meet at 37° on average before and at 8° after. Both ports give FreeSurfer's surface, every coordinate.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds005003"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, both ports against the original: FreeSurfer `mris_smooth` 8.2.0",
+  "axis": [
+   0.1,
+   10.0
+  ],
+  "ticks": [
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer mris_smooth 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer mris_smooth 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "replica|1",
+    "label": "replica, 1 thread",
+    "mark": "replica",
+    "port": "replica"
+   },
+   {
+    "id": "replica|4",
+    "label": "replica, 4 threads",
+    "mark": "replica-open",
+    "port": "replica"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "the first call, left, ds000005-sub-01",
+    "input": "the first call, left, ds000005-sub-01",
+    "seconds": {
+     "original|1": 3.26,
+     "original|4": 3.35,
+     "replica|1": 2.18,
+     "replica|4": 1.77,
+     "clean-room|1": 0.18,
+     "clean-room|4": 0.16
+    },
+    "speedup": 20.9375
+   },
+   {
+    "label": "the second call, left, ds000005-sub-01",
+    "input": "the second call, left, ds000005-sub-01",
+    "seconds": {
+     "original|1": 3.82,
+     "original|4": 3.33,
+     "replica|1": 2.06,
+     "replica|4": 1.6,
+     "clean-room|1": 0.16,
+     "clean-room|4": 0.22
+    },
+    "speedup": 15.136363636363637
+   },
+   {
+    "label": "the first call, left, ds000228-sub-pixar008",
+    "input": "the first call, left, ds000228-sub-pixar008",
+    "seconds": {
+     "original|1": 3.49,
+     "original|4": 3.11,
+     "replica|1": 1.95,
+     "replica|4": 1.6,
+     "clean-room|1": 0.18,
+     "clean-room|4": 0.17
+    },
+    "speedup": 18.294117647058822
+   },
+   {
+    "label": "the second call, left, ds000228-sub-pixar008",
+    "input": "the second call, left, ds000228-sub-pixar008",
+    "seconds": {
+     "original|1": 4.68,
+     "original|4": 3.48,
+     "replica|1": 2.59,
+     "replica|4": 1.68,
+     "clean-room|1": 0.23,
+     "clean-room|4": 0.22
+    },
+    "speedup": 15.818181818181818
+   }
+  ],
+  "note": "FreeSurfer, the replica and the clean room in turns, beside other work (load 40 to 80): a first estimate.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds005003",
+  "openneuro-ds000228",
+  "openneuro-ds000256",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005454"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}

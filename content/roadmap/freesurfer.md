@@ -190,7 +190,7 @@ Each wave delivers its programs complete: the replica first, its clean room one 
 | Part | What it holds | Replica | Clean room |
 |---|---|---|---|
 {%- for p in w.parts %}
-| {{ p.name }} | {{ p.what }}{% if p.get('note') %} {{ p.note }}{% endif %} | {{ st(p.replica) }} | {{ st(p.clean_room) }} |
+| {{ p.name }}{% for t in site.tools if t.title == p.name and t.eco == 'freesurfer' %} ([evidence]({{ t.url }})){% endfor %} | {{ p.what }}{% if p.get('note') %} {{ p.note }}{% endif %} | {{ st(p.replica) }} | {{ st(p.clean_room) }} |
 {%- endfor %}
 
 </div>

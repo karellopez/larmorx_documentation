@@ -280,13 +280,15 @@ class Evidence:
                 else '<p class="ev-identical"><b>Bit-identical</b><span>'
                 + self.num(tool, ptr("examples", k, "diffs", j, "metrics", out, "voxels"), fmt_count(m["voxels"]))
                 + " of " + self.num(tool, ptr("examples", k, "diffs", j, "metrics", out, "voxels"), fmt_count(m["voxels"]))
-                + (" coordinates equal</span></p>" if ex.get("surface") else " voxels equal</span></p>")
+                + (f" {self.counted(ex, out)} equal</span></p>")
             )
             rng = poster.get("ranges", {}).get(did)
             scale = ""
             if rng and not m["identical"]:
                 # a surface example's map is a distance: from 0, in millimetres
-                shown = f"scale 0 to {fmt_sig(rng)} mm" if ex.get("surface") else f"scale ±{fmt_sig(rng)}"
+                o = next(o for o in ex["outputs"] if o["id"] == out)
+                unit = f" {o['unit']}" if o.get("unit") else ""
+                shown = f"scale 0 to {fmt_sig(rng)} mm" if ex.get("surface") and o.get("kind") != "value" else f"scale ±{fmt_sig(rng)}{unit if ex.get('surface') else ''}"
                 scale = f'<span class="ev-sub ev-range">{esc(shown)}</span>'
             port = f' port-{esc(dd["port"])}' if ported else ""
             cells.append(
@@ -315,7 +317,7 @@ class Evidence:
         if ported:
             items = "".join(
                 f'<li>{pmark(v["port"])}<span class="ev-shows-who">{esc(PORT_LABELS[v["port"]])} against '
-                f'{esc(panels[diffs[v["diff"]]["b"]]["label"])}</span>{self.verdict(v["verdict"], label=self.vl(tool, v["verdict"]))}</li>'
+                f'{esc(panels[diffs[v["diff"]]["b"]]["label"])}{", <code>" + esc(v["mode"]) + "</code>" if v.get("mode") else ""}</span>{self.verdict(v["verdict"], label=self.vl(tool, v["verdict"]))}</li>'
                 for v in ex["shows"]["verdicts"]
             )
             shows = (
@@ -388,6 +390,14 @@ class Evidence:
         ("variability", "The original against itself: the yardstick"),
     )
 
+    @staticmethod
+    def counted(ex: dict, out: str) -> str:
+        """What an output's numbers are: voxels, a surface's coordinates or its vertices' values."""
+        if not ex.get("surface"):
+            return "voxels"
+        o = next(o for o in ex["outputs"] if o["id"] == out)
+        return "values" if o.get("kind") == "value" else "coordinates"
+
     def metrics(self, tool: str, k: int) -> str:
         """One row per comparison and output, grouped: LARMORX against the original, LARMORX
         against itself, the original against itself. A comparison that gives the same bytes in
@@ -397,20 +407,27 @@ class Evidence:
         multi = len(outputs) > 1
         ncol = 6 if multi else 5
         surface = bool(ex.get("surface"))  # a mesh: how far apart its vertices lie
+        # each number's name, shown beside it where the page is narrow and the rows stand as lists (.ev-stack)
+        names = (
+            ("On average", "95 % within", "At most", "Numbers that differ", "max |Δ| of one number")
+            if surface
+            else ("max |Δ|", "Values that differ", "RMS of Δ", "max |Δ| ÷ range", "1 − NCC")
+        )
         head = (
             "<tr><th scope=col class=cmph>Comparison (A − B), verdict and reason</th>"
             + ("<th scope=col>Output</th>" if multi else "")
             + (
-                "<th scope=col class=n>Average distance</th><th scope=col class=n>95 % within</th>"
-                "<th scope=col class=n>Largest</th><th scope=col class=n>Coordinates that differ</th>"
-                "<th scope=col class=n>max |Δ| of one</th></tr>"
+                "<th scope=col class=n>On average</th><th scope=col class=n>95 % within</th>"
+                "<th scope=col class=n>At most</th><th scope=col class=n>Numbers that differ</th>"
+                "<th scope=col class=n>max&nbsp;|Δ| of one number</th></tr>"
                 if surface
-                else "<th scope=col class=n>max |Δ|</th><th scope=col class=n>Values that differ</th>"
-                "<th scope=col class=n>RMS of Δ</th><th scope=col class=n>max |Δ| ÷ range</th>"
-                "<th scope=col class=n>1 − NCC</th></tr>"
+                else "<th scope=col class=n>max&nbsp;|Δ|</th><th scope=col class=n>Values that differ</th>"
+                "<th scope=col class=n>RMS&nbsp;of&nbsp;Δ</th><th scope=col class=n>max&nbsp;|Δ| ÷&nbsp;range</th>"
+                "<th scope=col class=n>1&nbsp;−&nbsp;NCC</th></tr>"
             )
         )
-        body = []
+        body, equal, counts = [], [], []  # equal: the comparisons with the same bytes, behind one line
+        fold = self.doc(tool).get("fold_same")
         ordered = ex.get("order", {}).get("groups")
         index = {d["id"]: j for j, d in enumerate(ex["diffs"])}
         for kinds, title in ordered or ex.get("groups") or self.GROUPS:
@@ -421,10 +438,11 @@ class Evidence:
                 group = [(j, d) for j, d in enumerate(ex["diffs"]) if d["kind"] in kinds.split()]
             if not group:
                 continue
-            body.append(
+            head_row = (
                 f'<tbody class="grp"><tr class="grp-head"><th colspan="{ncol + 1}" scope=colgroup>'
                 f"{esc(title)}</th></tr>"
             )
+            here, there = [], []
             for j, d in group:
                 outs = [o for o in outputs if o["id"] in d["metrics"]]
                 same = all(d["metrics"][o["id"]]["identical"] for o in outs)
@@ -455,7 +473,7 @@ class Evidence:
                         cells.append(f"<td class=out>{esc(what)}</td>")
                     n = self.num(tool, p, fmt_count(d["metrics"][o["id"]]["voxels"]))
                     cells.append(f'<td colspan="5" class="same">identical: 0 of {n} values differ</td>')
-                    body.append(f'<tr class="kind-{esc(d["kind"])} first is-same">{"".join(cells)}</tr>')
+                    (there if fold else here).append(f'<tr class="kind-{esc(d["kind"])} first is-same">{"".join(cells)}</tr>')
                     continue
                 for oi, o in enumerate(outs):
                     m = d["metrics"][o["id"]]
@@ -480,31 +498,52 @@ class Evidence:
                         max_abs += f" <small>({stored} {esc(unit)}{'' if m['max_abs_stored'] == 1 else 's'})</small>"
                     cells = [head_cell] if oi == 0 else []
                     if surface:
+                        u = f" {esc(o['unit'])}" if o.get("unit") else ""
                         q = [
-                            self.num(tool, ptr("examples", k, "diffs", j, "map", key), fmt_sig(d["map"][key])) + " mm"
+                            self.num(tool, ptr("examples", k, "diffs", j, "maps", o["id"], key), fmt_sig(d["maps"][o["id"]][key])) + u
                             for key in ("mean", "p95", "max")
                         ]
-                        cells += [f"<td class=n>{x}</td>" for x in (*q, differ, max_abs + " mm")]
-                        body.append(f'<tr class="kind-{esc(d["kind"])} first">{"".join(cells)}</tr>')
+                        if multi:
+                            cells.append(f"<td class=out>{esc(o['label'])}</td>")
+                        cells += [f'<td class=n data-l="{esc(n)}">{x}</td>' for n, x in zip(names, (*q, differ, max_abs + u), strict=True)]
+                        here.append(f'<tr class="kind-{esc(d["kind"])}{" first" if oi == 0 else ""}">{"".join(cells)}</tr>')
                         continue
                     if multi:
                         cells.append(f"<td class=out>{esc(o['label'])}</td>")
-                    cells += [
-                        f"<td class=n>{max_abs}</td>",
-                        f"<td class=n>{differ}</td>",
-                        f'<td class=n>{self.num(tool, p("rms"), fmt_sig(m["rms"]))}</td>',
-                        f'<td class=n>{self.num(tool, p("max_rel_range"), fmt_sig(m["max_rel_range"]))}</td>',
-                        f'<td class=n>{self.num(tool, p("one_minus_ncc"), fmt_sig(m["one_minus_ncc"]))}</td>',
-                    ]
+                    rest = [self.num(tool, p(key), fmt_sig(m[key])) for key in ("rms", "max_rel_range", "one_minus_ncc")]
+                    cells += [f'<td class=n data-l="{esc(n)}">{x}</td>' for n, x in zip(names, (max_abs, differ, *rest), strict=True)]
                     cls = f'kind-{esc(d["kind"])}{" first" if oi == 0 else ""}'
-                    body.append(f'<tr class="{cls}">{"".join(cells)}</tr>')
-            body.append("</tbody>")
+                    here.append(f'<tr class="{cls}">{"".join(cells)}</tr>')
+            for rows_, to in ((here, body), (there, equal)):
+                if rows_:
+                    to += [head_row, *rows_, "</tbody>"]
+            if there:
+                counts.append(f"{title[0].lower()}{title[1:]} ({len(there)})")
         cap = self.text(ex["metrics_note"])
         return (
             '<div class="ev-metrics"><p class="ev-metrics-title">Every comparison, computed in '
             f"float64 over every {'vertex' if surface else 'voxel'} of the outputs</p>"
-            f'<div class="table-wrap"><table class="ev-mtable"><thead>{head}</thead>'
-            f'{"".join(body)}</table></div><p class="ev-metrics-note">{cap}</p></div>'
+            + (self.same_html(equal, counts, multi, len(ex["diffs"])) if equal else "")
+            + (
+                f'<div class="table-wrap"><table class="ev-mtable{" ev-stack" if fold else ""}"><thead>{head}</thead>'
+                f'{"".join(body)}</table></div>'
+                if body
+                else ""
+            )
+            + f'<p class="ev-metrics-note">{cap}</p></div>'
+        )
+
+    def same_html(self, rows: list[str], groups: list[str], multi: bool, total: int) -> str:
+        """The comparisons with the same bytes on both sides: one line that opens to every one of them."""
+        n = sum(r.startswith("<tr") for r in rows)
+        what = "Every comparison" if n == total else f"{n} of {total} comparisons"
+        head = "<tr><th scope=col class=cmph>Comparison (A − B), verdict and reason</th>" + (
+            "<th scope=col>Output</th>" if multi else ""
+        ) + "<th scope=col colspan=5>Values that differ</th></tr>"
+        return (
+            f'<details class="ev-same"><summary>{self.verdict("bit-identical")} <span><b>{what}</b>: '
+            f'{esc("; ".join(groups))}. <span class="ev-same-open">Show each one</span></span></summary>'
+            f'<div class="table-wrap"><table class="ev-mtable ev-stack"><thead>{head}</thead>{"".join(rows)}</table></div></details>'
         )
 
     # ---------------------------------------------------------------- credits
@@ -850,6 +889,7 @@ class Evidence:
         """A table of the JSON (``tables``): text and numbers, each number with its pointer;
         a cell may carry a verdict."""
         cols = t["columns"]
+        stack = bool(self.doc(tool).get("fold_same"))  # on a narrow page each row a list of named values
         head = "".join(
             f'<th scope=col{" class=n" if c.get("num") else ""}>{esc(c["label"])}</th>' for c in cols
         )
@@ -874,14 +914,24 @@ class Evidence:
                 else:
                     inner = str(self.text(c.get("text", "")))
                 cls = ' class="n"' if num else ""
+                if stack and j + 1 < len(cols):
+                    cls += f' data-l="{esc(cols[j + 1]["label"])}"'
                 cells.append(f"<td{cls}>{inner}</td>")
             rc = f' class="{esc(r["class"])}"' if r.get("class") else ""
             body.append(f'<tr{rc}>{"".join(cells)}</tr>')
         note = f'<p class="ev-metrics-note">{self.text(t["note"])}</p>' if t.get("note") else ""
+        table = (
+            f'<div class="table-wrap"><table class="ev-ttable{" ev-stack" if stack else ""}"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div>'
+        )
+        if t.get("fold"):  # rows that all say the same: one line that opens to them
+            table = (
+                f'<details class="ev-same"><summary>{self.verdict("bit-identical", label=self.vl(tool, "bit-identical"))} <span>{self.text(t["fold"])} '
+                f'<span class="ev-same-open">Show each one</span></span></summary>{table}</details>'
+            )
         return (
             f'<div class="ev-table" id="table-{esc(t["id"])}"><p class="ev-metrics-title">{self.text(t["title"])}</p>'
-            f'<div class="table-wrap"><table class="ev-ttable"><thead><tr>{head}</tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div>{note}</div>'
+            f"{table}{note}</div>"
         )
 
     def table(self, tool: str, tid: str) -> Markup:
@@ -1040,6 +1090,7 @@ class Evidence:
             + "<th scope=col>Checks</th></tr>"
         )
         rows = []
+        stack = bool(doc.get("fold_same"))  # on a narrow page each case a list
         labels = doc.get("category_labels") or {}
         listed = [c for c in doc["cases"] if impl is None or impl in c["results"]]
         for c in listed:
@@ -1068,14 +1119,16 @@ class Evidence:
             checks = []
             for i in impls:
                 r = c["results"].get(i["id"])
+                name = f' data-l="{esc(i["short"])}"' if stack and multi else ""
                 if r is None:
-                    cells.append("<td class=vd>–</td>")
+                    cells.append(f"<td class=vd{name}>–</td>")
                     continue
                 data.append(f'data-v-{esc(i["id"])}="{esc(r["verdict"])}"')
                 reason = f'<p class="why">{self.text(r["reason"])}</p>' if r.get("reason") else ""
-                cells.append(f"<td class=vd>{self.verdict(r['verdict'], label=self.vl(tool, r['verdict']))}{reason}</td>")
+                cells.append(f"<td class=vd{name}>{self.verdict(r['verdict'], label=self.vl(tool, r['verdict']))}{reason}</td>")
                 checks.append(r["checks"])
-            cells.append(f'<td class="n chk">{esc(" · ".join(dict.fromkeys(checks)))}</td>')
+            named = ' data-l="Checks"' if stack else ""
+            cells.append(f'<td class="n chk"{named}>{esc(" · ".join(dict.fromkeys(checks)))}</td>')
             rows.append(
                 f'<tr id="case={esc(c["id"])}" {" ".join(data)} data-id="{esc(c["id"])}">{"".join(cells)}</tr>'
             )
@@ -1090,7 +1143,7 @@ class Evidence:
             f'<div class="ev-cases" id="{esc(box_id)}" data-ev-tool="{esc(tool)}" '
             f'data-impls="{esc(",".join(i["id"] for i in impls))}">'
             f'<p class="ev-cases-count">{n} cases</p>'
-            f'<div class="table-wrap ev-cases-wrap"><table class="ev-ctable"><thead>{head}</thead>'
+            f'<div class="table-wrap ev-cases-wrap"><table class="ev-ctable{" ev-stack" if stack else ""}"><thead>{head}</thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div></div>'
         )
 

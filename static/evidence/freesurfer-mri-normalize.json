@@ -3,7 +3,7 @@
  "tool": "freesurfer-mri-normalize",
  "title": "mri_normalize",
  "provenance": {
-  "exporter": "ef4ec1f3a382670bf15a4640aaecf85964d1f564",
+  "exporter": "938e1beddf69977c488ecc593462883c887533ce-dirty",
   "records": [
    {
     "path": "docs/validation/freesurfer-mri-normalize.json",
@@ -19,15 +19,15 @@
    },
    {
     "path": "docs/validation/freesurfer-normalize.json",
-    "sha256": "91c0a9a0e8283571250b496092932bb679e3626a42cb16f5e0ba1ced1a29fa3f",
+    "sha256": "ea0a9dc266cb6a80c59faabbfb88ba09940254c9f20663be01fa3a851efce698",
     "generated": "2026-12-24",
-    "larmorx_commit": "c4f4f26b1f66"
+    "larmorx_commit": "5eded58ca4ec"
    },
    {
     "path": "docs/validation/freesurfer-normalize.md",
-    "sha256": "fb6666ff3e15c3ce1c00d5c7a0304077538ebb4ed324d95edad3869a2666058d",
+    "sha256": "44fd1ad11b116945e752f27c98b489956d1e4d1f91cc3e52f13f19a2e5e995ea",
     "generated": "2026-12-24",
-    "larmorx_commit": "c4f4f26b1f66"
+    "larmorx_commit": "5eded58ca4ec"
    }
   ],
   "benchmarks": [],
@@ -938,9 +938,9 @@
    "record": "docs/validation/freesurfer-normalize.md",
    "status": "experimental",
    "summary": {
-    "cases": 23,
+    "cases": 24,
     "verdicts": {
-     "bit-identical": 23
+     "bit-identical": 24
     }
    },
    "agreement": [
@@ -959,7 +959,7 @@
     {
      "category": "recon-all",
      "counts": {
-      "bit-identical": 12
+      "bit-identical": 13
      }
     }
    ],
@@ -3695,7 +3695,7 @@
   {
    "id": "passes",
    "category": "lines",
-   "description": "77 command lines: the passes and the limits of their searches",
+   "description": "83 command lines: the passes and the limits of their searches",
    "command": "",
    "results": {
     "clean-room": {
@@ -3863,6 +3863,20 @@
    }
   },
   {
+   "id": "calls-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's two calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "8/8",
+     "reason": "FreeSurfer's volumes of ds000256-sub-CTS203, every byte, in `reproduce` and in `fix`, on one thread and on four"
+    }
+   }
+  },
+  {
    "id": "calls-ds002422-sub-02-classic",
    "category": "recon-all",
    "description": "recon-all's two calls on a recorded head",
@@ -3976,7 +3990,7 @@
    }
   }
  ],
- "cases_total": 214,
+ "cases_total": 215,
  "tables": [
   {
    "id": "heads",
@@ -4095,7 +4109,7 @@
        "text": "3 of 3"
       },
       {
-       "text": "not in its record yet"
+       "text": "every call, both modes"
       }
      ],
      "verdict": "bit-identical"
@@ -4261,7 +4275,8 @@
      "verdict": "bit-identical"
     }
    ],
-   "note": "A call counts when the volume it writes holds FreeSurfer's values and header, every byte but the command line the file keeps, and the exit status is the same."
+   "note": "A call counts when the volume it writes holds FreeSurfer's values and header, every byte but the command line the file keeps, and the exit status is the same.",
+   "fold": "**27 calls in 13 runs of recon-all**: FreeSurfer's volume, every one, from both ports."
   }
  ],
  "examples": [
@@ -4288,7 +4303,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mri_normalize 8.2.0 (4 threads) 61.0; FreeSurfer mri_normalize 8.2.0 (1 thread) 63.2; replica (fix, 4 threads) 29.3; replica (reproduce, 4 threads) 30.5; clean room (fix, 4 threads) 2.8; clean room (reproduce, 4 threads) 4.2; clean room (reproduce, 1 thread) 4.8. FreeSurfer's are recon-all's own run; the ports ran beside other work (load 55): a first estimate"
+     "text": "FreeSurfer's mri_normalize took 61.0 on 4 threads and 63.2 on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -5947,7 +5962,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mri_normalize 8.2.0 (4 threads) 74.7; FreeSurfer mri_normalize 8.2.0 (1 thread) 96.3; replica (fix, 4 threads) 71.5; replica (reproduce, 4 threads) 59.7; clean room (fix, 4 threads) 2.1; clean room (reproduce, 4 threads) 2.3; clean room (reproduce, 1 thread) 4.0. FreeSurfer's are recon-all's own run; the ports ran beside other work (load 43): a first estimate"
+     "text": "FreeSurfer's mri_normalize took 74.7 on 4 threads and 96.3 on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -7636,7 +7651,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mri_normalize 8.2.0 (4 threads) 90.8; FreeSurfer mri_normalize 8.2.0 (1 thread) 109.0; replica (fix, 4 threads) 59.4; replica (reproduce, 4 threads) 67.8; clean room (fix, 4 threads) 3.5; clean room (reproduce, 4 threads) 3.5; clean room (reproduce, 1 thread) 4.5. FreeSurfer's are recon-all's own run; the ports ran beside other work (load 49): a first estimate"
+     "text": "FreeSurfer's mri_normalize took 90.8 on 4 threads and 109.0 on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -9379,7 +9394,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mri_normalize 8.2.0 (4 threads) 67.1; FreeSurfer mri_normalize 8.2.0 (1 thread) 67.5; replica (fix, 4 threads) 23.2; replica (reproduce, 4 threads) 25.6; clean room (fix, 4 threads) 1.7; clean room (reproduce, 4 threads) 1.8; clean room (reproduce, 1 thread) 2.9. FreeSurfer's are recon-all's own run; the ports ran beside other work (load 54): a first estimate"
+     "text": "FreeSurfer's mri_normalize took 67.1 on 4 threads and 67.5 on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -11092,7 +11107,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mri_normalize 8.2.0 (4 threads) 99.2; replica (fix, 4 threads) 22.0; replica (reproduce, 4 threads) 22.7. FreeSurfer's are recon-all's own run; the ports ran beside other work (load 48): a first estimate"
+     "text": "FreeSurfer's mri_normalize took 99.2 on 4 threads in recon-all's own run. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -11715,6 +11730,7 @@
   "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
  },
  "presentation": "writing-guide",
+ "fold_same": true,
  "cases_credits": [
   "openneuro-ds000005",
   "openneuro-ds005003",

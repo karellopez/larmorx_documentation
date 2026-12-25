@@ -3,7 +3,7 @@
  "tool": "freesurfer-mris-sphere",
  "title": "mris_sphere",
  "provenance": {
-  "exporter": "06f5227671d2bc38ebe003df9bc911d2c98a3c06",
+  "exporter": "938e1beddf69977c488ecc593462883c887533ce-dirty",
   "records": [
    {
     "path": "docs/validation/freesurfer-mris-sphere.json",
@@ -3594,7 +3594,7 @@
        "text": "1.334; 2.741"
       },
       {
-       "text": "1.310; 2.706"
+       "text": "1.293; 2.652"
       },
       {
        "text": "1.654; 3.427"
@@ -3610,7 +3610,7 @@
        "text": "0.066"
       },
       {
-       "text": "+0.007"
+       "text": "+0.058"
       },
       {
        "text": "0.101"
@@ -3626,7 +3626,7 @@
        "text": "−0.006"
       },
       {
-       "text": "+0.003"
+       "text": "−0.006"
       },
       {
        "text": "0.016"
@@ -3642,7 +3642,7 @@
        "text": "6.5"
       },
       {
-       "text": "−20.4"
+       "text": "−19.5"
       },
       {
        "text": "20.8"
@@ -3690,7 +3690,7 @@
        "text": "0.641; 1.707"
       },
       {
-       "text": "0.641; 1.808"
+       "text": "0.599; 1.610"
       },
       {
        "text": "0.780; 2.094"
@@ -3706,7 +3706,7 @@
        "text": "98.25 %; 0.9767"
       },
       {
-       "text": "98.20 %; 0.9765"
+       "text": "98.30 %; 0.9771"
       },
       {
        "text": "98.00 %; 0.9733"
@@ -3722,7 +3722,7 @@
        "text": "95.70 %"
       },
       {
-       "text": "95.69 %"
+       "text": "95.80 %"
       },
       {
        "text": "95.26 %"
@@ -3738,7 +3738,7 @@
        "text": "0.0049; 0.0027"
       },
       {
-       "text": "−0.0020; −0.0019"
+       "text": "−0.0010; −0.0013"
       },
       {
        "text": "−0.0042; −0.0046"
@@ -4098,7 +4098,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mris_sphere 8.2.0 (4 threads) 392; replica, fix (4 threads) 81; replica, reproduce (4 threads) 72; clean room, fix (4 threads) 9; clean room, fix (1 thread) 20. FreeSurfer's is recon-all's own run; the ports ran beside other work (load 42): a first estimate"
+     "text": "FreeSurfer's mris_sphere took 391.8 on 4 threads in recon-all's own run. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -4119,6 +4119,7 @@
      {
       "id": "own",
       "label": "Its sphere",
+      "ball": true,
       "own": true
      },
      {
@@ -4171,9 +4172,12 @@
    "outputs": [
     {
      "id": "position",
+     "kind": "position",
      "label": "coordinates (mm)",
      "unit": "mm",
-     "windows": []
+     "windows": [],
+     "where": "its x, y, z on each sphere (mm), as the files store them",
+     "map_note": "The distance maps: how far apart A and B put each vertex, along the sphere (radius 100 mm), after the rotation that brings them closest; one scale for all"
     }
    ],
    "panels": [
@@ -4374,12 +4378,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "Every coordinate of every vertex, and the same faces."
@@ -4411,12 +4417,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "Every coordinate of every vertex, and the same faces."
@@ -4448,15 +4456,17 @@
        "one_minus_ncc": 0.00022137406689864858
       }
      },
-     "map": {
-      "blob": "d85b47ce616ae2a58e987def.bin",
-      "dtype": "f4",
-      "bytes": 378071,
-      "mean": 0.7985025589719705,
-      "p95": 1.3733422517776488,
-      "max": 2.9465112686157227,
-      "at": 3776,
-      "scale": 2.096729278564453
+     "maps": {
+      "position": {
+       "blob": "d85b47ce616ae2a58e987def.bin",
+       "dtype": "f4",
+       "bytes": 378071,
+       "mean": 0.7985025589719705,
+       "p95": 1.3733422517776488,
+       "max": 2.9465112686157227,
+       "at": 3776,
+       "scale": 2.096729278564453
+      }
      },
      "verdict": "within-variability",
      "reason": "Another sphere: 0.80 mm from FreeSurfer's on average. FreeSurfer's own five runs on this hemisphere lie 0.52 to 1.44 mm from each other. The clean room draws its own random numbers and takes its own way to the result."
@@ -4488,12 +4498,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "The same sphere on 1 and on 4 threads, every coordinate."
@@ -4525,15 +4537,17 @@
        "one_minus_ncc": 6.637592018097572e-05
       }
      },
-     "map": {
-      "blob": "230048586f5432f0cf32da90.bin",
-      "dtype": "f4",
-      "bytes": 380371,
-      "mean": 0.7971109795711204,
-      "p95": 1.5938323676586148,
-      "max": 3.5997636318206787,
-      "at": 84000,
-      "scale": 2.096729278564453
+     "maps": {
+      "position": {
+       "blob": "230048586f5432f0cf32da90.bin",
+       "dtype": "f4",
+       "bytes": 380371,
+       "mean": 0.7971109795711204,
+       "p95": 1.5938323676586148,
+       "max": 3.5997636318206787,
+       "at": 84000,
+       "scale": 2.096729278564453
+      }
      },
      "verdict": null,
      "reason": "The yardstick: how far FreeSurfer's own answer moves when only the seed of its random numbers changes: 0.80 mm on average."
@@ -4565,15 +4579,17 @@
        "one_minus_ncc": 7.004743779433186e-05
       }
      },
-     "map": {
-      "blob": "3af81c77ab8c3e3b02aa010f.bin",
-      "dtype": "f4",
-      "bytes": 369287,
-      "mean": 1.1684072756640267,
-      "p95": 1.8322990298271176,
-      "max": 3.700932502746582,
-      "at": 84000,
-      "scale": 2.096729278564453
+     "maps": {
+      "position": {
+       "blob": "3af81c77ab8c3e3b02aa010f.bin",
+       "dtype": "f4",
+       "bytes": 369287,
+       "mean": 1.1684072756640267,
+       "p95": 1.8322990298271176,
+       "max": 3.700932502746582,
+       "at": 84000,
+       "scale": 2.096729278564453
+      }
      },
      "verdict": null,
      "reason": "The yardstick: how far FreeSurfer's own answer moves when only the seed of its random numbers changes: 1.17 mm on average."
@@ -4902,7 +4918,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mris_sphere 8.2.0 (4 threads) 694; replica, fix (4 threads) 113; replica, reproduce (4 threads) 138; clean room, fix (4 threads) 17; clean room, fix (1 thread) 31. FreeSurfer's is recon-all's own run; the ports ran beside other work (load 36): a first estimate"
+     "text": "FreeSurfer's mris_sphere took 694.4 on 4 threads in recon-all's own run. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -4923,6 +4939,7 @@
      {
       "id": "own",
       "label": "Its sphere",
+      "ball": true,
       "own": true
      },
      {
@@ -4975,9 +4992,12 @@
    "outputs": [
     {
      "id": "position",
+     "kind": "position",
      "label": "coordinates (mm)",
      "unit": "mm",
-     "windows": []
+     "windows": [],
+     "where": "its x, y, z on each sphere (mm), as the files store them",
+     "map_note": "The distance maps: how far apart A and B put each vertex, along the sphere (radius 100 mm), after the rotation that brings them closest; one scale for all"
     }
    ],
    "panels": [
@@ -5176,12 +5196,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "Every coordinate of every vertex, and the same faces."
@@ -5213,12 +5235,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "Every coordinate of every vertex, and the same faces."
@@ -5250,15 +5274,17 @@
        "one_minus_ncc": 0.0001295050871540272
       }
      },
-     "map": {
-      "blob": "81e178fc116dc25577fbf755.bin",
-      "dtype": "f4",
-      "bytes": 530999,
-      "mean": 1.7568990053255173,
-      "p95": 3.2333829402923584,
-      "max": 4.4934983253479,
-      "at": 9270,
-      "scale": 3.8626813888549805
+     "maps": {
+      "position": {
+       "blob": "81e178fc116dc25577fbf755.bin",
+       "dtype": "f4",
+       "bytes": 530999,
+       "mean": 1.7568990053255173,
+       "p95": 3.2333829402923584,
+       "max": 4.4934983253479,
+       "at": 9270,
+       "scale": 3.8626813888549805
+      }
      },
      "verdict": "open",
      "reason": "Another sphere: 1.76 mm from FreeSurfer's on average. FreeSurfer's own five runs on this hemisphere lie 0.80 to 1.73 mm from each other. So this sphere lies just beyond FreeSurfer's own spread here. The record's rule allows it: it judges the average over twelve hemispheres, which passes, and holds a single one to twice FreeSurfer's largest distance on any (7.09 mm); the trial's table is below."
@@ -5290,12 +5316,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "The same sphere on 1 and on 4 threads, every coordinate."
@@ -5327,15 +5355,17 @@
        "one_minus_ncc": 0.00027632306861915287
       }
      },
-     "map": {
-      "blob": "ce3b19e27f26c2c89042c1ae.bin",
-      "dtype": "f4",
-      "bytes": 527833,
-      "mean": 1.0611515311234647,
-      "p95": 1.9819429516792297,
-      "max": 4.887918472290039,
-      "at": 88022,
-      "scale": 3.8626813888549805
+     "maps": {
+      "position": {
+       "blob": "ce3b19e27f26c2c89042c1ae.bin",
+       "dtype": "f4",
+       "bytes": 527833,
+       "mean": 1.0611515311234647,
+       "p95": 1.9819429516792297,
+       "max": 4.887918472290039,
+       "at": 88022,
+       "scale": 3.8626813888549805
+      }
      },
      "verdict": null,
      "reason": "The yardstick: how far FreeSurfer's own answer moves when only the seed of its random numbers changes: 1.06 mm on average."
@@ -5367,15 +5397,17 @@
        "one_minus_ncc": 6.648178397210794e-05
       }
      },
-     "map": {
-      "blob": "3999f85594774dfe2d3f1b58.bin",
-      "dtype": "f4",
-      "bytes": 525909,
-      "mean": 1.0381087147727919,
-      "p95": 1.8558546304702759,
-      "max": 11.41840934753418,
-      "at": 85045,
-      "scale": 3.8626813888549805
+     "maps": {
+      "position": {
+       "blob": "3999f85594774dfe2d3f1b58.bin",
+       "dtype": "f4",
+       "bytes": 525909,
+       "mean": 1.0381087147727919,
+       "p95": 1.8558546304702759,
+       "max": 11.41840934753418,
+       "at": 85045,
+       "scale": 3.8626813888549805
+      }
      },
      "verdict": null,
      "reason": "The yardstick: how far FreeSurfer's own answer moves when only the seed of its random numbers changes: 1.04 mm on average."
@@ -5704,7 +5736,7 @@
     },
     {
      "label": "Seconds",
-     "text": "FreeSurfer mris_sphere 8.2.0 (4 threads) 54; replica, fix (4 threads) 43; replica, reproduce (4 threads) 41; clean room, fix (4 threads) 3; clean room, fix (1 thread) 5. FreeSurfer's is recon-all's own run; the ports ran beside other work (load 46): a first estimate"
+     "text": "FreeSurfer's mris_sphere took 54.5 on 4 threads in recon-all's own run. The ports beside it, the programs in turns on one machine: [speed](#speed)"
     },
     {
      "label": "Programs",
@@ -5725,6 +5757,7 @@
      {
       "id": "own",
       "label": "Its sphere",
+      "ball": true,
       "own": true
      },
      {
@@ -5777,9 +5810,12 @@
    "outputs": [
     {
      "id": "position",
+     "kind": "position",
      "label": "coordinates (mm)",
      "unit": "mm",
-     "windows": []
+     "windows": [],
+     "where": "its x, y, z on each sphere (mm), as the files store them",
+     "map_note": "The distance maps: how far apart A and B put each vertex, along the sphere (radius 100 mm), after the rotation that brings them closest; one scale for all"
     }
    ],
    "panels": [
@@ -5980,12 +6016,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "Every coordinate of every vertex, and the same faces."
@@ -6017,12 +6055,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "Every coordinate of every vertex, and the same faces."
@@ -6054,15 +6094,17 @@
        "one_minus_ncc": 1.1343974388201643e-05
       }
      },
-     "map": {
-      "blob": "655e8645d5ce527d97c389ff.bin",
-      "dtype": "f4",
-      "bytes": 373393,
-      "mean": 0.3457051306220703,
-      "p95": 0.8971440911293028,
-      "max": 4.15299654006958,
-      "at": 92097,
-      "scale": 2.8101425170898438
+     "maps": {
+      "position": {
+       "blob": "655e8645d5ce527d97c389ff.bin",
+       "dtype": "f4",
+       "bytes": 373393,
+       "mean": 0.3457051306220703,
+       "p95": 0.8971440911293028,
+       "max": 4.15299654006958,
+       "at": 92097,
+       "scale": 2.8101425170898438
+      }
      },
      "verdict": "within-variability",
      "reason": "Another sphere: 0.35 mm from FreeSurfer's on average. FreeSurfer's own five runs on this hemisphere lie 0.16 to 0.88 mm from each other. The clean room draws its own random numbers and takes its own way to the result."
@@ -6094,12 +6136,14 @@
        "one_minus_ncc": 0.0
       }
      },
-     "map": {
-      "mean": 0.0,
-      "p95": 0.0,
-      "max": 0.0,
-      "at": 0,
-      "scale": 0.0
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
      },
      "verdict": "bit-identical",
      "reason": "The same sphere on 1 and on 4 threads, every coordinate."
@@ -6131,15 +6175,17 @@
        "one_minus_ncc": 3.7742221348875554e-05
       }
      },
-     "map": {
-      "blob": "1a1d40df427094689d22d26c.bin",
-      "dtype": "f4",
-      "bytes": 372471,
-      "mean": 0.637759914448128,
-      "p95": 1.9494636952877036,
-      "max": 5.678417205810547,
-      "at": 63328,
-      "scale": 2.8101425170898438
+     "maps": {
+      "position": {
+       "blob": "1a1d40df427094689d22d26c.bin",
+       "dtype": "f4",
+       "bytes": 372471,
+       "mean": 0.637759914448128,
+       "p95": 1.9494636952877036,
+       "max": 5.678417205810547,
+       "at": 63328,
+       "scale": 2.8101425170898438
+      }
      },
      "verdict": null,
      "reason": "The yardstick: how far FreeSurfer's own answer moves when only the last bits of the input change: 0.64 mm on average."
@@ -6171,15 +6217,17 @@
        "one_minus_ncc": 2.5478480836864407e-05
       }
      },
-     "map": {
-      "blob": "a1f1244c56f775cb888c0a91.bin",
-      "dtype": "f4",
-      "bytes": 370169,
-      "mean": 0.6047842157597659,
-      "p95": 1.3021632134914396,
-      "max": 3.4368784427642822,
-      "at": 102401,
-      "scale": 2.8101425170898438
+     "maps": {
+      "position": {
+       "blob": "a1f1244c56f775cb888c0a91.bin",
+       "dtype": "f4",
+       "bytes": 370169,
+       "mean": 0.6047842157597659,
+       "p95": 1.3021632134914396,
+       "max": 3.4368784427642822,
+       "at": 102401,
+       "scale": 2.8101425170898438
+      }
      },
      "verdict": null,
      "reason": "The yardstick: how far FreeSurfer's own answer moves when only the last bits of the input change: 0.60 mm on average."
@@ -6584,6 +6632,7 @@
   "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
  },
  "presentation": "writing-guide",
+ "fold_same": true,
  "cases_credits": [
   "openneuro-ds000005",
   "openneuro-ds005003",

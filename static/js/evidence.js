@@ -110,9 +110,16 @@
     i4: { arr: Int32Array, bits: Uint32Array, size: 4 },
     u4: { arr: Uint32Array, bits: Uint32Array, size: 4 }
   };
+  /* A connection dropped on the way (an example asks for a dozen files at once) is tried again, twice. */
+  function tryFetch(url, more) {
+    return fetch(url).catch(function (e) {
+      if (!more) throw e;
+      return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return tryFetch(url, more - 1); });
+    });
+  }
   var blobCache = {};
   function fetchBlob(base, name) {
-    if (!blobCache[base + name]) blobCache[base + name] = fetch(base + name).then(function (r) {
+    if (!blobCache[base + name]) blobCache[base + name] = tryFetch(base + name, 2).then(function (r) {
       if (!r.ok) throw new Error(name + ': ' + r.status);
       if (!window.DecompressionStream) throw new Error('this browser cannot decompress the images');
       return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
@@ -221,6 +228,7 @@
       scale: def.scale || 'linear', win: {}, panels: def.panels.slice(), diffs: def.diffs.slice(), swipe: 0.5
     };
     this.cells = {}; this.loaded = {};
+    this.focus();
     this.build();
     this.store.getMask().then(function () { self.update(); }).catch(function (e) { self.fail(e); });
   }
@@ -299,7 +307,7 @@
     var reset = el('button', { type: 'button', class: 'ev-btn', text: 'Reset view' });
     zoomIn.addEventListener('click', function () { self.zoomBy(1.6); });
     zoomOut.addEventListener('click', function () { self.zoomBy(1 / 1.6); });
-    reset.addEventListener('click', function () { s.zoom = 1; s.cx = s.cy = 0.5; var d = ex['default']; s.voxel = d.voxel.slice(0, 3); s.t = d.t || 0; s.plane = d.plane; self.syncControls(); self.layout(); self.update(); });
+    reset.addEventListener('click', function () { var d = ex['default']; s.voxel = d.voxel.slice(0, 3); s.t = d.t || 0; s.plane = d.plane; self.focus(); self.syncControls(); self.layout(); self.update(); });
     if (this.goSel.options.length) { tools.appendChild(this.goSel); tools.appendChild(go); }
     tools.appendChild(zoomOut); tools.appendChild(zoomIn); tools.appendChild(reset);
     bar2.appendChild(tools);
@@ -546,6 +554,12 @@
       else return;
       e.preventDefault(); self.syncControls(); self.update();
     });
+  };
+  /* An example about a few voxels opens near its crosshair (the default view's zoom). */
+  Viewer.prototype.focus = function () {
+    var s = this.s, z = this.ex['default'].zoom || 1, P = PLANES[s.plane], nu = this.shape[P.u], nv = this.shape[P.v];
+    s.zoom = z; s.cx = s.cy = 0.5;
+    if (z > 1) { s.cx = ((P.flipU ? nu - 1 - s.voxel[P.u] : s.voxel[P.u]) + 0.5) / nu; s.cy = (nv - 1 - s.voxel[P.v] + 0.5) / nv; }
   };
   Viewer.prototype.zoomBy = function (f) {
     this.s.zoom = clamp(this.s.zoom * f, 1, 16);
