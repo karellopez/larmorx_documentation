@@ -83,6 +83,10 @@ git, commits, usage limits and long runs.
   after 2026-12-27: aim at 6) unless its budget is raised with a reason (`sizes.PAGE_BUDGETS`; N4
   75 MB); `python -m larmorx_validation evidence sizes`. The guard never removes content.
 - A page names only commits a reader can look up: `python -m larmorx_validation evidence commits`.
+- After a change to a viewer's script (`evidence.js`, `surface-example.js`, `surface-cut.js`), check **every**
+  page that loads it, the published ones too: in the browser `LX_EVIDENCE.check()` and
+  `LX_EVIDENCE.checkViewers()` compare each number and each viewer with the page's JSON (2026-12-27: a loader
+  made for new pages emptied the difference maps of two older ones, seen only this way).
 - The site never shows less, or lower quality, than before (the user, 2026-10-24): nothing
   existing is removed or reduced, no existing whole volume becomes slices, crops leave out only
   exactly constant margins; every change is proven with a before/after inventory per page and

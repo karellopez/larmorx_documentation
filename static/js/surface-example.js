@@ -200,7 +200,8 @@
     if (spec.same) return this.waiting[key] = this.load(spec.same).then(keep);
     if (spec.from) return this.waiting[key] = Promise.all(spec.from.map(function (k) { return self.load(k); })).then(function (p) { return keep(apart(p[0], p[1])); });
     if (spec.pack === 'near') return this.waiting[key] = Promise.all([this.store.get(key), this.load('mesh')]).then(function (p) { return keep(unnear(p[0], p[1], spec.scale)); });
-    return this.waiting[key] = this.store.get(key).then(function (a) { return keep(spec.scale ? stretched(a, spec.scale, spec.inter) : a); });
+    // values kept in steps carry both `scale` and `inter`; a difference map's `scale` alone is the top of its colours
+    return this.waiting[key] = this.store.get(key).then(function (a) { return keep(spec.inter === undefined ? a : stretched(a, spec.scale, spec.inter)); });
   };
   P.shapeOf = function (id) { return this.sf.shapes.filter(function (s) { return s.id === id; })[0]; };
   P.paintOf = function (id) { return this.sf.paints.filter(function (s) { return s.id === id; })[0]; };
