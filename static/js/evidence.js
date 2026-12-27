@@ -191,8 +191,8 @@
 
   /* ------------------------------------------------------------- colours */
   var PAL = {
-    light: { paper: [240, 235, 224], sunk: [221, 213, 196], neg: [70, 125, 234], pos: [199, 103, 23], cross: '#c76717', ink: '#16130f', ink2: '#4a453e', ink3: '#5b554c', line: 'rgba(22,19,15,0.20)', soft: 'rgba(22,19,15,0.11)', original: '#4a453e', larmorx: '#c76717', replica: '#467dea', input: '#8a847a', mask: [227, 199, 121], maskEdge: [152, 126, 46] },
-    dark: { paper: [26, 25, 22], sunk: [42, 40, 36], neg: [88, 144, 250], pos: [217, 117, 48], cross: '#f2b28a', ink: '#efebe2', ink2: '#b6b0a3', ink3: '#908a7f', line: 'rgba(240,235,226,0.20)', soft: 'rgba(240,235,226,0.11)', original: '#b6b0a3', larmorx: '#d97530', replica: '#5890fa', input: '#7d776d', mask: [227, 199, 121], maskEdge: [227, 199, 121] }
+    light: { paper: [240, 235, 224], sunk: [221, 213, 196], neg: [70, 125, 234], pos: [199, 103, 23], cross: '#c76717', ink: '#16130f', ink2: '#4a453e', ink3: '#5b554c', line: 'rgba(22,19,15,0.20)', soft: 'rgba(22,19,15,0.11)', original: '#4a453e', larmorx: '#c76717', replica: '#467dea', input: '#8a847a', mask: [227, 199, 121], maskEdge: [152, 126, 46], second: [120, 160, 228], secondEdge: [58, 98, 172], third: [228, 146, 92], thirdEdge: [168, 88, 36] },
+    dark: { paper: [26, 25, 22], sunk: [42, 40, 36], neg: [88, 144, 250], pos: [217, 117, 48], cross: '#f2b28a', ink: '#efebe2', ink2: '#b6b0a3', ink3: '#908a7f', line: 'rgba(240,235,226,0.20)', soft: 'rgba(240,235,226,0.11)', original: '#b6b0a3', larmorx: '#d97530', replica: '#5890fa', input: '#7d776d', mask: [227, 199, 121], maskEdge: [227, 199, 121], second: [120, 160, 228], secondEdge: [120, 160, 228], third: [228, 146, 92], thirdEdge: [228, 146, 92] }
   };
   function pal() { return PAL[dark() ? 'dark' : 'light']; }
   function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
@@ -681,20 +681,22 @@
     });
   };
   /* A mask drawn over the image it was made from (a panel's overlay: the base panel and its
-     window): the voxels the mask holds tinted, the mask's edge in this slice drawn in full. */
+     window): the voxels the mask holds tinted, the mask's edge in this slice drawn in full. Some values of a
+     volume of labels may have a tint of their own (`tints`: value -> 'second' or 'third'). */
   Viewer.prototype.overlay = function (ov, val) {
     var base = this.valueFn(this.key(ov.on)), lo = ov.window[0], k = 255 / ((ov.window[1] - ov.window[0]) || 1);
-    var P = pal(), inside = [];
+    var P = pal(), inside = [], tints = ov.tints || {};
     var img = this.slice(function (i, px, o) {
-      var g = clamp((base(i) - lo) * k, 0, 255), on = val(i) !== 0, c = on ? mix([g, g, g], P.mask, 0.5) : [g, g, g];
+      var g = clamp((base(i) - lo) * k, 0, 255), v = val(i), on = v !== 0 && (tints[v] || 'mask'), c = on ? mix([g, g, g], P[on], 0.5) : [g, g, g];
       inside[o >> 2] = on;
       px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255;
     });
-    var nu = img.width, nv = img.height, px = img.data, E = P.maskEdge;
+    var nu = img.width, nv = img.height, px = img.data;
     for (var j = 0; j < nv; j++) for (var i = 0; i < nu; i++) {
       var n = j * nu + i;
       if (!inside[n]) continue;
       if (i === 0 || i === nu - 1 || j === 0 || j === nv - 1 || !inside[n - 1] || !inside[n + 1] || !inside[n - nu] || !inside[n + nu]) {
+        var E = P[inside[n] + 'Edge'];
         px[4 * n] = E[0]; px[4 * n + 1] = E[1]; px[4 * n + 2] = E[2];
       }
     }
