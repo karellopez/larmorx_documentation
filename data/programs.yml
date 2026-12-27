@@ -812,12 +812,12 @@ groups:
   - id: freesurfer
     name: "FreeSurfer"
     original: "FreeSurfer 8.2.0"
-    count: "73 programs"
+    count: "103 programs"
     summary: "`mri_em_register` and `mri_ca_register`, recon-all's affine and nonlinear registrations to its atlas, `mri_ca_label`, its labels of the brain's structures, and `talairach_avi`, its Talairach step. recon-all's other programs are being ported: a replica in its own package, `larmorx-freesurfer`, and a clean room built for speed."
     ports:
-      - {kind: replica, name: "replica", package: larmorx-freesurfer, licence: "FreeSurfer Software License: research use only", count: 71, next_release: true}
+      - {kind: replica, name: "replica", package: larmorx-freesurfer, licence: "FreeSurfer Software License: research use only", count: 99, next_release: true}
       - {kind: replica, name: "replica", package: larmorx-nc-tkregister2, licence: "CorTechs' terms: non-commercial use only", count: 1, next_release: true}
-      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 43, next_release: true}
+      - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", count: 95, next_release: true}
     programs:
       - name: "mri_ca_register"
         kind: program
@@ -840,7 +840,7 @@ groups:
         does: "Labels every voxel of a registered head with its brain structure: recon-all's subcortical labels."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-ca-label.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mri-ca-label/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -869,6 +869,214 @@ groups:
         evidence: ""
         reference: ""
         ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "UpdateNeeded"
+        kind: program
+        command: "larmorx freesurfer UpdateNeeded"
+        also: ""
+        python: ""
+        does: "Says whether a file is missing or older than one of those it is made from."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "csvprint"
+        kind: program
+        command: "larmorx freesurfer csvprint"
+        also: ""
+        python: ""
+        does: "Prints columns of a table, of the rows wanted."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "fname2stem"
+        kind: program
+        command: "larmorx freesurfer fname2stem"
+        also: ""
+        python: ""
+        does: "Takes the extension off a file's name."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "fs-check-os"
+        kind: program
+        command: "larmorx freesurfer fs-check-os"
+        also: ""
+        python: ""
+        does: "Says whether this system is one of those a study allows."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "fs-check-version"
+        kind: program
+        command: "larmorx freesurfer fs-check-version"
+        also: ""
+        python: ""
+        does: "Says whether this version of FreeSurfer may work on a subject."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "fscalc"
+        kind: program
+        command: "larmorx freesurfer fscalc"
+        also: ""
+        python: ""
+        does: "Does operations on a volume, one after another, with numbers and volumes."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "fsr-checkxopts"
+        kind: program
+        command: "larmorx freesurfer fsr-checkxopts"
+        also: ""
+        python: ""
+        does: "Says whether a file of expert options names a program twice."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "fsr-getxopts"
+        kind: program
+        command: "larmorx freesurfer fsr-getxopts"
+        also: ""
+        python: ""
+        does: "Gives the expert options that files hold for a program."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "longmc"
+        kind: program
+        command: "larmorx freesurfer longmc"
+        also: ""
+        python: ""
+        does: "Puts a time point's images into the space of its base."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "make_upright"
+        kind: program
+        command: "larmorx freesurfer make_upright"
+        also: ""
+        python: ""
+        does: "Turns a head upright, by its own left-right mirror."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mergeseg"
+        kind: program
+        command: "larmorx freesurfer mergeseg"
+        also: ""
+        python: ""
+        does: "Puts one segmentation into another."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "rca-base-init"
+        kind: program
+        command: "larmorx freesurfer rca-base-init"
+        also: ""
+        python: ""
+        does: "Begins a base: the average head of a person's time points."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "rca-config"
+        kind: program
+        command: "larmorx freesurfer rca-config"
+        also: ""
+        python: ""
+        does: "Reads recon-all's parameters, changes those that arguments name, writes them."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "rca-config2csh"
+        kind: program
+        command: "larmorx freesurfer rca-config2csh"
+        also: ""
+        python: ""
+        does: "Gives recon-all's parameters as lines of the shell."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "rca-long-tp-init"
+        kind: program
+        command: "larmorx freesurfer rca-long-tp-init"
+        also: ""
+        python: ""
+        does: "Begins a time point anew from its base."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "seg2cc"
+        kind: program
+        command: "larmorx freesurfer seg2cc"
+        also: ""
+        python: ""
+        does: "Puts the corpus callosum's labels into a subject's segmentation."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-scripts.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
           - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "getfullpath"
         kind: program
@@ -1008,7 +1216,7 @@ groups:
         does: "Joins a label's voxels by faces."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-pretess.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mri-pretess/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1021,7 +1229,7 @@ groups:
         does: "Edits the white matter's segmentation by the subcortical labels."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-edit-wm-with-aseg.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mri-edit-wm-with-aseg/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1073,7 +1281,7 @@ groups:
         does: "Makes the white matter of a head 110 everywhere."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-normalize.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mri-normalize/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1086,7 +1294,7 @@ groups:
         does: "Finds the white matter of a normalised head."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-segment.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mri-segment/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1112,6 +1320,19 @@ groups:
         does: "Fills the white matter's two hemispheres, each with a value of its own."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-fill.md"
+        evidence: "/evidence/freesurfer-mri-fill/"
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "avi2talxfm"
+        kind: program
+        command: "larmorx freesurfer avi2talxfm"
+        also: ""
+        python: "lx.freesurfer.avi2talxfm"
+        does: "Makes a `talairach.xfm` of a transform between the voxels of two volumes."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-avi2talxfm.md"
         evidence: ""
         reference: ""
         ports:
@@ -1154,6 +1375,20 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_add_new_tp"
+        kind: program
+        command: "larmorx freesurfer mri_add_new_tp"
+        also: ""
+        python: "lx.freesurfer.mri_add_new_tp"
+        does: "Adds a time point to a subject's finished longitudinal base without making the base again."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-add-new-tp.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_brainvol_stats"
         kind: program
         command: "larmorx freesurfer mri_brainvol_stats"
@@ -1166,6 +1401,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_ca_normalize"
         kind: program
         command: "larmorx freesurfer mri_ca_normalize"
@@ -1174,6 +1410,32 @@ groups:
         does: "Brings the intensities of a head to those of a labelled atlas, structure by structure."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-ca-normalize.md"
+        evidence: "/evidence/freesurfer-mri-ca-normalize/"
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_compile_edits"
+        kind: program
+        command: "larmorx freesurfer mri_compile_edits"
+        also: ""
+        python: "lx.freesurfer.mri_compile_edits"
+        does: "Puts every edit made by hand to a subject's volumes into one volume, a number for each kind of edit."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-compile-edits.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_concatenate_lta"
+        kind: program
+        command: "larmorx freesurfer mri_concatenate_lta"
+        also: ""
+        python: "lx.freesurfer.mri_concatenate_lta"
+        does: "Makes one linear transform of two, one applied after the other, or inverts one."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-concatenate-lta.md"
         evidence: ""
         reference: ""
         ports:
@@ -1204,6 +1466,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_coreg"
         kind: program
         command: "larmorx freesurfer mri_coreg"
@@ -1212,6 +1475,32 @@ groups:
         does: "Registers two volumes of a head by their joint histogram, as SPM's coregistration does: a rigid transform, or up to 12 parameters."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-coreg.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_diff"
+        kind: program
+        command: "larmorx freesurfer mri_diff"
+        also: ""
+        python: "lx.freesurfer.mri_diff"
+        does: "Compares two volumes, their headers and every voxel, or two morphs, and says in what they differ."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-diff.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_fuse_segmentations"
+        kind: program
+        command: "larmorx freesurfer mri_fuse_segmentations"
+        also: ""
+        python: "lx.freesurfer.mri_fuse_segmentations"
+        does: "Fuses the segmentations of a subject's time points into the first estimate of a longitudinal one."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-fuse-segmentations.md"
         evidence: ""
         reference: ""
         ports:
@@ -1241,6 +1530,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_label2vol"
         kind: program
         command: "larmorx freesurfer mri_label2vol"
@@ -1253,6 +1543,33 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_map_cpdat"
+        kind: program
+        command: "larmorx freesurfer mri_map_cpdat"
+        also: ""
+        python: "lx.freesurfer.mri_map_cpdat"
+        does: "Maps a file of control points to another volume's space by a linear transform."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-map-cpdat.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_matrix_multiply"
+        kind: program
+        command: "larmorx freesurfer mri_matrix_multiply"
+        also: ""
+        python: "lx.freesurfer.mri_matrix_multiply"
+        does: "Multiplies the matrices of transform files, each as it is or inverted, and writes the product."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-matrix-multiply.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_mergelabels"
         kind: program
         command: "larmorx freesurfer mri_mergelabels"
@@ -1265,6 +1582,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_nu_correct.mni"
         kind: program
         command: "larmorx freesurfer mri_nu_correct.mni"
@@ -1290,6 +1608,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_robust_register"
         kind: program
         command: "larmorx freesurfer mri_robust_register"
@@ -1311,6 +1630,19 @@ groups:
         does: "Registers several volumes of a head to each other and averages them, and gives no weight to what differs between them."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mri-robust-template.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_seg_diff"
+        kind: program
+        command: "larmorx freesurfer mri_seg_diff"
+        also: ""
+        python: "lx.freesurfer.mri_seg_diff"
+        does: "Finds what was changed by hand from one segmentation to another, or puts such changes into a segmentation."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-seg-diff.md"
         evidence: ""
         reference: ""
         ports:
@@ -1341,6 +1673,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_surf2volseg"
         kind: program
         command: "larmorx freesurfer mri_surf2volseg"
@@ -1353,6 +1686,19 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mri_surfcluster"
+        kind: program
+        command: "larmorx freesurfer mri_surfcluster"
+        also: ""
+        python: "lx.freesurfer.mri_surfcluster"
+        does: "Finds the clusters of a map on a surface, connected vertices whose value passes a threshold, and lists them with their size, their place and their probability."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mri-surfcluster.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_tessellate"
         kind: program
         command: "larmorx freesurfer mri_tessellate"
@@ -1365,6 +1711,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_vol2surf"
         kind: program
         command: "larmorx freesurfer mri_vol2surf"
@@ -1403,6 +1750,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mri_watershed"
         kind: program
         command: "larmorx freesurfer mri_watershed"
@@ -1427,6 +1775,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_autodet_gwstats"
         kind: program
         command: "larmorx freesurfer mris_autodet_gwstats"
@@ -1435,7 +1784,7 @@ groups:
         does: "Finds the intensities that separate white matter, gray matter and what lies outside, from an image and a first surface."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-autodet-gwstats.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mris-autodet-gwstats/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1465,6 +1814,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_curvature"
         kind: program
         command: "larmorx freesurfer mris_curvature"
@@ -1473,6 +1823,19 @@ groups:
         does: "Measures how a surface bends at each vertex: its mean and Gaussian curvatures, and others made from them."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-curvature.md"
+        evidence: "/evidence/freesurfer-mris-curvature/"
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mris_curvature_stats"
+        kind: program
+        command: "larmorx freesurfer mris_curvature_stats"
+        also: ""
+        python: "lx.freesurfer.mris_curvature_stats"
+        does: "Measures how a whole surface bends: the mean, the extremes and the integrals of curvature files and of the surface's own curvatures."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mris-curvature-stats.md"
         evidence: ""
         reference: ""
         ports:
@@ -1490,6 +1853,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_euler_number"
         kind: program
         command: "larmorx freesurfer mris_euler_number"
@@ -1502,6 +1866,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_expand"
         kind: program
         command: "larmorx freesurfer mris_expand"
@@ -1514,6 +1879,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_extract_main_component"
         kind: program
         command: "larmorx freesurfer mris_extract_main_component"
@@ -1526,6 +1892,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_fix_topology"
         kind: program
         command: "larmorx freesurfer mris_fix_topology"
@@ -1538,6 +1905,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_inflate"
         kind: program
         command: "larmorx freesurfer mris_inflate"
@@ -1546,7 +1914,7 @@ groups:
         does: "Inflates a surface of the cortex: the folds open, and each vertex says how deep it lay in them."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-inflate.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mris-inflate/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1563,6 +1931,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_label2annot"
         kind: program
         command: "larmorx freesurfer mris_label2annot"
@@ -1575,6 +1944,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_place_surface"
         kind: program
         command: "larmorx freesurfer mris_place_surface"
@@ -1583,10 +1953,22 @@ groups:
         does: "Moves a surface to where the gray matter begins (`white`) or ends (`pial`) in the image."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-place-surface.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mris-place-surface/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
+      - name: "mris_preproc"
+        kind: program
+        command: "larmorx freesurfer mris_preproc"
+        also: ""
+        python: "lx.freesurfer.mris_preproc"
+        does: "Takes a map of each subject of a group, such as the thickness of the cortex, to a common surface and puts them together in one file, a frame a subject."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-mris-preproc.md"
+        evidence: ""
+        reference: ""
+        ports:
           - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_register"
         kind: program
@@ -1613,6 +1995,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "mris_remove_intersection"
         kind: program
         command: "larmorx freesurfer mris_remove_intersection"
@@ -1633,7 +2016,7 @@ groups:
         does: "Smooths a surface by moving each vertex to the average of its neighbours, and measures its curvature and areas."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-smooth.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mris-smooth/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1646,7 +2029,7 @@ groups:
         does: "Spreads a closed surface of the cortex over a sphere, and keeps the distances along it as well as a sphere allows."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-sphere.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mris-sphere/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1671,7 +2054,7 @@ groups:
         does: "Labels every voxel of a subject by where it lies between the surfaces: white matter, cortex, or outside."
         original: "FreeSurfer 8.2.0"
         api: "docs/api/freesurfer-mris-volmask.md"
-        evidence: ""
+        evidence: "/evidence/freesurfer-mris-volmask/"
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
@@ -1688,6 +2071,7 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "pctsurfcon"
         kind: program
         command: "larmorx freesurfer pctsurfcon"
@@ -1700,6 +2084,19 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+      - name: "rca-surfreg"
+        kind: program
+        command: "larmorx freesurfer rca-surfreg"
+        also: ""
+        python: "lx.freesurfer.rca_surfreg"
+        does: "Registers the sphere of each of a subject's hemispheres to the average folding pattern of the cortex."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-rca-surfreg.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "recon-all"
         kind: program
         command: "larmorx freesurfer recon-all"
@@ -1712,6 +2109,19 @@ groups:
         reference: ""
         ports:
           - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+      - name: "talairach_afd"
+        kind: program
+        command: "larmorx freesurfer talairach_afd"
+        also: ""
+        python: "lx.freesurfer.talairach_afd"
+        does: "Checks a Talairach transform against FreeSurfer's training set of 591 good ones, and fails for an outlier."
+        original: "FreeSurfer 8.2.0"
+        api: "docs/api/freesurfer-talairach-afd.md"
+        evidence: ""
+        reference: ""
+        ports:
+          - {kind: replica, name: "replica", package: larmorx-freesurfer, status: "experimental", next_release: true}
+          - {kind: clean-room, name: "clean room", package: larmorx, status: "experimental", next_release: true}
       - name: "tkregister2_cmdl"
         kind: program
         command: "larmorx freesurfer tkregister2_cmdl"

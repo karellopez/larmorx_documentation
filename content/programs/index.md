@@ -32,7 +32,7 @@ From now on a port's part leaves it *experimental*, even where every case of its
 {%- for p in g.programs %}
 <li id="{{ g.id }}-{{ p.name | lower | replace(" ", "-") }}">
 <div class="prog-name">{% if p.reference %}<a href="{{ link(p.reference) }}"><code>{{ p.name }}</code></a>{% else %}<code>{{ p.name }}</code>{% endif %}<span class="prog-kind">{{ p.kind }}</span></div>
-<div class="prog-what"><p class="prog-does">{{ p.does | md_inline }}</p><p class="prog-call">{% if p.command %}<code>{{ p.command }}</code>{% endif %}{% if p.also %} <code>{{ p.also }}</code>{% endif %} <code>{{ p.python }}</code></p>{% if p.original != g.original %}<p class="prog-orig">compared with {{ p.original | md_inline }}</p>{% endif %}</div>
+<div class="prog-what"><p class="prog-does">{{ p.does | md_inline }}</p><p class="prog-call">{% if p.command %}<code>{{ p.command }}</code>{% endif %}{% if p.also %} <code>{{ p.also }}</code>{% endif %}{% if p.python %} <code>{{ p.python }}</code>{% endif %}</p>{% if p.original != g.original %}<p class="prog-orig">compared with {{ p.original | md_inline }}</p>{% endif %}</div>
 <ul class="prog-ports" aria-label="Its ports">{% for x in p.ports %}<li class="port port--{{ x.kind }}"><span class="port-name">{{ x.name }}</span> <span class="status-tag{% if x.status == 'experimental' %} status-tag--experimental{% else %} status-tag--plain{% endif %}">{{ x.status }}</span>{% if x.next_release %} <span class="prog-next">from the next release</span>{% endif %}</li>{% endfor %}</ul>
 <p class="prog-links">{% if p.reference %}<a href="{{ link(p.reference) }}">Reference</a>{% else %}<a href="{{ repo(p.api) }}">API page</a>{% endif %}{% if p.evidence %}<a href="{{ link(p.evidence) }}">Evidence</a>{% endif %}</p>
 </li>
