@@ -3,19 +3,19 @@
  "tool": "dcm2niix",
  "title": "dcm2niix",
  "provenance": {
-  "exporter": "b371561dff706d483f225e61177de2bbf833bae1",
+  "exporter": "7024281b94b892fa46efd92c0dafb05e7bdd739e-dirty",
   "records": [
    {
     "path": "docs/validation/dcm2niix.json",
-    "sha256": "06c9954e7c16d61abfdfd32062c8aaecb9c0f90d722c7615911c36cb61239f01",
+    "sha256": "2d6c5307fc7512b021a05b7f9305d1a70d83ea144e91e4b76f8c4a3836bc69f2",
     "generated": "2026-12-25",
-    "larmorx_commit": "a668da82c728"
+    "larmorx_commit": "eb6a6c30b093"
    },
    {
     "path": "docs/validation/dcm2niix.md",
-    "sha256": "11567f1ce52d693909638512f741b13ee3d203e1f3afa5abbfa6db6f00eea0b7",
+    "sha256": "ad3497e670ffb55937d79e53df7cfe354d38311adcd4962956693a0f5a851304",
     "generated": "2026-12-25",
-    "larmorx_commit": "a668da82c728"
+    "larmorx_commit": "eb6a6c30b093"
    }
   ],
   "benchmarks": [],
@@ -286,9 +286,9 @@
    "record": "docs/validation/dcm2niix.md",
    "status": "experimental",
    "summary": {
-    "cases": 133,
+    "cases": 139,
     "verdicts": {
-     "bit-identical": 133
+     "bit-identical": 139
     }
    },
    "agreement": [
@@ -337,7 +337,7 @@
     {
      "category": "difftest",
      "counts": {
-      "bit-identical": 13
+      "bit-identical": 19
      }
     }
    ],
@@ -2028,6 +2028,20 @@
    }
   },
   {
+   "id": "difftest/b-values-beyond-counting",
+   "category": "difftest",
+   "description": "damaged b-values of 1e23: one more is the same number, so no volume counts as measured and none is moved",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
    "id": "difftest/empty-pixel-spacing",
    "category": "difftest",
    "description": "an empty pixel spacing is not told, noted (DCM-03)",
@@ -2056,6 +2070,48 @@
    }
   },
   {
+   "id": "difftest/line-of-the-top-as-a-slice-old",
+   "category": "difftest",
+   "description": "the same in a version 3 file, whose image the replica saves by default",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/line-of-the-top-as-a-slice",
+   "category": "difftest",
+   "description": "a line of a PAR file's top that has lost its point is a slice, put by the counts read by then, noted (DCM-113)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/list-of-frames-far-behind",
+   "category": "difftest",
+   "description": "a damaged ECAT file whose next list of frames lies 4 GiB behind its place: 32 bits find it all the same, noted (DCM-129)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
    "id": "difftest/no-times-but-an-order",
    "category": "difftest",
    "description": "slice times that are all 0: the protocol's order gives them, noted (DCM-77)",
@@ -2065,6 +2121,20 @@
      "outcome": "pass",
      "verdict": "bit-identical",
      "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/par-by-name-dcm-in-pattern",
+   "category": "difftest",
+   "description": "a PAR file given by its name keeps the .dcm of the images' pattern",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
      "reason": "every file and every line the program's"
     }
    }
@@ -2208,9 +2278,23 @@
      "reason": "every file and every line the program's"
     }
    }
+  },
+  {
+   "id": "difftest/times-of-the-series-before",
+   "category": "difftest",
+   "description": "reference times for one of two volumes: the program compares with what the series before left, noted (DCM-69)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
   }
  ],
- "cases_total": 133,
+ "cases_total": 139,
  "speed": null,
  "tables": [
   {
@@ -2443,8 +2527,8 @@
    "metrics_note": null,
    "tables": [
     {
-     "id": "header",
-     "title": "The NIfTI header, the replica against the original",
+     "id": "mosaic-header-same",
+     "title": "The NIfTI header, the replica against the original: what is the same",
      "columns": [
       {
        "label": "Field"
@@ -2838,11 +2922,70 @@
        ]
       }
      ],
-     "note": "Every field that holds something, read by nibabel."
+     "note": "Every field that holds something, read by nibabel.",
+     "fold": "**22 fields**: the replica's value is the program's, in both modes."
     },
     {
-     "id": "sidecar",
-     "title": "The BIDS sidecar, the replica against the original",
+     "id": "mosaic-sidecar",
+     "title": "The BIDS sidecar, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`ConversionSoftware`",
+       "cells": [
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"larmorx (dcm2niix)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftwareVersion`",
+       "cells": [
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      }
+     ],
+     "note": "Every key of the three files (—: not there); 7 more, that name the scanner's place, are the same in all three."
+    },
+    {
+     "id": "mosaic-sidecar-same",
+     "title": "The BIDS sidecar, the replica against the original: what is the same",
      "columns": [
       {
        "label": "Key"
@@ -3018,7 +3161,7 @@
        "head": "`SeriesDescription`",
        "cells": [
         {
-         "text": "\"noPF_noPAT_noPOS_PEres100_ES0p59_BW2222_AP\""
+         "text": "\"noPF_noPAT_noPOS_PEres100_ES0p59_B…"
         },
         {
          "text": "the same"
@@ -3035,7 +3178,7 @@
        "head": "`ProtocolName`",
        "cells": [
         {
-         "text": "\"noPF_noPAT_noPOS_PEres100_ES0p59_BW2222_AP\""
+         "text": "\"noPF_noPAT_noPOS_PEres100_ES0p59_B…"
         },
         {
          "text": "the same"
@@ -3120,7 +3263,7 @@
        "head": "`ImageType`",
        "cells": [
         {
-         "text": "[\"ORIGINAL\", \"PRIMARY\", \"M\", \"ND\", \"MOSAIC\"…"
+         "text": "[\"ORIGINAL\", \"PRIMARY\", \"M\", \"ND\", …"
         },
         {
          "text": "the same"
@@ -3358,7 +3501,7 @@
        "head": "`ShimSetting`",
        "cells": [
         {
-         "text": "[-2173, -2599, 7633, 33, 30, -81, 130, 22]"
+         "text": "[-2173, -2599, 7633, 33, 30, -81, 1…"
         },
         {
          "text": "the same"
@@ -3477,7 +3620,7 @@
        "head": "`WipMemBlock`",
        "cells": [
         {
-         "text": "\"37ad7e36-aab4-4366-bc99-fb799b8c167b||Sequ…"
+         "text": "\"37ad7e36-aab4-4366-bc99-fb799b8c16…"
         },
         {
          "text": "the same"
@@ -3766,7 +3909,7 @@
        "head": "`SliceTiming`",
        "cells": [
         {
-         "text": "[3.04, 0, 3.14, 0.1, 3.2425, 0.2025, 3.3425…"
+         "text": "[3.04, 0, 3.14, 0.1, 3.2425, 0.2025…"
         },
         {
          "text": "the same"
@@ -3834,7 +3977,7 @@
        "head": "`BidsGuess`",
        "cells": [
         {
-         "text": "[\"fmap\", \"_acq-epse2_dir-AP_run-8_epi\"]"
+         "text": "[\"fmap\", \"_acq-epse2_dir-AP_run-8_e…"
         },
         {
          "text": "the same"
@@ -3846,43 +3989,10 @@
          "verdict": "bit-identical"
         }
        ]
-      },
-      {
-       "head": "`ConversionSoftware`",
-       "cells": [
-        {
-         "text": "\"dcm2niix\""
-        },
-        {
-         "text": "\"dcm2niix\""
-        },
-        {
-         "text": "\"larmorx (dcm2niix)\""
-        },
-        {
-         "text": "its own name"
-        }
-       ]
-      },
-      {
-       "head": "`ConversionSoftwareVersion`",
-       "cells": [
-        {
-         "text": "\"v1.0.20241211\""
-        },
-        {
-         "text": "\"v1.0.20241211\""
-        },
-        {
-         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
-        },
-        {
-         "text": "its own name"
-        }
-       ]
       }
      ],
-     "note": "Every key of the three files (—: not there); 7 more, that name the scanner's place, are the same in all three."
+     "note": "",
+     "fold": "**58 keys**: the replica's value is the program's, in both modes."
     }
    ],
    "provenance": [
@@ -4377,8 +4487,117 @@
    "metrics_note": "The set-straight image cannot hold the files' own values: rows moved by a part of a pixel are interpolated, by both programs alike.",
    "tables": [
     {
-     "id": "header",
-     "title": "The NIfTI header, the replica against the original (the image set straight)",
+     "id": "tilted-ct-header",
+     "title": "The NIfTI header, the replica against the original (the image set straight): what differs by default",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`qoffset_y`",
+       "cells": [
+        {
+         "text": "-244.6225"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-244.476"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_z`",
+       "cells": [
+        {
+         "text": "648.8696"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "728.4442"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_x`",
+       "cells": [
+        {
+         "text": "-0.40625, 0, -0, 104"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-0.40625, 0, 0, 104"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_y`",
+       "cells": [
+        {
+         "text": "0, 0.3895206, 0.6807988, -244.6225"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-0, 0.3895206, 0.6807987, -244.476"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_z`",
+       "cells": [
+        {
+         "text": "0, -0.1153812, 2.298338, 648.8696"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0, -0.1153812, 2.298338, 728.4442"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      }
+     ],
+     "note": "Every field that holds something, read by nibabel."
+    },
+    {
+     "id": "tilted-ct-header-same",
+     "title": "The NIfTI header, the replica against the original (the image set straight): what is the same",
      "columns": [
       {
        "label": "Field"
@@ -4670,91 +4889,6 @@
        ]
       },
       {
-       "head": "`qoffset_y`",
-       "cells": [
-        {
-         "text": "-244.6225"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "-244.476"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`qoffset_z`",
-       "cells": [
-        {
-         "text": "648.8696"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "728.4442"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`srow_x`",
-       "cells": [
-        {
-         "text": "-0.40625, 0, -0, 104"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "-0.40625, 0, 0, 104"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`srow_y`",
-       "cells": [
-        {
-         "text": "0, 0.3895206, 0.6807988, -244.6225"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "-0, 0.3895206, 0.6807987, -244.476"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`srow_z`",
-       "cells": [
-        {
-         "text": "0, -0.1153812, 2.298338, 648.8696"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "0, -0.1153812, 2.298338, 728.4442"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
        "head": "`magic`",
        "cells": [
         {
@@ -4772,11 +4906,87 @@
        ]
       }
      ],
-     "note": "Every field that holds something, read by nibabel."
+     "note": "",
+     "fold": "**17 fields**: the replica's value is the program's, in both modes."
     },
     {
-     "id": "sidecar",
-     "title": "The BIDS sidecar, the replica against the original",
+     "id": "tilted-ct-sidecar",
+     "title": "The BIDS sidecar, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`AcquisitionTime`",
+       "cells": [
+        {
+         "text": "\"09:38:8.000000\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "\"09:38:08.000000\""
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftware`",
+       "cells": [
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"larmorx (dcm2niix)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftwareVersion`",
+       "cells": [
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      }
+     ],
+     "note": "Every key of the three files (—: not there); 6 more, that name the scanner's place, are the same in all three."
+    },
+    {
+     "id": "tilted-ct-sidecar-same",
+     "title": "The BIDS sidecar, the replica against the original: what is the same",
      "columns": [
       {
        "label": "Key"
@@ -4983,23 +5193,6 @@
        ]
       },
       {
-       "head": "`AcquisitionTime`",
-       "cells": [
-        {
-         "text": "\"09:38:8.000000\""
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "\"09:38:08.000000\""
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
        "head": "`AcquisitionNumber`",
        "cells": [
         {
@@ -5134,43 +5327,10 @@
          "verdict": "bit-identical"
         }
        ]
-      },
-      {
-       "head": "`ConversionSoftware`",
-       "cells": [
-        {
-         "text": "\"dcm2niix\""
-        },
-        {
-         "text": "\"dcm2niix\""
-        },
-        {
-         "text": "\"larmorx (dcm2niix)\""
-        },
-        {
-         "text": "its own name"
-        }
-       ]
-      },
-      {
-       "head": "`ConversionSoftwareVersion`",
-       "cells": [
-        {
-         "text": "\"v1.0.20241211\""
-        },
-        {
-         "text": "\"v1.0.20241211\""
-        },
-        {
-         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
-        },
-        {
-         "text": "its own name"
-        }
-       ]
       }
      ],
-     "note": "Every key of the three files (—: not there); 6 more, that name the scanner's place, are the same in all three."
+     "note": "",
+     "fold": "**19 keys**: the replica's value is the program's, in both modes."
     }
    ],
    "provenance": [
@@ -5859,8 +6019,151 @@
    "metrics_note": null,
    "tables": [
     {
-     "id": "header",
-     "title": "The NIfTI header, the replica against the original",
+     "id": "par-coronal-header",
+     "title": "The NIfTI header, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`pixdim`",
+       "cells": [
+        {
+         "text": "-1, 2.5, 2.5, 5.499651, 0, 0, 0, 0"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-1, 2.5, 2.5, 5.499651, 2, 0, 0, 0"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_c`",
+       "cells": [
+        {
+         "text": "0.9961947"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0.7660444"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_d`",
+       "cells": [
+        {
+         "text": "-0.08715575"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0.6427876"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_y`",
+       "cells": [
+        {
+         "text": "-106.0523"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "72.80178"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_z`",
+       "cells": [
+        {
+         "text": "-62.80178"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-108.0523"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_y`",
+       "cells": [
+        {
+         "text": "0, 2.462019, 0.9550045, -106.0523"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-0, 0.4341204, -5.416099, 72.80178"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_z`",
+       "cells": [
+        {
+         "text": "0, -0.4341204, 5.416099, -62.80178"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0, 2.462019, 0.9550045, -108.0523"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      }
+     ],
+     "note": "Every field that holds something, read by nibabel."
+    },
+    {
+     "id": "par-coronal-header-same",
+     "title": "The NIfTI header, the replica against the original: what is the same",
      "columns": [
       {
        "label": "Field"
@@ -5961,23 +6264,6 @@
         },
         {
          "verdict": "bit-identical"
-        }
-       ]
-      },
-      {
-       "head": "`pixdim`",
-       "cells": [
-        {
-         "text": "-1, 2.5, 2.5, 5.499651, 0, 0, 0, 0"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "-1, 2.5, 2.5, 5.499651, 2, 0, 0, 0"
-        },
-        {
-         "verdict": "d13"
         }
        ]
       },
@@ -6084,40 +6370,6 @@
        ]
       },
       {
-       "head": "`quatern_c`",
-       "cells": [
-        {
-         "text": "0.9961947"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "0.7660444"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`quatern_d`",
-       "cells": [
-        {
-         "text": "-0.08715575"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "0.6427876"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
        "head": "`qoffset_x`",
        "cells": [
         {
@@ -6131,40 +6383,6 @@
         },
         {
          "verdict": "bit-identical"
-        }
-       ]
-      },
-      {
-       "head": "`qoffset_y`",
-       "cells": [
-        {
-         "text": "-106.0523"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "72.80178"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`qoffset_z`",
-       "cells": [
-        {
-         "text": "-62.80178"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "-108.0523"
-        },
-        {
-         "verdict": "d13"
         }
        ]
       },
@@ -6186,40 +6404,6 @@
        ]
       },
       {
-       "head": "`srow_y`",
-       "cells": [
-        {
-         "text": "0, 2.462019, 0.9550045, -106.0523"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "-0, 0.4341204, -5.416099, 72.80178"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`srow_z`",
-       "cells": [
-        {
-         "text": "0, -0.4341204, 5.416099, -62.80178"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "0, 2.462019, 0.9550045, -108.0523"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
        "head": "`magic`",
        "cells": [
         {
@@ -6237,11 +6421,104 @@
        ]
       }
      ],
-     "note": "Every field that holds something, read by nibabel."
+     "note": "",
+     "fold": "**14 fields**: the replica's value is the program's, in both modes."
     },
     {
-     "id": "sidecar",
-     "title": "The BIDS sidecar, the replica against the original",
+     "id": "par-coronal-sidecar",
+     "title": "The BIDS sidecar, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`ImageOrientationPatientDICOM`",
+       "cells": [
+        {
+         "text": "[1, 0, 0, 0, 0.984808, 0.173648]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "[1, 0, 0, 0, 0.173648, -0.984808]"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftware`",
+       "cells": [
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"larmorx (dcm2niix)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftwareVersion`",
+       "cells": [
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`RepetitionTime`",
+       "cells": [
+        {
+         "text": "—"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "2"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      }
+     ],
+     "note": "Every key of the three files (—: not there)."
+    },
+    {
+     "id": "par-coronal-sidecar-same",
+     "title": "The BIDS sidecar, the replica against the original: what is the same",
      "columns": [
       {
        "label": "Key"
@@ -6429,77 +6706,10 @@
          "verdict": "bit-identical"
         }
        ]
-      },
-      {
-       "head": "`ImageOrientationPatientDICOM`",
-       "cells": [
-        {
-         "text": "[1, 0, 0, 0, 0.984808, 0.173648]"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "[1, 0, 0, 0, 0.173648, -0.984808]"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
-      },
-      {
-       "head": "`ConversionSoftware`",
-       "cells": [
-        {
-         "text": "\"dcm2niix\""
-        },
-        {
-         "text": "\"dcm2niix\""
-        },
-        {
-         "text": "\"larmorx (dcm2niix)\""
-        },
-        {
-         "text": "its own name"
-        }
-       ]
-      },
-      {
-       "head": "`ConversionSoftwareVersion`",
-       "cells": [
-        {
-         "text": "\"v1.0.20241211\""
-        },
-        {
-         "text": "\"v1.0.20241211\""
-        },
-        {
-         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
-        },
-        {
-         "text": "its own name"
-        }
-       ]
-      },
-      {
-       "head": "`RepetitionTime`",
-       "cells": [
-        {
-         "text": "—"
-        },
-        {
-         "text": "the same"
-        },
-        {
-         "text": "2"
-        },
-        {
-         "verdict": "d13"
-        }
-       ]
       }
      ],
-     "note": "Every key of the three files (—: not there)."
+     "note": "",
+     "fold": "**10 keys**: the replica's value is the program's, in both modes."
     }
    ],
    "provenance": [
@@ -6974,6 +7184,7 @@
    "credits": []
   }
  ],
+ "fold_same": true,
  "category_labels": {
   "public": "public validation sets",
   "samples": "nibabel's PAR files",

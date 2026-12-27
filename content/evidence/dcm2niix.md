@@ -6,8 +6,8 @@ lede: >-
   NIfTI, NRRD, MGH or JNIfTI files with BIDS sidecars and gradient tables. LARMORX's port is a
   replica of dcm2niix v1.0.20241211, the version in FreeSurfer 8.2.0, with every option. In
   `reproduce` it gives the program's files and lines, byte for byte, in every one of its record's
-  133 cases; the 49 public validation sets of the program's authors are among them. Its
-  default, `fix`, corrects 128 defects, each named when it changes something: slices at a wrong
+  139 cases; the 49 public validation sets of the program's authors are among them. Its
+  default, `fix`, corrects 129 defects, each named when it changes something: slices at a wrong
   place, series that are not converted, times that are lost.
 description: >-
   How LARMORX's replica of dcm2niix compares with dcm2niix v1.0.20241211: a phantom's EPI mosaic
@@ -96,7 +96,7 @@ No benchmark report yet; it will be made on a quiet machine ([next steps](repo:d
 
 ## Corrections by default {#corrections}
 
-By default the replica corrects the program's defects and names each one that changes something; `--upstream-defects reproduce` gives the program's own files ([the register](repo:docs/findings/upstream-defects.md), DCM-01 to DCM-128). The ones met most often:
+By default the replica corrects the program's defects and names each one that changes something; `--upstream-defects reproduce` gives the program's own files ([the register](repo:docs/findings/upstream-defects.md), DCM-01 to DCM-129). The ones met most often:
 
 - **Places**: slices of a tilted gantry (DCM-47, DCM-55), PAR files whose slices are called by another direction's name or hold a part of a stack (DCM-109, DCM-110), a survey of several directions as one image (DCM-111).
 - **Series lost**: PAR files with several b-values and dynamic scans (DCM-108), more than 26 images of one name (DCM-124), compressed images that lie in several pieces of their file (DCM-125).

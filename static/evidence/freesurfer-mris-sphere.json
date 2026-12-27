@@ -3,7 +3,7 @@
  "tool": "freesurfer-mris-sphere",
  "title": "mris_sphere",
  "provenance": {
-  "exporter": "1d6bba00ac31a5e574db0d7d155a517c52cda815",
+  "exporter": "7024281b94b892fa46efd92c0dafb05e7bdd739e",
   "records": [
    {
     "path": "docs/validation/freesurfer-mris-sphere.json",
@@ -19,15 +19,15 @@
    },
    {
     "path": "docs/validation/freesurfer-sphere.json",
-    "sha256": "05cf0d194df99509a43744568fe69e54bb42886f3b070ccd40bb8af1bb4c1d56",
-    "generated": "2026-12-24",
-    "larmorx_commit": "d92085c28827"
+    "sha256": "de4c2f6022ea7b354decb849b264bd9eec712cae80dc2599029b7400ac99523c",
+    "generated": "2026-12-25",
+    "larmorx_commit": "cb3904dcaac0"
    },
    {
     "path": "docs/validation/freesurfer-sphere.md",
-    "sha256": "62d050f67e53fcf2ac47208c254455f6b2c34ea4f011e64581f9bb5308a47bea",
-    "generated": "2026-12-24",
-    "larmorx_commit": "d92085c28827"
+    "sha256": "75fad83a5a67291e1378845bb6d7c71594ef389a26ea6a80c6c1fbf74351cda0",
+    "generated": "2026-12-25",
+    "larmorx_commit": "cb3904dcaac0"
    }
   ],
   "benchmarks": [],
@@ -35,8 +35,8 @@
    {
     "entry": "freesurfer-mris-sphere/full-ds000005-sub-01-lh",
     "description": "recon-all's full mris_sphere call on ds000005-sub-01's lh: FreeSurfer 8.2.0 and LARMORX's ports",
-    "computed": "2026-12-24T20:30:42+00:00",
-    "larmorx_commit": "e71550a19554fe1866ea3234dda6669eba303ffc-dirty",
+    "computed": "2026-12-26T22:58:13+00:00",
+    "larmorx_commit": "0c7420ebf72fad72cc2a4ac1678ecb0a1ad1f3bc-dirty",
     "commands": [
      {
       "label": "fs",
@@ -92,7 +92,7 @@
      {
       "label": "replica-fix",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "<scratch>/freesurfer-1/D/relay85/lxfs-b",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -111,12 +111,12 @@
        "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 80.99
+      "seconds": 32.18
      },
      {
       "label": "replica",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "<scratch>/freesurfer-1/D/relay85/lxfs-b",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -135,12 +135,19 @@
        "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 71.87
+      "seconds": 38.1
      },
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
        "mris_sphere",
        "-threads",
        "4",
@@ -151,16 +158,22 @@
       ],
       "env": {
        "OMP_NUM_THREADS": "4",
-       "FS_OMP_NUM_THREADS": "4",
-       "LARMORX_UPSTREAM_DEFECTS": "fix"
+       "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 8.9
+      "seconds": 5.29
      },
      {
       "label": "clean-1",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
        "mris_sphere",
        "-threads",
        "1",
@@ -171,24 +184,23 @@
       ],
       "env": {
        "OMP_NUM_THREADS": "1",
-       "FS_OMP_NUM_THREADS": "1",
-       "LARMORX_UPSTREAM_DEFECTS": "fix"
+       "FS_OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 20.44
+      "seconds": 13.27
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "replica": "the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…)",
-     "clean-room": "the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+     "replica": "the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…)",
+     "clean-room": "the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
     }
    },
    {
     "entry": "freesurfer-mris-sphere/full-ds005003-sub-RS001-lh",
     "description": "recon-all's full mris_sphere call on ds005003-sub-RS001's lh: FreeSurfer 8.2.0 and LARMORX's ports",
-    "computed": "2026-12-25T00:06:34+00:00",
-    "larmorx_commit": "2d974088cc584cb019ac2320d9d9e44ea3a6fe63",
+    "computed": "2026-12-26T23:02:07+00:00",
+    "larmorx_commit": "0c7420ebf72fad72cc2a4ac1678ecb0a1ad1f3bc-dirty",
     "commands": [
      {
       "label": "fs",
@@ -244,7 +256,7 @@
      {
       "label": "replica-fix",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "<scratch>/freesurfer-1/D/relay85/lxfs-b",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -263,12 +275,12 @@
        "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 112.54
+      "seconds": 91.94
      },
      {
       "label": "replica",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "<scratch>/freesurfer-1/D/relay85/lxfs-b",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -287,12 +299,19 @@
        "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 137.72
+      "seconds": 98.67
      },
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
        "mris_sphere",
        "-threads",
        "4",
@@ -303,16 +322,22 @@
       ],
       "env": {
        "OMP_NUM_THREADS": "4",
-       "FS_OMP_NUM_THREADS": "4",
-       "LARMORX_UPSTREAM_DEFECTS": "fix"
+       "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 17.31
+      "seconds": 10.45
      },
      {
       "label": "clean-1",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
        "mris_sphere",
        "-threads",
        "1",
@@ -323,24 +348,23 @@
       ],
       "env": {
        "OMP_NUM_THREADS": "1",
-       "FS_OMP_NUM_THREADS": "1",
-       "LARMORX_UPSTREAM_DEFECTS": "fix"
+       "FS_OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 31.46
+      "seconds": 25.22
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "replica": "the replica: larmorx-freesurfer built from commit `2d974088cc58` (sha256 61d2644244068e24…)",
-     "clean-room": "the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+     "replica": "the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…)",
+     "clean-room": "the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
     }
    },
    {
     "entry": "freesurfer-mris-sphere/quick-ds000005-sub-01-lh",
     "description": "recon-all's quick mris_sphere call on ds000005-sub-01's lh: FreeSurfer 8.2.0 and LARMORX's ports",
-    "computed": "2026-12-24T20:27:36+00:00",
-    "larmorx_commit": "e71550a19554fe1866ea3234dda6669eba303ffc",
+    "computed": "2026-12-26T23:02:41+00:00",
+    "larmorx_commit": "0c7420ebf72fad72cc2a4ac1678ecb0a1ad1f3bc-dirty",
     "commands": [
      {
       "label": "fs",
@@ -405,7 +429,7 @@
      {
       "label": "replica-fix",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "<scratch>/freesurfer-1/D/relay85/lxfs-b",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -427,12 +451,12 @@
        "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 42.85
+      "seconds": 14.78
      },
      {
       "label": "replica",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/lxfs-b",
+       "<scratch>/freesurfer-1/D/relay85/lxfs-b",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -454,12 +478,19 @@
        "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 41.08
+      "seconds": 14.93
      },
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
        "mris_sphere",
        "-q",
        "-p",
@@ -473,16 +504,22 @@
       ],
       "env": {
        "OMP_NUM_THREADS": "4",
-       "FS_OMP_NUM_THREADS": "4",
-       "LARMORX_UPSTREAM_DEFECTS": "fix"
+       "FS_OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 3.32
+      "seconds": 1.63
      },
      {
       "label": "clean-1",
       "argv": [
-       "<scratch>/freesurfer-1/D/relay83/cr-sphere",
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
        "mris_sphere",
        "-q",
        "-p",
@@ -496,17 +533,16 @@
       ],
       "env": {
        "OMP_NUM_THREADS": "1",
-       "FS_OMP_NUM_THREADS": "1",
-       "LARMORX_UPSTREAM_DEFECTS": "fix"
+       "FS_OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 4.66
+      "seconds": 2.66
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "replica": "the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…)",
-     "clean-room": "the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+     "replica": "the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…)",
+     "clean-room": "the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
     }
    }
   ],
@@ -2655,7 +2691,7 @@
   {
    "id": "flags",
    "category": "lines",
-   "description": "26 command lines: the options without a value, and several together",
+   "description": "30 command lines: the options without a value, and several together",
    "command": "",
    "results": {
     "clean-room": {
@@ -2781,7 +2817,7 @@
   {
    "id": "exact-quick-ds005454-sub-16-classic",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -2823,7 +2859,7 @@
   {
    "id": "exact-quick-ds005454-sub-16-classic-1thread",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -2865,7 +2901,7 @@
   {
    "id": "exact-quick-ds000228-sub-pixar008-v8",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -2909,7 +2945,7 @@
   {
    "id": "exact-quick-ds000005-sub-01-classic",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -2951,7 +2987,7 @@
   {
    "id": "exact-quick-ds000005-sub-01-classic-1thread",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -2993,7 +3029,7 @@
   {
    "id": "exact-quick-ds000228-sub-pixar008-classic",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3035,7 +3071,7 @@
   {
    "id": "exact-quick-ds000228-sub-pixar008-classic-1thread",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3077,7 +3113,7 @@
   {
    "id": "exact-quick-ds005454-sub-16-v8",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3119,7 +3155,7 @@
   {
    "id": "exact-quick-ds000005-sub-01-v8",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3161,7 +3197,7 @@
   {
    "id": "exact-quick-ds004173-sub-603309-classic",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3203,7 +3239,7 @@
   {
    "id": "exact-quick-ds004173-sub-603309-classic-1thread",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3245,7 +3281,7 @@
   {
    "id": "exact-quick-ds000256-sub-CTS203-classic-t2pial",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3287,7 +3323,7 @@
   {
    "id": "exact-quick-ds004173-sub-603309-v8",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3329,7 +3365,7 @@
   {
    "id": "exact-quick-ds002422-sub-02-v8",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3371,7 +3407,7 @@
   {
    "id": "exact-quick-ds002422-sub-02-classic",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3413,7 +3449,7 @@
   {
    "id": "exact-quick-ds002422-sub-02-classic-1thread",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3456,7 +3492,7 @@
   {
    "id": "exact-quick-ds005003-sub-RS001-classic",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3498,7 +3534,7 @@
   {
    "id": "exact-quick-ds005003-sub-RS001-classic-1thread",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3540,7 +3576,7 @@
   {
    "id": "exact-quick-ds005003-sub-RS001-v8",
    "category": "recon-all",
-   "description": "recon-all's quick call on a recorded head, operation by operation",
+   "description": "recon-all's quick call on a recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3554,7 +3590,7 @@
   {
    "id": "exact-full",
    "category": "recon-all",
-   "description": "recon-all's full call on the smallest recorded head, operation by operation",
+   "description": "recon-all's full call on the smallest recorded head, with reproduce",
    "command": "",
    "results": {
     "clean-room": {
@@ -3594,7 +3630,7 @@
        "text": "1.334; 2.741"
       },
       {
-       "text": "1.310; 2.706"
+       "text": "1.293; 2.652"
       },
       {
        "text": "1.654; 3.427"
@@ -3610,7 +3646,7 @@
        "text": "0.066"
       },
       {
-       "text": "+0.007"
+       "text": "+0.058"
       },
       {
        "text": "0.101"
@@ -3626,7 +3662,7 @@
        "text": "−0.006"
       },
       {
-       "text": "+0.003"
+       "text": "−0.006"
       },
       {
        "text": "0.016"
@@ -3642,7 +3678,7 @@
        "text": "6.5"
       },
       {
-       "text": "−20.4"
+       "text": "−19.5"
       },
       {
        "text": "20.8"
@@ -3690,7 +3726,7 @@
        "text": "0.641; 1.707"
       },
       {
-       "text": "0.641; 1.808"
+       "text": "0.599; 1.610"
       },
       {
        "text": "0.780; 2.094"
@@ -3706,7 +3742,7 @@
        "text": "98.25 %; 0.9767"
       },
       {
-       "text": "98.20 %; 0.9765"
+       "text": "98.30 %; 0.9771"
       },
       {
        "text": "98.00 %; 0.9733"
@@ -3722,7 +3758,7 @@
        "text": "95.70 %"
       },
       {
-       "text": "95.69 %"
+       "text": "95.80 %"
       },
       {
        "text": "95.26 %"
@@ -3738,7 +3774,7 @@
        "text": "0.0049; 0.0027"
       },
       {
-       "text": "−0.0020; −0.0019"
+       "text": "−0.0010; −0.0013"
       },
       {
        "text": "−0.0042; −0.0046"
@@ -4102,7 +4138,7 @@
     },
     {
      "label": "Programs",
-     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
     }
    ],
    "surface": {
@@ -4825,7 +4861,7 @@
    "provenance": [
     "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
     "Inputs: fs/sphere (sha256 9bea75770618b08a…); fs-s1/sphere (sha256 d9c69d8d0dd49b8a…); fs-s2/sphere (sha256 6270b3b5ea2f33ab…); inflated (sha256 7eff39b02a7fa31d…); smoothwm (sha256 7eb152b2420f0c76…); sulc (sha256 45383b3633960ae0…)",
-    "Runs: figures cache entry `freesurfer-mris-sphere/full-ds000005-sub-01-lh`, computed 2026-12-24T20:30:42+00:00 with larmorx `e71550a19554`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
+    "Runs: figures cache entry `freesurfer-mris-sphere/full-ds000005-sub-01-lh`, computed 2026-12-26T22:58:13+00:00 with larmorx `0c7420ebf72f`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
     "FreeSurfer's other runs: kept from the specification's comparison (`oracles/inputs/fs-sphere-compare/ds000005-sub-01`), made with `validation/investigations/freesurfer-mris-sphere-compare/sphere.py`"
    ],
    "order": {
@@ -4922,7 +4958,7 @@
     },
     {
      "label": "Programs",
-     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `2d974088cc58` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
     }
    ],
    "surface": {
@@ -5130,19 +5166,19 @@
      "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
      "arrays": {
       "position": {
-       "blob": "3598173df97f45ad8208e12a.bin",
+       "blob": "918ba03e4e581bcc9d7bf4dd.bin",
        "dtype": "f4",
-       "bytes": 1617590
+       "bytes": 1617446
       },
       "area": {
-       "blob": "2139215d7209ab9cc11705e7.bin",
+       "blob": "2440c9bf8c7f3f0f13813815.bin",
        "dtype": "f4",
-       "bytes": 564540
+       "bytes": 563952
       },
       "folded": {
-       "blob": "972210d4957dfa43dee4bbdd.bin",
+       "blob": "e8439693a3da5221ba3261b3.bin",
        "dtype": "f4",
-       "bytes": 878
+       "bytes": 869
       }
      }
     },
@@ -5260,34 +5296,34 @@
       "position": {
        "identical": false,
        "voxels": 516453,
-       "differ": 516451,
-       "share": 0.9999961274307633,
-       "max_abs": 4.099834442138672,
+       "differ": 516453,
+       "share": 1.0,
+       "max_abs": 4.174116134643555,
        "at": [
-        279615
+        30567
        ],
-       "a_at": -20.694379806518555,
-       "b_at": -24.794214248657227,
-       "rms": 1.1755036315666183,
+       "a_at": 35.51411437988281,
+       "b_at": 31.339998245239258,
+       "rms": 1.1833360367959291,
        "range": 199.9993133544922,
-       "max_rel_range": 0.020499242589257546,
-       "one_minus_ncc": 0.0001295050871540272
+       "max_rel_range": 0.020870652326916102,
+       "one_minus_ncc": 0.00013265309895723864
       }
      },
      "maps": {
       "position": {
-       "blob": "81e178fc116dc25577fbf755.bin",
+       "blob": "497830c5b6ab10b3f25653b3.bin",
        "dtype": "f4",
-       "bytes": 530999,
-       "mean": 1.7568990053255173,
-       "p95": 3.2333829402923584,
-       "max": 4.4934983253479,
-       "at": 9270,
-       "scale": 3.8626813888549805
+       "bytes": 532942,
+       "mean": 1.7508811514420755,
+       "p95": 3.3198474645614624,
+       "max": 4.982224941253662,
+       "at": 10868,
+       "scale": 4.325989723205566
       }
      },
      "verdict": "open",
-     "reason": "Another sphere: 1.76 mm from FreeSurfer's on average. FreeSurfer's own five runs on this hemisphere lie 0.80 to 1.73 mm from each other. So this sphere lies just beyond FreeSurfer's own spread here. The record's rule allows it: it judges the average over twelve hemispheres, which passes, and holds a single one to twice FreeSurfer's largest distance on any (7.09 mm); the trial's table is below."
+     "reason": "Another sphere: 1.75 mm from FreeSurfer's on average. FreeSurfer's own five runs on this hemisphere lie 0.80 to 1.73 mm from each other. So this sphere lies just beyond FreeSurfer's own spread here. The record's rule allows it: it judges the average over twelve hemispheres, which passes, and holds a single one to twice FreeSurfer's largest distance on any (7.09 mm); the trial's table is below."
     },
     {
      "id": "clean-1-clean-fix",
@@ -5308,10 +5344,10 @@
        "at": [
         0
        ],
-       "a_at": 21.5048828125,
-       "b_at": 21.5048828125,
+       "a_at": 21.488292694091797,
+       "b_at": 21.488292694091797,
        "rms": 0.0,
-       "range": 199.99939727783203,
+       "range": 199.99942779541016,
        "max_rel_range": 0.0,
        "one_minus_ncc": 0.0
       }
@@ -5364,7 +5400,7 @@
        "p95": 1.9819429516792297,
        "max": 4.887918472290039,
        "at": 88022,
-       "scale": 3.8626813888549805
+       "scale": 4.325989723205566
       }
      },
      "verdict": null,
@@ -5406,7 +5442,7 @@
        "p95": 1.8558546304702759,
        "max": 11.41840934753418,
        "at": 85045,
-       "scale": 3.8626813888549805
+       "scale": 4.325989723205566
       }
      },
      "verdict": null,
@@ -5418,7 +5454,7 @@
     "shape": "own",
     "paint": "folds",
     "side": "lateral",
-    "vertex": 88484,
+    "vertex": 71081,
     "panels": [
      "in",
      "fs",
@@ -5442,17 +5478,17 @@
      "in": "dc350bc9bb9fbb72ee092231.webp",
      "fs": "dcaf7dc61b2d52866fba48a7.webp",
      "replica-fix": "dcaf7dc61b2d52866fba48a7.webp",
-     "clean-fix": "9bff215f98481ae93b0441cd.webp"
+     "clean-fix": "82d87bdf147f031122c00254.webp"
     },
     "diffs": {
-     "clean-fix-fs": "96490894d406d3d096d3ef22.webp",
-     "fs-s1-fs": "21907798e44f4eb83a32bc1d.webp",
-     "fs-s2-fs": "d266842df287bfb4dbd1e5e3.webp"
+     "clean-fix-fs": "b63561f4fa24614f6f18f622.webp",
+     "fs-s1-fs": "d35f5c4226923421afd51aa2.webp",
+     "fs-s2-fs": "b89413512eb1c05933e0de27.webp"
     },
     "ranges": {
-     "clean-fix-fs": 3.8626813888549805,
-     "fs-s1-fs": 3.8626813888549805,
-     "fs-s2-fs": 3.8626813888549805
+     "clean-fix-fs": 4.325989723205566,
+     "fs-s1-fs": 4.325989723205566,
+     "fs-s2-fs": 4.325989723205566
     },
     "caption": "The left hemisphere from its outer side; the spheres painted with the folds of the cortex, valleys dark; the maps show how far apart two spheres put each vertex."
    },
@@ -5597,19 +5633,19 @@
        "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
        "cells": [
         {
-         "v": 1,
+         "v": 2,
          "fmt": "count"
         },
         {
-         "v": 20.0478028292552,
+         "v": 20.310224465594015,
          "fmt": "sig"
         },
         {
-         "v": 0.24343781318489452,
+         "v": 0.22027622347727333,
          "fmt": "sig"
         },
         {
-         "v": 1.7568990053255173,
+         "v": 1.7508811514420755,
          "fmt": "sig"
         }
        ]
@@ -5619,15 +5655,15 @@
        "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
        "cells": [
         {
-         "v": 1,
+         "v": 2,
          "fmt": "count"
         },
         {
-         "v": 20.0478028292552,
+         "v": 20.310224465594015,
          "fmt": "sig"
         },
         {
-         "v": 0.24343781318489452,
+         "v": 0.22027622347727333,
          "fmt": "sig"
         },
         {
@@ -5643,7 +5679,7 @@
    "provenance": [
     "Data: OpenNeuro ds005003, sub-RS001, CC0-1.0",
     "Inputs: fs/sphere (sha256 ac2586ab2d41fdfd…); fs-s1/sphere (sha256 44ef958a0befcf83…); fs-s2/sphere (sha256 bf2c8fd9716e53c2…); inflated (sha256 be098ead459befa6…); smoothwm (sha256 81f7db428d573ec4…); sulc (sha256 60bc2d99c0c50fa0…)",
-    "Runs: figures cache entry `freesurfer-mris-sphere/full-ds005003-sub-RS001-lh`, computed 2026-12-25T00:06:34+00:00 with larmorx `2d974088cc58`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `2d974088cc58` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
+    "Runs: figures cache entry `freesurfer-mris-sphere/full-ds005003-sub-RS001-lh`, computed 2026-12-26T23:02:07+00:00 with larmorx `0c7420ebf72f`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
     "FreeSurfer's other runs: kept from the specification's comparison (`oracles/inputs/fs-sphere-compare/ds005003-sub-RS001`), made with `validation/investigations/freesurfer-mris-sphere-compare/sphere.py`"
    ],
    "order": {
@@ -5695,7 +5731,7 @@
     ]
    },
    "shows": {
-    "text": "The replica gives FreeSurfer's sphere, every coordinate. The clean room's lies 1.76 mm from it on average; five runs of FreeSurfer with other seeds lie 0.80 to 1.73 mm from each other. So it lies just beyond FreeSurfer's own spread here; over twelve hemispheres the average is within it ([the trial](#trial)).",
+    "text": "The replica gives FreeSurfer's sphere, every coordinate. The clean room's lies 1.75 mm from it on average; five runs of FreeSurfer with other seeds lie 0.80 to 1.73 mm from each other. So it lies just beyond FreeSurfer's own spread here; over twelve hemispheres the average is within it ([the trial](#trial)).",
     "verdicts": [
      {
       "diff": "replica-fix-fs",
@@ -5740,7 +5776,7 @@
     },
     {
      "label": "Programs",
-     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…)"
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
     }
    ],
    "surface": {
@@ -6463,7 +6499,7 @@
    "provenance": [
     "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
     "Inputs: fs/qsphere.nofix (sha256 bf4c507cb8427bd4…); fs-e1/qsphere.nofix (sha256 809fae2906288443…); fs-e2/qsphere.nofix (sha256 6be7841584c63e85…); inflated.nofix (sha256 3edced7d669c54e7…); smoothwm.nofix (sha256 c2b32d223d2eaa0c…)",
-    "Runs: figures cache entry `freesurfer-mris-sphere/quick-ds000005-sub-01-lh`, computed 2026-12-24T20:27:36+00:00 with larmorx `e71550a19554`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `e71550a19554` (sha256 61d2644244068e24…); the clean room: larmorx built from commit `0ea01b13b5bb` (sha256 698df5f522612488…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
+    "Runs: figures cache entry `freesurfer-mris-sphere/quick-ds000005-sub-01-lh`, computed 2026-12-26T23:02:41+00:00 with larmorx `0c7420ebf72f`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `0c7420ebf` (sha256 375df2868015de25…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…); every command, its environment, threads and exit status are in its `RUN_INFO.json`",
     "FreeSurfer's other runs: kept from the specification's comparison (`oracles/inputs/fs-sphere-compare/ds000005-sub-01`), made with `validation/investigations/freesurfer-mris-sphere-compare/sphere.py`"
    ],
    "order": {
