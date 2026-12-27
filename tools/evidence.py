@@ -93,8 +93,20 @@ def fmt_share(x) -> str:
     return fmt_sig(100 * x, 3) + " %"
 
 
+def edge(at: float) -> str:
+    """The class of an axis' label at its first or last end (``at`` in % of its length): on a narrow screen the
+    label stays inside the chart."""
+    return ' class="is-first"' if at < 0.5 else ' class="is-last"' if at > 99.5 else ""
+
+
+def fmt_plain(x, digits: int = 3) -> str:
+    """``fmt_sig`` for a time or a factor: a number of more digits than that is written out (1239 s,
+    105 times), never with an exponent."""
+    return f"{x:.0f}" if x is not None and abs(x) >= 10**digits - 0.5 else fmt_sig(x, digits)
+
+
 def fmt_seconds(x) -> str:
-    return fmt_sig(x, 3) + " s"
+    return fmt_plain(x, 3) + " s"
 
 
 def _shortest(x: float, max_digits: int, same) -> str:
@@ -305,6 +317,12 @@ class Evidence:
             '<span class="ev-nojs">The interactive viewer needs JavaScript; the metrics below are '
             "complete without it.</span></p>"
         )
+        if poster.get("cut"):  # the image cut through the chosen vertex, with the surfaces' lines
+            named = "; ".join(x["name"] for x in ex["cut"]["lines"] if x["shown"])
+            note = (
+                f'<figure class="ev-cut-still"><img src="{blobs}{poster["cut"]}" alt="" loading="lazy" decoding="async">'
+                f"<figcaption>The image cut through the marked vertex, coronal, axial and sagittal, {ex['cut']['fields'][0]} mm wide, with the surfaces' lines: {esc(named)}.</figcaption></figure>"
+            ) + note
         view = ex.get("view") or {}
         if view.get("kind") == "slices":
             vox = ", ".join(str(int(v) + 1) for v in view["voxel"])
@@ -858,13 +876,13 @@ class Evidence:
                 dots.append(
                     f'<span class="dot s-{esc(ser["mark"])}" style="left:{x(v):.3f}%" title="{esc(ser["label"])}: '
                     f'{fmt_seconds(v)}"><b class="visually-hidden">{esc(ser["label"])} '
-                    f'{self.num(tool, pp, fmt_sig(v))} s</b></span>'
+                    f'{self.num(tool, pp, fmt_plain(v))} s</b></span>'
                 )
             ratio = ""
             if r.get("speedup"):
                 ratio = (
                     '<span class="ev-speed-x">'
-                    + self.num(tool, ptr("speed", "rows", i, "speedup"), fmt_sig(r["speedup"], 2))
+                    + self.num(tool, ptr("speed", "rows", i, "speedup"), fmt_plain(r["speedup"], 2))
                     + "×</span>"
                 )
             rows.append(
@@ -874,7 +892,9 @@ class Evidence:
         key = "".join(
             f'<li><span class="dot s-{esc(ser["mark"])}"></span>{esc(ser["label"])}</li>' for ser in s["series"]
         )
-        ticks = "".join(f'<span style="left:{x(t):.3f}%">{esc(lbl)}</span>' for t, lbl in s["ticks"])
+        ticks = "".join(
+            f'<span{edge(x(t))} style="left:{x(t):.3f}%">{esc(lbl)}</span>' for t, lbl in s["ticks"]
+        )
         if doc.get("presentation") == PRESENTATION:  # the writing guide's title and caption
             return Markup(
                 f'<figure class="ev-chart ev-speed ev-ported"><figcaption class="ev-chart-title">{self.text(s["title"])}</figcaption>'
@@ -1068,7 +1088,7 @@ class Evidence:
             if r.get("ratio") is not None:
                 extra = (
                     '<span class="ev-speed-x">'
-                    + self.num(tool, ptr("dots", did, "rows", i, "ratio"), fmt_sig(r["ratio"], 2))
+                    + self.num(tool, ptr("dots", did, "rows", i, "ratio"), fmt_plain(r["ratio"], 2))
                     + "×</span>"
                 )
             label = f'<code>{esc(r["label"])}</code>' if r.get("code") else esc(r["label"])

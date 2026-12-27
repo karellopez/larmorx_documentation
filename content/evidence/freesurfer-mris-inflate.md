@@ -100,6 +100,8 @@ FreeSurfer goes over every vertex's neighbours, or its faces, about ten times a 
 
 {{ ev.speed('freesurfer-mris-inflate') }}
 
+{{ ev.table('freesurfer-mris-inflate', 'quiet') }}
+
 ## Corrections by default {#corrections}
 
 Both ports correct FreeSurfer's defects by default (`fix`) and say so on standard error; `--upstream-defects reproduce` gives FreeSurfer's behaviour. **None of them changes recon-all's surfaces or depths.** Some of them ([the register](repo:docs/findings/upstream-defects.md) has every one):
@@ -112,7 +114,7 @@ Both ports correct FreeSurfer's defects by default (`fix`) and say so on standar
 
 - Both ports are experimental: long random testing and more heads come in the final validation phase.
 - The clean room does not write the snapshots of `-explode` yet; it says so and stops. When its output cannot be written it still ends as FreeSurfer does (FS-1883).
-- The times are first estimates, taken on a machine busy with other work.
+- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
 
 ## History {#history}
 

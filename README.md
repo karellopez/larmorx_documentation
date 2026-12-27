@@ -56,7 +56,8 @@ static/evidence/  the interactive evidence, exported by the main repository
                   (larmorx_validation.evidence): <page>.json, summary.json, panel.json, difftest.json,
                   blobs.sha256 (the manifest); blobs/ is git-ignored (the branch evidence-blobs)
 static/js/        also evidence.js (the viewer, charts, case explorer, number check)
-                  and surface-example.js (the viewer of examples on a surface: `surface: true`)
+                  and surface-example.js (the viewer of examples on a surface: `surface: true`), with
+                  surface-cut.js (the image cut through the chosen vertex, the surfaces' lines on it: `cut: true`)
 static/css/       also evidence.css (the verdicts, the viewer, the evidence tables and charts)
 data/verdicts.yml the verdict taxonomy: one legend for the whole site
 tools/evidence.py the evidence's HTML, used by the builder
@@ -164,7 +165,7 @@ manifest (`tools/blobs.py publish-dir`: a missing, extra or altered blob stops t
 deployment) and publishes the blobs with the site. The branch is replaced at every export,
 so the images of a superseded export leave the repository; `main`'s history grows by the
 JSON only. Every export also checks the published size (`python -m larmorx_validation
-evidence sizes`): at most 500 MB in all, and 40 MB per page unless a page's budget is raised with its reason (N4's: 60 MB); the guard never removes content.
+evidence sizes`): at most 900 MB in all, 40 MB for a page that was there on 2026-12-27 and 8 MB for a newer one, unless a page's budget is raised with its reason (N4's: 75 MB); the guard never removes content.
 
 `tools/evidence.py` renders them; the build refuses an unknown verdict or a
 missing blob. Every number a page shows carries its JSON pointer (`data-ev`);

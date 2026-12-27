@@ -79,9 +79,10 @@ git, commits, usage limits and long runs.
   recognisable face; only data whose licence allows it, each credited from the test-data catalog
   under every example and at the page's end (CC-BY attribution, CC-BY-SA share-alike notice);
   templates with their notices (the MNI notice in `static/hero/LICENSE-MNI.txt` and the footer).
-- The size guard of every export: the site at most 500 MB, a page at most 40 MB unless its
-  budget is raised with a reason (`sizes.PAGE_BUDGETS`; N4 60 MB); `python -m
-  larmorx_validation evidence sizes`. The guard never removes content.
+- The size guard of every export: the site at most 900 MB, a page at most 40 MB (8 MB for one made
+  after 2026-12-27: aim at 6) unless its budget is raised with a reason (`sizes.PAGE_BUDGETS`; N4
+  75 MB); `python -m larmorx_validation evidence sizes`. The guard never removes content.
+- A page names only commits a reader can look up: `python -m larmorx_validation evidence commits`.
 - The site never shows less, or lower quality, than before (the user, 2026-10-24): nothing
   existing is removed or reduced, no existing whole volume becomes slices, crops leave out only
   exactly constant margins; every change is proven with a before/after inventory per page and

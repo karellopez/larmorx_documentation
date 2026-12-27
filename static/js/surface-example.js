@@ -10,7 +10,9 @@
  *     values, on one scale; a program with several outputs has a map for each, chosen above;
  *   - a selected vertex, marked in every panel, with its exact numbers in every file.
  *
- * What an example holds: larmorx_validation.evidence.surface. Coordinates and values are the files' own float32 numbers. WebGL2 draws one panel after the
+ * What an example holds: larmorx_validation.evidence.surface. Coordinates and values are the files' own float32 numbers,
+ * or in a compact example coordinates to 1/256 mm (larmorx_validation.evidence.surface_store: unpack). An example
+ * with a `cut` also shows the image cut through the chosen vertex (static/js/surface-cut.js). WebGL2 draws one panel after the
  * other in one hidden canvas and copies it into the panel's own (a page may hold only a few WebGL
  * contexts). Without JavaScript or WebGL2 the still pictures and the metrics remain. Vanilla
  * JavaScript, no dependencies. Apache-2.0, as the site.
@@ -83,6 +85,41 @@
     for (var j = 0; j < xyz.length; j += 3) r = Math.max(r, Math.hypot(xyz[j] - mid[0], xyz[j + 1] - mid[1], xyz[j + 2] - mid[2]));
     return { mid: mid, radius: r };
   }
+  /* A compact example's arrays (larmorx_validation.evidence.surface_store): the faces around each vertex one after
+     another, each beginning where the last one ended; coordinates less the mean of the neighbours before them; a paint in bytes. */
+  function unfan(counts, starts, c, b) {
+    var f = new Uint32Array(3 * c.length), i = 0, k = 0, last = 0;
+    for (var a = 0; a < counts.length; a++) for (var j = 0; j < counts[a]; j++, i++) {
+      f[3 * i] = a; f[3 * i + 1] = starts[i >> 3] >> (i & 7) & 1 ? a + b[k++] : last;
+      f[3 * i + 2] = last = a + c[i];
+    }
+    return f;
+  }
+  function unnear(d, f, step) {
+    var n = d.length / 3, out = new Float32Array(3 * n), q = new Int16Array(3 * n), ends = new Uint32Array(n + 1), i, k, v;
+    function sides(go) { for (i = 0; i < f.length; i += 3) for (k = 0; k < 3; k++) { var a = f[i + k], b = f[i + (k + 1) % 3]; if (a > b) go(a, b); else go(b, a); } }
+    sides(function (a) { ends[a + 1]++; });
+    for (v = 0; v < n; v++) ends[v + 1] += ends[v];
+    var u = new Uint32Array(f.length), fill = ends.slice();
+    sides(function (a, b) { u[fill[a]++] = b; });
+    for (v = 0; v < n; v++) for (k = 0; k < 3; k++) {
+      var s = 0, m = ends[v + 1] - ends[v];
+      for (i = ends[v]; i < ends[v + 1]; i++) s += q[3 * u[i] + k];
+      q[3 * v + k] = d[k * n + v] + (m ? Math.floor(s / m) : 0);
+      out[3 * v + k] = q[3 * v + k] * step;
+    }
+    return out;
+  }
+  function stretched(a, scale, inter) {
+    var out = new Float32Array(a.length);
+    for (var i = 0; i < a.length; i++) out[i] = a[i] * scale + inter;
+    return out;
+  }
+  function apart(a, b) {
+    var out = new Float32Array(a.length / 3);
+    for (var i = 0; i < out.length; i++) out[i] = Math.hypot(a[3 * i] - b[3 * i], a[3 * i + 1] - b[3 * i + 1], a[3 * i + 2] - b[3 * i + 2]);
+    return out;
+  }
   function mul(a, b) { // 3 x 3, rows
     var o = [];
     for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) o.push(a[3 * i] * b[j] + a[3 * i + 1] * b[3 + j] + a[3 * i + 2] * b[6 + j]);
@@ -114,12 +151,12 @@
     var names = { shapes: { arrays: {} }, paints: { arrays: {} }, maps: { arrays: {} } };
     this.sf.shapes.forEach(function (s) { if (!s.own) names.shapes.arrays[s.id] = s; });
     this.sf.paints.forEach(function (s) { if (!s.own) names.paints.arrays[s.id] = s; });
-    ex.diffs.forEach(function (x) { Object.keys(x.maps).forEach(function (o) { if (x.maps[o].blob) names.maps.arrays[x.id + '|' + o] = x.maps[o]; }); });
+    ex.diffs.forEach(function (x) { Object.keys(x.maps).forEach(function (o) { if (x.maps[o].blob || x.maps[o].from) names.maps.arrays[x.id + '|' + o] = x.maps[o]; }); });
     this.store = new K.Store({ panelById: Object.assign({}, ex.panelById, names) }, base);
     var def = ex['default'];
     this.s = { output: def.output, shape: def.shape, paint: def.paint, side: def.side, rot: side(def.side, this.sf.hemisphere), zoom: def.zoom || 1, vertex: def.vertex,
       panels: def.panels.slice(), diffs: def.diffs.slice(), mode: 'grid', a: def.compare.a, b: def.compare.b, blinkB: false };
-    this.arrays = {}; this.geometry = {}; this.colours = {};
+    this.arrays = {}; this.waiting = {}; this.geometry = {}; this.colours = {};
     if (!renderer()) {
       var note = section.querySelector('.ev-still');
       if (note) note.appendChild(doc.createTextNode(' This browser has no WebGL2, so the surfaces cannot be turned.'));
@@ -130,6 +167,8 @@
     this.load('mesh').then(function () { self.update(); }).catch(function (e) { self.fail(e); });
   }
   EV.SurfaceViewer = SurfaceViewer;
+  /* Whether a comparison's map has something to show (null: no such output; neither form: every value equal). */
+  function differs(m) { return !!m && !!(m.blob || m.from); }
   var P = SurfaceViewer.prototype;
 
   P.fail = function (e) {
@@ -141,6 +180,13 @@
   P.load = function (key) {
     var self = this;
     if (this.arrays[key]) return Promise.resolve(this.arrays[key]);
+    if (this.waiting[key]) return this.waiting[key];
+    var keep = function (a) { self.arrays[key] = a; delete self.waiting[key]; return a; };
+    if (key === 'mesh' && this.sf.mesh.pack === 'fan') {
+      var parts = this.sf.mesh.parts, at = ['counts', 'starts', 'c', 'b'], here = this.store.ex.panelById;
+      here.fan = { arrays: parts };
+      return this.waiting[key] = Promise.all(at.map(function (k) { return self.store.get('fan:' + k); })).then(function (p) { return keep(unfan(p[0], p[1], p[2], p[3])); });
+    }
     if (key === 'mesh') {
       this.store.ex.panelById.mesh = { arrays: { all: this.sf.mesh } };
       return this.store.get('mesh:all').then(function (d) {
@@ -149,7 +195,12 @@
         self.arrays.mesh = f; return f;
       });
     }
-    return this.store.get(key).then(function (a) { self.arrays[key] = a; return a; });
+    var spec = this.store.spec(key);
+    // the same array as another's is read once; a distance's map is computed from the two surfaces
+    if (spec.same) return this.waiting[key] = this.load(spec.same).then(keep);
+    if (spec.from) return this.waiting[key] = Promise.all(spec.from.map(function (k) { return self.load(k); })).then(function (p) { return keep(apart(p[0], p[1])); });
+    if (spec.pack === 'near') return this.waiting[key] = Promise.all([this.store.get(key), this.load('mesh')]).then(function (p) { return keep(unnear(p[0], p[1], spec.scale)); });
+    return this.waiting[key] = this.store.get(key).then(function (a) { return keep(spec.scale ? stretched(a, spec.scale, spec.inter) : a); });
   };
   P.shapeOf = function (id) { return this.sf.shapes.filter(function (s) { return s.id === id; })[0]; };
   P.paintOf = function (id) { return this.sf.paints.filter(function (s) { return s.id === id; })[0]; };
@@ -180,7 +231,7 @@
     var bar = el('div', { class: 'ev-toolbar' });
     if (ex.outputs.length > 1) bar.appendChild(K.field('Compared', K.segmented('Compared', ex.outputs.map(function (o) { return { id: o.id, label: o.name || o.label }; }), s.output, function (id) { s.output = id; self.places(); self.layout(); self.update(); })));
     bar.appendChild(K.field('Drawn on', K.segmented('Drawn on', this.sf.shapes.map(function (x) { return { id: x.id, label: x.label }; }), s.shape, function (id) { s.shape = id; self.update(); })));
-    bar.appendChild(K.field('Painted with', K.segmented('Painted with', this.sf.paints.map(function (x) { return { id: x.id, label: x.label, title: x.note || null }; }), s.paint, function (id) { s.paint = id; self.update(); })));
+    if (this.sf.paints.length > 1) bar.appendChild(K.field('Painted with', K.segmented('Painted with', this.sf.paints.map(function (x) { return { id: x.id, label: x.label, title: x.note || null }; }), s.paint, function (id) { s.paint = id; self.update(); })));
     bar.appendChild(K.field('Side', K.segmented('Side', [['lateral', 'Outer'], ['medial', 'Inner'], ['front', 'Front'], ['back', 'Back'], ['top', 'Top'], ['bottom', 'Bottom']].map(function (x) { return { id: x[0], label: x[1] }; }), s.side, function (id) { s.side = id; s.rot = side(id, self.sf.hemisphere); self.update(); })));
     var bar2 = el('div', { class: 'ev-toolbar ev-toolbar--2' });
     bar2.appendChild(K.field('Compare', K.segmented('Compare', [{ id: 'grid', label: 'Side by side' }, { id: 'blink', label: 'Blink' }], s.mode, function (id) { s.mode = id; self.layout(); self.update(); })));
@@ -238,6 +289,9 @@
     old.replaceWith(this.grid);
     if (still) still.remove();
     [this.legend, help, this.readout].forEach(function (x) { viewer.appendChild(x); });
+    var stillCut = viewer.querySelector('.ev-cut-still');
+    if (stillCut) stillCut.remove();
+    if (ex.cut && EV.SurfaceCut) { this.cut = new EV.SurfaceCut(this); viewer.appendChild(this.cut.box); }
     this.places(); this.layout();
     new MutationObserver(function () { self.colours = {}; self.update(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     window.addEventListener('resize', function () { self.update(); });
@@ -245,7 +299,7 @@
   /* The comparisons that differ in the output looked at, whose largest difference can be visited. */
   P.places = function () {
     var self = this, el = this.K.el, was = this.goSel.value;
-    var differ = this.K.shownDiffs(this.ex).filter(function (x) { return (x.maps[self.s.output] || {}).blob; });
+    var differ = this.K.shownDiffs(this.ex).filter(function (x) { return differs(x.maps[self.s.output]); });
     this.goSel.innerHTML = '';
     differ.forEach(function (x) { self.goSel.appendChild(el('option', { value: x.id, text: x.label })); });
     if (differ.some(function (x) { return x.id === was; })) this.goSel.value = was;
@@ -277,7 +331,7 @@
       var x = ex.diffById[id]; label = x.label; c.note = el('span', { class: 'ev-sub ev-range' });
       cap = [el('span', { class: 'ev-role' }, [K.pmark(x.port), x.role_label]), el('span', { class: 'ev-label', text: x.label }), c.note];
       cls = 'ev-panel ev-diff kind-' + x.kind + ' port-' + x.port;
-      if (!this.mapOf(id).blob) {
+      if (!differs(this.mapOf(id))) {
         var value = this.outputOf(s.output).kind === 'value';
         box.appendChild(el('p', { class: 'ev-identical' }, [el('b', { text: 'Bit-identical' }), el('span', { text: K.count(this.sf.vertices) + ' of ' + K.count(this.sf.vertices) + (value ? ' vertices with the same value' : ' vertices at the same place') })]));
         c.note.textContent = value ? 'every value equal' : 'every coordinate equal'; c.same = true;
@@ -387,6 +441,7 @@
     }
     jobs.forEach(function (j) { if (j.c) self.draw(j); });
     this.drawLegend(); this.drawReadout();
+    if (this.cut) this.cut.update();
     var s = this.s;
     if (s.mode === 'blink') {
       var on = this.ex.panelById[s.blinkB ? s.b : s.a];
@@ -416,7 +471,7 @@
   /* The comparisons shown share one scale. */
   P.mapRange = function () {
     var self = this, m = 0;
-    this.s.diffs.forEach(function (id) { var x = self.mapOf(id); if (x && x.blob) m = Math.max(m, x.scale); });
+    this.s.diffs.forEach(function (id) { var x = self.mapOf(id); if (differs(x)) m = Math.max(m, x.scale); });
     return m || 1;
   };
   P.colourBuffer = function (kind, id) {
@@ -478,22 +533,24 @@
     var K = this.K, el = K.el, self = this, i = this.s.vertex, ex = this.ex, rows = [], o = this.outputOf(this.s.output), unit = o.unit ? ' ' + o.unit : '';
     this.readout.innerHTML = '';
     if (i === null) return;
+    // a compact example's coordinates are kept to 1/256 mm
+    var compact = this.sf.mesh.pack === 'fan', num = function (v) { return compact ? v.toFixed(2) : K.f32(v); };
     var key = o.array || o.id, wait = [];
     ex.panels.forEach(function (p) {
       var spec = p.arrays[key];
       if (self.s.panels.indexOf(p.id) < 0 || !spec) return;
       var a = self.arrays[p.id + ':' + key];
       if (!a) { wait.push(p.id + ':' + key); return; }
-      var text = o.kind === 'value' ? K.f32(a[i]) + unit : K.f32(a[3 * i]) + ', ' + K.f32(a[3 * i + 1]) + ', ' + K.f32(a[3 * i + 2]);
+      var text = o.kind === 'value' ? K.f32(a[i]) + unit : num(a[3 * i]) + ', ' + num(a[3 * i + 1]) + ', ' + num(a[3 * i + 2]);
       rows.push(el('tr', {}, [el('th', { scope: 'row', text: p.label + (p.sub ? ', ' + p.sub : '') }), el('td', { class: 'n', text: text })]));
     });
     if (wait.length) { Promise.all(wait.map(function (k) { return self.load(k); })).then(function () { self.drawReadout(); }); return; }
     this.s.diffs.forEach(function (id) {
       var x = ex.diffById[id], m = self.mapOf(id);
       if (!m) return;
-      var a = m.blob ? self.arrays['maps:' + id + '|' + o.id] : null;
-      if (m.blob && !a) return;
-      var text = !m.blob ? '0 (equal)' : o.kind === 'value' ? (a[i] > 0 ? '+' : '') + K.f32(a[i]) + unit : K.f32(a[i]) + unit + ' apart';
+      var a = differs(m) ? self.arrays['maps:' + id + '|' + o.id] : null;
+      if (differs(m) && !a) return;
+      var text = !differs(m) ? '0 (equal)' : o.kind === 'value' ? (a[i] > 0 ? '+' : '') + K.f32(a[i]) + unit : num(a[i]) + unit + ' apart';
       rows.push(el('tr', { class: 'is-diff' }, [el('th', { scope: 'row', text: x.label }), el('td', { class: 'n', text: text })]));
     });
     this.readout.appendChild(el('p', { class: 'ev-where', text: 'Vertex ' + K.count(i) + ' of ' + K.count(this.sf.vertices) + ': ' + o.where }));
@@ -505,10 +562,11 @@
     var self = this, out = [];
     this.ex.diffs.forEach(function (x) {
       Object.keys(x.maps).forEach(function (o) {
-        var m = x.maps[o]; if (!m.blob) return;
+        var m = x.maps[o]; if (!differs(m)) return;
         out.push(self.load('maps:' + x.id + '|' + o).then(function (a) {
           var at = 0; for (var i = 1; i < a.length; i++) if (Math.abs(a[i]) > Math.abs(a[at])) at = i;
-          return { diff: x.id, output: o, ok: at === m.at && Math.abs(a[at]) === Math.fround(m.max), shown: [at, a[at]], json: [m.at, m.max] };
+          var ok = m.from ? Math.abs(a[at] - m.max) < 0.01 && Math.abs(a[m.at] - m.max) < 0.01 : at === m.at && Math.abs(a[at]) === Math.fround(m.max);
+          return { diff: x.id, output: o, ok: ok, shown: [at, a[at]], json: [m.at, m.max] };
         }));
       });
     });

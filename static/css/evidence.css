@@ -353,6 +353,8 @@ th[aria-sort="descending"] .ev-sort::after { content: " ↓"; }
   .ev-band-rows li, .ev-band-axis, .ev-speed .ev-band-axis { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; }
   .ev-band-case { grid-column: 1 / -1; padding-top: 6px; }
   .ev-band-pad { display: none; }
+  .ev-band-ticks .is-first { transform: none; }
+  .ev-band-ticks .is-last { transform: translateX(-100%); }
   .vdef { grid-template-columns: minmax(0, 1fr); }
   .ev-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .ev-facts dd + dt { margin-top: 6px; }
@@ -522,6 +524,23 @@ th[aria-sort="descending"] .ev-sort::after { content: " ↓"; }
 .ev-sf-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px 28px; align-items: start; }
 .ev-sf-bar { display: grid; grid-template-columns: auto minmax(80px, 240px) auto; align-items: center; justify-content: start; gap: 4px 10px; }
 @media (max-width: 760px) { .ev-surface .ev-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* the image cut through the chosen vertex, with the surfaces' lines (static/js/surface-cut.js) */
+.ev-cut { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.ev-cut-title { margin: 0 0 8px; font-family: var(--serif); font-size: 1.12rem; color: var(--ink); }
+.ev-cut-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 10px 0 8px; }
+.ev-cut-canvas { background: #000; cursor: crosshair; }
+.ev-cut-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.86rem; }
+.ev-cut-note { max-width: 860px; margin: 0; font-size: 0.85rem; color: var(--ink-3); }
+.ev-cut-line { display: inline-block; flex: none; width: 26px; height: 8px; border-radius: 2px; background: #000 linear-gradient(var(--cl), var(--cl)) center / 100% 2px no-repeat; }
+.ev-cut-line--original { --cl: #fffdf7; background-size: 100% 4px; }
+.ev-cut-line--input { --cl: #f2c14e; }
+.ev-cut-line--other { --cl: #5ec4b2; }
+.ev-cut-line--replica { background: #000 repeating-linear-gradient(90deg, #467dea 0 6px, transparent 6px 10px) center / 100% 3px no-repeat; }
+.ev-cut-line--clean-room { background: #000 repeating-linear-gradient(90deg, #e07014 0 6px, transparent 6px 10px) center / 100% 3px no-repeat; }
+.ev-cut-still { margin: 14px 0 6px; }
+.ev-cut-still img { width: 100%; height: auto; display: block; }
+.ev-cut-still figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--ink-3); }
+@media (max-width: 560px) { .ev-cut-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 /* a line of an input, dotted (the writing guide, section 5) */
 .ev-ported .ev-lines-svg .ln-input { stroke: var(--port-input, var(--ink-3)); stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 2; }
 .ev-ported .ev-lines-key i.ln-input::before { background: repeating-linear-gradient(90deg, var(--port-input, var(--ink-3)) 0 2px, transparent 2px 5px); }

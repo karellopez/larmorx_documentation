@@ -1,0 +1,6442 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-mris-volmask",
+ "title": "mris_volmask",
+ "provenance": {
+  "exporter": "77c22195884b4a523b1fc6f78591b9d22e5f0db9",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-mris-volmask.json",
+    "sha256": "4b6589a29665e7d4495fde309bdee1db79f530a69ee67d07b8ba6c95b4556c48",
+    "generated": "2026-12-27",
+    "larmorx_commit": "754498a462bc"
+   },
+   {
+    "path": "docs/validation/freesurfer-mris-volmask.md",
+    "sha256": "ad9e1efd88896f4766e6e270e1ccf994789434a4ff97e4610fef727ec621a0fd",
+    "generated": "2026-12-27",
+    "larmorx_commit": "754498a462bc"
+   },
+   {
+    "path": "docs/validation/freesurfer-volmask.json",
+    "sha256": "e0f8cea4a95013d2924374e70f678b77c4bf6dcc7ecaa05b63b71ba2c1d3ad21",
+    "generated": "2026-12-25",
+    "larmorx_commit": "3f5a490ed76b"
+   },
+   {
+    "path": "docs/validation/freesurfer-volmask.md",
+    "sha256": "6f65b57523c1f90aad8ffaf5e8b622dd305f62223ad300b88d996594589ce942",
+    "generated": "2026-12-25",
+    "larmorx_commit": "3f5a490ed76b"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-mris-volmask/ribbon-ds000005-sub-01-classic",
+    "description": "recon-all's mris_volmask call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-27T05:40:35+00:00",
+    "larmorx_commit": "53d684eac568354356a220fed51f65b1972c2aa2-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 181.47
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 145.7
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay86/lxfs-a2",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 5.33
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay86/lxfs-a2",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 5.26
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.57
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.94
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-01"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.27
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `754498a46` (sha256 eb2f26f1efc88408…)",
+     "clean-room": "the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-volmask/ribbon-ds005003-sub-RS001-classic",
+    "description": "recon-all's mris_volmask call on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-27T05:41:34+00:00",
+    "larmorx_commit": "53d684eac568354356a220fed51f65b1972c2aa2-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 125.84
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 123.9
+     },
+     {
+      "label": "replica-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay86/lxfs-a2",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 9.62
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay86/lxfs-a2",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 9.03
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.96
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.16
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<scratch>/freesurfer-1/D/relay85/pub/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_volmask",
+       "--aseg_name",
+       "aseg.presurf",
+       "--label_left_white",
+       "2",
+       "--label_left_ribbon",
+       "3",
+       "--label_right_white",
+       "41",
+       "--label_right_ribbon",
+       "42",
+       "--save_ribbon",
+       "--parallel",
+       "sub-RS001"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.94
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `754498a46` (sha256 eb2f26f1efc88408…)",
+     "clean-room": "the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-mris-volmask --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "replica",
+   "label": "replica against the original: FreeSurfer mris_volmask 8.2.0 (standard comparison)",
+   "short": "replica",
+   "record": "docs/validation/freesurfer-mris-volmask.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 143,
+    "verdicts": {
+     "bit-identical": 113,
+     "d13": 7,
+     "both-reject": 23
+    }
+   },
+   "agreement": [
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 23
+     }
+    },
+    {
+     "category": "options",
+     "counts": {
+      "bit-identical": 90,
+      "d13": 7,
+      "both-reject": 23
+     }
+    }
+   ],
+   "title": "Agreement, replica against the original: FreeSurfer `mris_volmask` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "replica"
+  },
+  {
+   "id": "clean-room",
+   "label": "clean room against the original: FreeSurfer mris_volmask 8.2.0 (standard comparison)",
+   "short": "clean room",
+   "record": "docs/validation/freesurfer-volmask.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 27,
+    "verdicts": {
+     "bit-identical": 27
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 6
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 19
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mris_volmask` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "options, volumes and failures",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random",
+  "recorded": "recon-all's recorded calls"
+ },
+ "cases": [
+  {
+   "id": "ds000005-sub-01-classic/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-classic-1thread/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000005-sub-01-v8/0090-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000114-sub-01-classic-base/0089-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000114-sub-01-classic-long/0076-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000114-sub-01-classic-tp1/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000114-sub-01-classic-tp2/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic-1thread/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-v8/0090-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000256-sub-CTS203-classic-t2pial/0095-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic-1thread/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-v8/0090-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic-1thread/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-v8/0090-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic-1thread/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-v8/0090-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic-1thread/0087-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-v8/0090-mris_volmask",
+   "category": "recon-all",
+   "description": "recon-all's call: the cortex and the white matter between the surfaces, voxel by voxel",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel sub-01",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "the recorded file's values and header, every byte but the command line it keeps, and the exit status, in `reproduce` and in `fix`"
+    }
+   }
+  },
+  {
+   "id": "options/recon",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/defaults",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/save-ribbon",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/save-distance",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/save-both-parallel",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/lh-only",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --lh-only --save_ribbon --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/rh-only",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --rh-only --save_ribbon --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1698"
+    }
+   }
+  },
+  {
+   "id": "options/lh-parallel",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --lh-only --parallel --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/both-only",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --lh-only --rh-only subj",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1699"
+    }
+   }
+  },
+  {
+   "id": "options/out-root",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --out_root mask --save_ribbon --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/cap1",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance 1 --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/cap-half",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance 0.5 --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/cap8",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance 8 --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/cap0",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance 0 --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1903"
+    }
+   }
+  },
+  {
+   "id": "options/cap-negative",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance -2 --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1903"
+    }
+   }
+  },
+  {
+   "id": "options/cap-text",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance x --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1903"
+    }
+   }
+  },
+  {
+   "id": "options/background",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_background 5 subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1900"
+    }
+   }
+  },
+  {
+   "id": "options/background-ribbon",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_background 5 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1900"
+    }
+   }
+  },
+  {
+   "id": "options/labels",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/labels-equal-background",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_left_white 0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/labels-ribbon-background",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_left_ribbon 0 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/labels-large",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_left_white 300 --label_right_white -1 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1902"
+    }
+   }
+  },
+  {
+   "id": "options/labels-text",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_left_white x7 --label_right_white 7x subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1902"
+    }
+   }
+  },
+  {
+   "id": "options/aseg-name",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name aseg.presurf subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/aseg-float",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name float2 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/aseg-shifted",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name shifted --save_ribbon --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/aseg-coarse",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name coarse --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/edit-aseg",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --edit_aseg subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/edit-aseg-lh",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --edit_aseg --lh-only subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/edit-aseg-rh",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --edit_aseg --rh-only subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/edit-aseg-both",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --edit_aseg --lh-only --rh-only subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1699"
+    }
+   }
+  },
+  {
+   "id": "options/edit-aseg-presurf",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --edit_aseg --aseg_name aseg.presurf --out_root x subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/crossing",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white crossw --surf_pial crossp --save_distance --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/near",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white nearw --surf_pial nearp --save_distance --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/near-first-slice",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white loww --surf_pial lowp --save_distance --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/near-parallel",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white nearw --surf_pial nearp --save_distance --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/partly-outside",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white partw --surf_pial partp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/outside",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white outw --surf_pial outp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/inside-out",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white turnw --surf_pial turnp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/other-geometry",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white otherw --surf_pial otherp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/no-geometry",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white nonew --surf_pial nonep --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/mirrored-geometry",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white mirrorw --surf_pial mirrorp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/flat-face",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white flatw --surf_pial flatp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/first-face-flat",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white flat0w --surf_pial flat0p --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1910"
+    }
+   }
+  },
+  {
+   "id": "options/not-finite",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white nanw --surf_pial nanp --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/missing-white",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white nosuch subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/missing-pial",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_pial nosuch subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/missing-aseg",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name nosuch subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-01, FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/missing-right",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white onlyleft subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/missing-right-lh-only",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white onlyleft --lh-only subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/missing-subject",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask nobody",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/sd",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --sd @DIR@ subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/sd-missing",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --sd nosuch subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/sd-empty",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --sd  subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/two-subjects",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask subj other",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/option-after",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask subj --save_ribbon",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/no-subject",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_ribbon",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1907"
+    }
+   }
+  },
+  {
+   "id": "options/noargs",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/help",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --help",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/usage",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --usage",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/help-and-more",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --help --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/version",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --version",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/all-info",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --all-info",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/version-and-more",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --version subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/unknown",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --zz subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/dashes",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask -- subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/one-dash",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask -save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1905"
+    }
+   }
+  },
+  {
+   "id": "options/last-surf_white",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_white",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-surf_pial",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --surf_pial",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-aseg_name",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --aseg_name",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-out_root",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --out_root",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-label_background",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_background",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-label_left_white",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --label_left_white",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-cap_distance",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --cap_distance",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/last-sd",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --sd",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1904"
+    }
+   }
+  },
+  {
+   "id": "options/no-subjects-dir",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask subj",
+   "results": {
+    "replica": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/long-names",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_ribbon --out_root oooooooo…(240 letters) subj",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1906"
+    }
+   }
+  },
+  {
+   "id": "options/long-names-distance",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --out_root oooooooo…(240 letters) subj",
+   "results": {
+    "replica": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-1906"
+    }
+   }
+  },
+  {
+   "id": "options/read-only",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_ribbon --save_distance subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the corrections it names: FS-01, FS-1901"
+    }
+   }
+  },
+  {
+   "id": "options/big-recon",
+   "category": "options",
+   "description": "a recorded head",
+   "command": "mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-100",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-101",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-102",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-103",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-104",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-105",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-106",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-107",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 0.7 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-108",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 0.7 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-109",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-110",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-111",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-112",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 0.7 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-113",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-114",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 0.7 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-115",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-116",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-117",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 0.7 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-118",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-119",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-120",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-121",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-122",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 5.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-123",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 0.7 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-124",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 5.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-125",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-126",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 1.5 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-127",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-128",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-129",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-130",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-131",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-132",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 5.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-133",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-134",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-135",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-136",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 5.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-137",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --save_ribbon --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-138",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "options/random-139",
+   "category": "options",
+   "description": "a small made subject",
+   "command": "mris_volmask --save_distance --cap_distance 3.0 --parallel subj",
+   "results": {
+    "replica": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same"
+    }
+   }
+  },
+  {
+   "id": "messages",
+   "category": "lines",
+   "description": "30 command lines: the command line: the help, versions, unknown options, missing names and values",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "options",
+   "category": "lines",
+   "description": "48 command lines: every option with a value",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "flags",
+   "category": "lines",
+   "description": "21 command lines: the options without a value, and several together",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "surfaces",
+   "category": "lines",
+   "description": "22 command lines: surfaces that cross themselves, lie across and outside the volume, are turned inside out, have another geometry or none",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "planes",
+   "category": "lines",
+   "description": "12 command lines: surfaces in, or a hair's breadth from, the voxels' centres",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "edit",
+   "category": "lines",
+   "description": "28 command lines: the segmentation's cortex set from the surfaces",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "random-smoke",
+   "category": "random",
+   "description": "30 command lines: 30 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "random-standard",
+   "category": "random",
+   "description": "400 command lines: 400 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000005-sub-01, every voxel, their headers and tags, in both modes"
+    }
+   },
+   "example": "ribbon-ds000005"
+  },
+  {
+   "id": "calls-ds000005-sub-01-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000005-sub-01, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000005-sub-01, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000228-sub-pixar008, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000228-sub-pixar008, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000228-sub-pixar008, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds000256-sub-CTS203, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds002422-sub-02, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds002422-sub-02, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds002422-sub-02, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds004173-sub-603309, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds004173-sub-603309, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds004173-sub-603309, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds005003-sub-RS001, every voxel, their headers and tags, in both modes"
+    }
+   },
+   "example": "ribbon-ds005003"
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds005003-sub-RS001, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds005003-sub-RS001, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds005454-sub-16, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-classic-1thread",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds005454-sub-16, every voxel, their headers and tags, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "recon-all's call on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's three volumes of ds005454-sub-16, every voxel, their headers and tags, in both modes"
+    }
+   }
+  }
+ ],
+ "cases_total": 170,
+ "tables": [
+  {
+   "id": "heads",
+   "title": "recon-all's calls on every recorded head, both ports against the original: FreeSurfer `mris_volmask` 8.2.0",
+   "columns": [
+    {
+     "label": "Head"
+    },
+    {
+     "label": "Calls",
+     "num": true
+    },
+    {
+     "label": "replica, reproduce: FreeSurfer's volumes"
+    },
+    {
+     "label": "replica, fix: FreeSurfer's volumes"
+    },
+    {
+     "label": "clean room: FreeSurfer's volumes"
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "the classic stream, the template of both sessions",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "the classic stream, a session from that template",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "the classic stream, the first of two sessions",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "the classic stream, the second of two sessions",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "not in its record yet"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000256-sub-CTS203",
+     "sub": "the classic stream, with a T2",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "the classic stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "the classic stream, FreeSurfer at 1 thread",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "FreeSurfer 8's stream",
+     "cells": [
+      {
+       "v": 1,
+       "fmt": "count"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "1 of 1"
+      },
+      {
+       "text": "every call, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "One call a run, in both streams. A call counts when the three volumes it writes hold FreeSurfer's values and header, every byte but the times and command lines the files keep, and the exit status is the same.",
+   "fold": "**23 calls in 23 runs of recon-all**: FreeSurfer's volumes, every one, from both ports; the clean room's record does not hold 4 of the runs yet."
+  },
+  {
+   "id": "quiet",
+   "title": "Seconds on a quiet machine, the clean room beside the original: FreeSurfer `mris_volmask` 8.2.0",
+   "columns": [
+    {
+     "label": "recon-all's call on ds000005"
+    },
+    {
+     "label": "FreeSurfer, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "clean room, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "8 threads",
+     "num": true
+    },
+    {
+     "label": "faster, on 4",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "Call",
+     "sub": "step 87",
+     "cells": [
+      {
+       "text": "146"
+      },
+      {
+       "text": "181"
+      },
+      {
+       "text": "0.52"
+      },
+      {
+       "text": "0.20"
+      },
+      {
+       "text": "0.15"
+      },
+      {
+       "text": "907 times"
+      }
+     ]
+    }
+   ],
+   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX). The clean room: nothing else running, the better of two runs, 2026-12-26. FreeSurfer: its own runs of recon-all on one thread and on four, which had other runs beside them, so by itself it would be somewhat faster."
+  }
+ ],
+ "examples": [
+  {
+   "id": "ribbon-ds000005",
+   "title": "recon-all's call on ds000005: from four surfaces to a volume",
+   "summary": "A voxel is white matter when its middle lies inside a white surface, and cortex when it lies between the white and the pial one. The second panel is the segmentation recon-all had before it had surfaces, in the same colours; the first difference panel is what the surfaces changed.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain, dilated by 2 voxels"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 87 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel <subject>`"
+    },
+    {
+     "label": "Volumes",
+     "text": "white matter, left 261.4 ml; cortex, left 206.6 ml; white matter, right 257.1 ml; cortex, right 206.8 ml"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_volmask took 181.5 s on 4 threads and 145.7 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `754498a46` (sha256 eb2f26f1efc88408…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
+    },
+    {
+     "label": "Grid",
+     "text": "256 × 256 × 256 voxels of 1 × 1 × 1 mm; shown: 158 × 173 × 152"
+    }
+   ],
+   "grid": {
+    "shape": [
+     158,
+     173,
+     152
+    ],
+    "spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      208
+     ],
+     [
+      0,
+      0,
+      -1,
+      217
+     ],
+     [
+      0,
+      1,
+      0,
+      24
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -80.99998
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -109.000001
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -90.000033
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     256,
+     256,
+     256
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "0338e511f3a9ed4feec09f91.bin",
+    "dtype": "u1",
+    "bytes": 45457
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "ribbon.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 42.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 42.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "brain",
+     "role": "input",
+     "label": "the image: brain.finalsurfs.mgz",
+     "sub": "the program does not read it: it is here to judge the borders by",
+     "arrays": {
+      "all": {
+       "blob": "266fa0b94b2c3f3ed41e4b4a.bin",
+       "dtype": "u1",
+       "bytes": 1121966
+      }
+     },
+     "window": [
+      0.0,
+      114.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "own",
+     "role": "input",
+     "label": "for comparison: aseg.presurf.mgz",
+     "sub": "the cortex and the white matter by the atlas and the brightness, before there were surfaces",
+     "arrays": {
+      "volume": {
+       "blob": "ecd50ec8582451b62ffe2552.bin",
+       "dtype": "u1",
+       "bytes": 129797
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mris_volmask 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "volume": {
+       "blob": "67b2cb729633340e9c8db317.bin",
+       "dtype": "u1",
+       "xor": "own:volume",
+       "zero": false,
+       "bytes": 135652
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "label": "FreeSurfer mris_volmask 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_volmask 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_volmask does not depend on them here."
+    },
+    {
+     "id": "fs-own",
+     "a": "fs",
+     "b": "own",
+     "kind": "effect",
+     "label": "FreeSurfer mris_volmask 8.2.0 − aseg.presurf.mgz",
+     "port": "original",
+     "links": [],
+     "verdict": null,
+     "role_label": "the surfaces against the segmentation: what they change",
+     "metrics": {
+      "volume": {
+       "identical": false,
+       "voxels": 16777216,
+       "differ": 194522,
+       "share": 0.011594414710998535,
+       "max_abs": 42.0,
+       "at": [
+        58,
+        148,
+        104
+       ],
+       "a_at": 42.0,
+       "b_at": 0.0,
+       "rms": 2.547993081060235,
+       "range": 42.0,
+       "max_rel_range": 1.0,
+       "one_minus_ncc": 0.071976833533491,
+       "at_display": [
+        150,
+        80,
+        69
+       ]
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 42.0,
+       "at": [
+        76,
+        125,
+        90
+       ],
+       "a": 42.0,
+       "b": 0.0,
+       "differ": 194522
+      }
+     },
+     "reason": "The two disagree at 194,522 voxels. 60,793 of them lie deep inside: all that a white surface encloses counts as white matter here, the ventricles and the grey nuclei too. The others follow the cortex.",
+     "range": {
+      "volume": 3.0
+     },
+     "range_note": "3 label numbers; what differs by more is another label too, and drawn in full"
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "coronal",
+    "voxel": [
+     17,
+     77,
+     95
+    ],
+    "panels": [
+     "brain",
+     "own",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-own",
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "own",
+     "b": "fs"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "coronal",
+    "slice": 77,
+    "aspect": 1.03947,
+    "panels": {
+     "brain": "33876c490b35a6d8cc86a326.webp",
+     "own": "d4f91e78fee03b3b80374558.webp",
+     "fs": "88f291456998a1bf01ea4896.webp",
+     "replica-fix": "88f291456998a1bf01ea4896.webp",
+     "clean-fix": "88f291456998a1bf01ea4896.webp"
+    },
+    "diffs": {
+     "fs-own": "01e7a0917a2aeaf4bd96f50c.webp"
+    },
+    "ranges": {
+     "fs-own": 3.0
+    },
+    "caption": "Coronal slice 78 of 173; the crosshair in the left cortex, where the surfaces change most of the segmentation around it."
+   },
+   "chain": null,
+   "tables": [
+    {
+     "id": "ribbon-ds000005-parts",
+     "title": "Voxels by the segmentation and by the surfaces: FreeSurfer mris_volmask 8.2.0",
+     "columns": [
+      {
+       "label": "Part"
+      },
+      {
+       "label": "in aseg.presurf.mgz",
+       "num": true
+      },
+      {
+       "label": "in ribbon.mgz",
+       "num": true
+      },
+      {
+       "label": "in both",
+       "num": true
+      },
+      {
+       "label": "of the second",
+       "num": true
+      }
+     ],
+     "rows": [
+      {
+       "head": "White matter, left",
+       "sub": "label 2",
+       "cells": [
+        {
+         "v": 204042,
+         "fmt": "count"
+        },
+        {
+         "v": 261379,
+         "fmt": "count"
+        },
+        {
+         "v": 200175,
+         "fmt": "count"
+        },
+        {
+         "text": "77 %"
+        }
+       ]
+      },
+      {
+       "head": "Cortex, left",
+       "sub": "label 3",
+       "cells": [
+        {
+         "v": 232532,
+         "fmt": "count"
+        },
+        {
+         "v": 206556,
+         "fmt": "count"
+        },
+        {
+         "v": 185727,
+         "fmt": "count"
+        },
+        {
+         "text": "90 %"
+        }
+       ]
+      },
+      {
+       "head": "White matter, right",
+       "sub": "label 41",
+       "cells": [
+        {
+         "v": 202372,
+         "fmt": "count"
+        },
+        {
+         "v": 257147,
+         "fmt": "count"
+        },
+        {
+         "v": 198908,
+         "fmt": "count"
+        },
+        {
+         "text": "77 %"
+        }
+       ]
+      },
+      {
+       "head": "Cortex, right",
+       "sub": "label 42",
+       "cells": [
+        {
+         "v": 229420,
+         "fmt": "count"
+        },
+        {
+         "v": 206832,
+         "fmt": "count"
+        },
+        {
+         "v": 185525,
+         "fmt": "count"
+        },
+        {
+         "text": "90 %"
+        }
+       ]
+      },
+      {
+       "head": "Together",
+       "sub": "",
+       "class": "is-total",
+       "cells": [
+        {
+         "v": 868366,
+         "fmt": "count"
+        },
+        {
+         "v": 931914,
+         "fmt": "count"
+        },
+        {
+         "v": 770335,
+         "fmt": "count"
+        },
+        {
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "note": "Voxels of 1 mm³, counted in the files. `aseg.presurf.mgz` is the segmentation recon-all had before there were surfaces; `ribbon.mgz` is made from the four surfaces alone."
+    }
+   ],
+   "metrics_note": "Δ is A − B in label numbers (2 and 3: left white matter and cortex; 41 and 42: right), computed over all 16,777,216 voxels of the files, not only those shown. The records' threshold for both ports: every voxel FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/ribbon.mgz (sha256 953e4eedef20cc0b…); fs/lh.ribbon.mgz (sha256 9bb9d4e987893d98…); fs/rh.ribbon.mgz (sha256 2def4526d6b80bc5…); fs-1/ribbon.mgz (sha256 e1d7107509e52813…); fs-1/lh.ribbon.mgz (sha256 6418263e4e14aea8…); fs-1/rh.ribbon.mgz (sha256 379b4c76d626dbe6…); brain.finalsurfs.mgz (sha256 6738b2c9255ba972…); aseg.presurf.mgz (sha256 f0d25021922e7960…)",
+    "Runs: figures cache entry `freesurfer-mris-volmask/ribbon-ds000005-sub-01-classic`, computed 2026-12-27T05:40:35+00:00 with larmorx `53d684eac568`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `754498a46` (sha256 eb2f26f1efc88408…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "brain",
+     "own",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs",
+     "fs-own"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ],
+     [
+      "The surfaces against the segmentation: what they change",
+      [
+       "fs-own"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "The cortex between the surfaces is 413 ml. Of the voxels the segmentation had called cortex, 58,479 lie inside a white surface (they are the brighter ones) and 31,986 beyond a pial one (the darker ones); 41,901 others are cortex by the surfaces. Both ports give FreeSurfer's three volumes, every voxel, in both modes.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "ribbon-ds005003",
+   "title": "The call on a brain with a glioma",
+   "summary": "The three slices go through the tumour, a 70 ml frontal glioma. What the program is given it turns into voxels: a fault of the surfaces is a fault of the ribbon.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds005003, sub-RS001 (CC0-1.0): an adult with a glioma; shown inside the brain, dilated by 2 voxels"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 87 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon --parallel <subject>`"
+    },
+    {
+     "label": "Volumes",
+     "text": "white matter, left 384.1 ml; cortex, left 308.6 ml; white matter, right 348.0 ml; cortex, right 284.0 ml"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_volmask took 125.8 s on 4 threads and 123.9 s on 1 thread in recon-all's own runs. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `754498a46` (sha256 eb2f26f1efc88408…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…)"
+    },
+    {
+     "label": "Grid",
+     "text": "256 × 256 × 256 voxels of 1 × 1 × 1 mm; shown: 153 × 193 × 173"
+    }
+   ],
+   "grid": {
+    "shape": [
+     153,
+     193,
+     173
+    ],
+    "spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      202
+     ],
+     [
+      0,
+      0,
+      -1,
+      206
+     ],
+     [
+      0,
+      1,
+      0,
+      31
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -73.400635
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -76.023438
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -77.023422
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     256,
+     256,
+     256
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "view": {
+    "kind": "slices",
+    "voxel": [
+     49,
+     116,
+     122
+    ],
+    "planes": {
+     "axial": {
+      "index": 122,
+      "box": [
+       7,
+       14,
+       142,
+       172
+      ],
+      "offset": 0,
+      "outside_mask": 0
+     },
+     "coronal": {
+      "index": 116,
+      "box": [
+       11,
+       29,
+       138,
+       141
+      ],
+      "offset": 24424,
+      "outside_mask": 0
+     },
+     "sagittal": {
+      "index": 49,
+      "box": [
+       3,
+       12,
+       181,
+       151
+      ],
+      "offset": 43882,
+      "outside_mask": 0
+     }
+    },
+    "per_volume": 71213
+   },
+   "mask": {
+    "blob": "3a32aee862d7d8c829540a96.bin",
+    "dtype": "u1",
+    "bytes": 1118
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "ribbon.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 42.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 42.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "brain",
+     "role": "input",
+     "label": "the image: brain.finalsurfs.mgz",
+     "sub": "the program does not read it: it is here to judge the borders by",
+     "arrays": {
+      "all": {
+       "blob": "062996710d01d51230321e28.bin",
+       "dtype": "u1",
+       "bytes": 38228
+      }
+     },
+     "window": [
+      0.0,
+      113.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "own",
+     "role": "input",
+     "label": "for comparison: aseg.presurf.mgz",
+     "sub": "the cortex and the white matter by the atlas and the brightness, before there were surfaces",
+     "arrays": {
+      "volume": {
+       "blob": "8a5c4475c98637a9bd805ae4.bin",
+       "dtype": "u1",
+       "bytes": 4494
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mris_volmask 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "volume": {
+       "blob": "24773364a545ded8794b083e.bin",
+       "dtype": "u1",
+       "bytes": 5108
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "label": "FreeSurfer mris_volmask 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "replica-fix",
+     "role": "larmorx",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · fix (the default) · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colours": {
+        "2": [
+         245,
+         245,
+         245
+        ],
+        "3": [
+         205,
+         62,
+         78
+        ],
+        "41": [
+         245,
+         245,
+         245
+        ],
+        "42": [
+         205,
+         62,
+         78
+        ]
+       },
+       "names": {
+        "2": "Left-Cerebral-White-Matter",
+        "3": "Left-Cerebral-Cortex",
+        "41": "Right-Cerebral-White-Matter",
+        "42": "Right-Cerebral-Cortex"
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       42.0
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fix-fs",
+     "a": "replica-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (fix, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_volmask 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "replica-fix-replica",
+     "a": "replica-fix",
+     "b": "replica",
+     "kind": "check",
+     "label": "replica: fix − reproduce",
+     "role_label": "the replica against itself: fix and reproduce",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `ribbon.mgz`, `lh.ribbon.mgz` and `rh.ribbon.mgz`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_volmask 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 42.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        7,
+        14,
+        122
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_volmask does not depend on them here."
+    },
+    {
+     "id": "fs-own",
+     "a": "fs",
+     "b": "own",
+     "kind": "effect",
+     "label": "FreeSurfer mris_volmask 8.2.0 − aseg.presurf.mgz",
+     "port": "original",
+     "links": [],
+     "verdict": null,
+     "role_label": "the surfaces against the segmentation: what they change",
+     "metrics": {
+      "volume": {
+       "identical": false,
+       "voxels": 16777216,
+       "differ": 386497,
+       "share": 0.02303701639175415,
+       "max_abs": 42.0,
+       "at": [
+        57,
+        97,
+        118
+       ],
+       "a_at": 0.0,
+       "b_at": 42.0,
+       "rms": 3.49653711331403,
+       "range": 42.0,
+       "max_rel_range": 1.0,
+       "one_minus_ncc": 0.09631636932122933,
+       "at_display": [
+        145,
+        87,
+        109
+       ]
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 42.0,
+       "at": [
+        98,
+        20,
+        122
+       ],
+       "a": 0.0,
+       "b": 42.0,
+       "differ": 11771,
+       "plane": "axial"
+      }
+     },
+     "reason": "The two disagree at 386,497 voxels. 83,211 of them lie deep inside: all that a white surface encloses counts as white matter here, the ventricles and the grey nuclei too. The others follow the cortex.",
+     "range": {
+      "volume": 3.0
+     },
+     "range_note": "3 label numbers; what differs by more is another label too, and drawn in full"
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "axial",
+    "voxel": [
+     49,
+     116,
+     122
+    ],
+    "panels": [
+     "brain",
+     "own",
+     "fs",
+     "replica-fix",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-own",
+     "replica-fix-fs",
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "own",
+     "b": "fs"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "axial",
+    "slice": 122,
+    "aspect": 0.79275,
+    "panels": {
+     "brain": "e207d770ca11a8865e11cfd8.webp",
+     "own": "600ba6e0f068b51ec13371a3.webp",
+     "fs": "cc577210bb5c724836ee2269.webp",
+     "replica-fix": "cc577210bb5c724836ee2269.webp",
+     "clean-fix": "cc577210bb5c724836ee2269.webp"
+    },
+    "diffs": {
+     "fs-own": "3c4fe42c15cf9c917e371415.webp"
+    },
+    "ranges": {
+     "fs-own": 3.0
+    },
+    "caption": "Axial slice 123 of 173; the crosshair in the tumour."
+   },
+   "chain": null,
+   "tables": [
+    {
+     "id": "ribbon-ds005003-parts",
+     "title": "Voxels by the segmentation and by the surfaces: FreeSurfer mris_volmask 8.2.0",
+     "columns": [
+      {
+       "label": "Part"
+      },
+      {
+       "label": "in aseg.presurf.mgz",
+       "num": true
+      },
+      {
+       "label": "in ribbon.mgz",
+       "num": true
+      },
+      {
+       "label": "in both",
+       "num": true
+      },
+      {
+       "label": "of the second",
+       "num": true
+      }
+     ],
+     "rows": [
+      {
+       "head": "White matter, left",
+       "sub": "label 2",
+       "cells": [
+        {
+         "v": 335433,
+         "fmt": "count"
+        },
+        {
+         "v": 384052,
+         "fmt": "count"
+        },
+        {
+         "v": 303372,
+         "fmt": "count"
+        },
+        {
+         "text": "79 %"
+        }
+       ]
+      },
+      {
+       "head": "Cortex, left",
+       "sub": "label 3",
+       "cells": [
+        {
+         "v": 405047,
+         "fmt": "count"
+        },
+        {
+         "v": 308574,
+         "fmt": "count"
+        },
+        {
+         "v": 272881,
+         "fmt": "count"
+        },
+        {
+         "text": "88 %"
+        }
+       ]
+      },
+      {
+       "head": "White matter, right",
+       "sub": "label 41",
+       "cells": [
+        {
+         "v": 301767,
+         "fmt": "count"
+        },
+        {
+         "v": 347996,
+         "fmt": "count"
+        },
+        {
+         "v": 276660,
+         "fmt": "count"
+        },
+        {
+         "text": "80 %"
+        }
+       ]
+      },
+      {
+       "head": "Cortex, right",
+       "sub": "label 42",
+       "cells": [
+        {
+         "v": 351289,
+         "fmt": "count"
+        },
+        {
+         "v": 283984,
+         "fmt": "count"
+        },
+        {
+         "v": 250751,
+         "fmt": "count"
+        },
+        {
+         "text": "88 %"
+        }
+       ]
+      },
+      {
+       "head": "Together",
+       "sub": "",
+       "class": "is-total",
+       "cells": [
+        {
+         "v": 1393536,
+         "fmt": "count"
+        },
+        {
+         "v": 1324606,
+         "fmt": "count"
+        },
+        {
+         "v": 1103664,
+         "fmt": "count"
+        },
+        {
+         "text": ""
+        }
+       ]
+      }
+     ],
+     "note": "Voxels of 1 mm³, counted in the files. `aseg.presurf.mgz` is the segmentation recon-all had before there were surfaces; `ribbon.mgz` is made from the four surfaces alone."
+    }
+   ],
+   "metrics_note": "Δ is A − B in label numbers (2 and 3: left white matter and cortex; 41 and 42: right), computed over all 16,777,216 voxels of the files, not only those shown. The records' threshold for both ports: every voxel FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds005003, sub-RS001, CC0-1.0",
+    "Inputs: fs/ribbon.mgz (sha256 16bf4095e54a9197…); fs/lh.ribbon.mgz (sha256 267e8dd3c4abae73…); fs/rh.ribbon.mgz (sha256 185d7c74438082e6…); fs-1/ribbon.mgz (sha256 8c5e80b098982c15…); fs-1/lh.ribbon.mgz (sha256 758cff0e398d90ee…); fs-1/rh.ribbon.mgz (sha256 6ea8019d32f0f2c3…); brain.finalsurfs.mgz (sha256 d6d50e5df892ca8e…); aseg.presurf.mgz (sha256 ffd48428fb1d7b0b…)",
+    "Runs: figures cache entry `freesurfer-mris-volmask/ribbon-ds005003-sub-RS001-classic`, computed 2026-12-27T05:41:34+00:00 with larmorx `53d684eac568`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `754498a46` (sha256 eb2f26f1efc88408…); the clean room: larmorx built from commit `ddca90a5c` (sha256 868e6e9ab7b1cf2c…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "brain",
+     "own",
+     "fs",
+     "fs-1",
+     "replica-fix",
+     "replica",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "replica-fix-fs",
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "replica-fix-replica",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs",
+     "fs-own"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fix-fs",
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The replica against itself: fix and reproduce",
+      [
+       "replica-fix-replica"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ],
+     [
+      "The surfaces against the segmentation: what they change",
+      [
+       "fs-own"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "In the tumour the surfaces cannot follow a cortex that is not to be seen; the volume shows where they ended up. Both ports give FreeSurfer's three volumes, every voxel, in both modes.",
+    "verdicts": [
+     {
+      "diff": "replica-fix-fs",
+      "port": "replica",
+      "verdict": "bit-identical"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds005003"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, both ports against the original: FreeSurfer `mris_volmask` 8.2.0",
+  "axis": [
+   0.1,
+   1000.0
+  ],
+  "ticks": [
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ],
+   [
+    100.0,
+    "100 s"
+   ],
+   [
+    1000.0,
+    "1000 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer mris_volmask 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer mris_volmask 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "replica|1",
+    "label": "replica, 1 thread",
+    "mark": "replica",
+    "port": "replica"
+   },
+   {
+    "id": "replica|4",
+    "label": "replica, 4 threads",
+    "mark": "replica-open",
+    "port": "replica"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "recon-all's call, ds000005-sub-01",
+    "input": "recon-all's call, ds000005-sub-01",
+    "seconds": {
+     "original|1": 145.7,
+     "original|4": 181.47,
+     "replica|1": 5.81,
+     "replica|4": 2.99,
+     "clean-room|1": 0.69,
+     "clean-room|4": 0.32
+    },
+    "speedup": 567.09375
+   }
+  ],
+  "note": "First estimates (loads of 28 to 47): the replica (commit 754498a46) and the clean room (commit ddca90a5c) in turns, three rounds each, beside other work; FreeSurfer's seconds are those of its own recorded runs of recon-all, on one thread and on four. FreeSurfer starts four threads with --parallel whatever OMP_NUM_THREADS says.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds005003",
+  "openneuro-ds000228",
+  "openneuro-ds000256",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005454"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}

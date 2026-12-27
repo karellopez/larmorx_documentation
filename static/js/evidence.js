@@ -682,9 +682,15 @@
   };
   /* A mask drawn over the image it was made from (a panel's overlay: the base panel and its
      window): the voxels the mask holds tinted, the mask's edge in this slice drawn in full. Some values of a
-     volume of labels may have a tint of their own (`tints`: value -> 'second' or 'third'). */
+     volume of labels may have a tint of their own (`tints`: value -> 'second' or 'third'). A segmentation with
+     `colours` (label -> red, green, blue: the program's own colour table) shows each label in its colour, no edges. */
   Viewer.prototype.overlay = function (ov, val) {
     var base = this.valueFn(this.key(ov.on)), lo = ov.window[0], k = 255 / ((ov.window[1] - ov.window[0]) || 1);
+    if (ov.colours) return this.slice(function (i, px, o) {
+      var g = clamp((base(i) - lo) * k, 0, 255), v = val(i), c = v === 0 ? null : ov.colours[v] || [255, 255, 255];
+      if (c) c = mix([g, g, g], c, 0.55); else c = [g, g, g];
+      px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255;
+    });
     var P = pal(), inside = [], tints = ov.tints || {};
     var img = this.slice(function (i, px, o) {
       var g = clamp((base(i) - lo) * k, 0, 255), v = val(i), on = v !== 0 && (tints[v] || 'mask'), c = on ? mix([g, g, g], P[on], 0.5) : [g, g, g];
@@ -837,6 +843,8 @@
     this.colorbar.appendChild(el('span', { class: 'ev-cb-bar', style: 'background:' + grad }));
     this.colorbar.appendChild(el('span', { class: 'ev-cb-r', text: '+' + sig(r) + unit }));
     this.colorbar.appendChild(el('span', { class: 'ev-cb-note', text: 'Differences, A − B, on one symmetric scale: ± ' + (shown.some(function (d) { var x = self.ex.diffById[d]; return x.range && x.range[o]; }) ? 'the size that 99.5 % of the changed voxels stay within' : 'the largest |Δ| of the shown differences inside the displayed brain') + (s.scale === 'log' ? '; log scale over six decades below it' : '') + '. Any non-zero difference is tinted; zero is the paper.' }));
+    var own = shown.map(function (d) { return self.ex.diffById[d].range_note; }).filter(Boolean)[0];
+    if (own) this.colorbar.lastChild.textContent = 'Differences, A − B, on one symmetric scale: ± ' + own + '. Any non-zero difference is tinted; zero is the paper.';
   };
 
   /* The crosshair's voxel: its coordinates and the exact value of every panel there. */
@@ -859,7 +867,8 @@
       var spec = self.store.spec(key), raw = at < 0 ? 0 : a[at];
       var val = spec.scale === undefined ? raw : raw * spec.scale + (spec.inter || 0);
       var txt = spec.dtype === 'f4' ? f32(raw) : spec.dtype === 'f8' ? f64(raw) : (spec.scale !== undefined ? count(raw) + ' × ' + f32(Math.fround(spec.scale)) + ' = ' + f64(val) : count(raw));
-      rows.push(el('tr', {}, [el('th', { scope: 'row', text: name }), el('td', { class: 'n', 'data-raw': String(raw), text: inMask ? txt : '(outside the shown brain)' })]));
+      var ov = p.overlay && p.overlay[s.output], label = ov && ov.names && ov.names[raw];
+      rows.push(el('tr', {}, [el('th', { scope: 'row', text: name }), el('td', { class: 'n', 'data-raw': String(raw), text: inMask ? txt + (label ? ' · ' + label : '') : '(outside the shown brain)' })]));
     });
     if (s.mode === 'grid') s.diffs.forEach(function (id) {
       var x = ex.diffById[id], va = self.valueFn(self.key(x.a)), vb = self.valueFn(self.key(x.b));
@@ -1226,7 +1235,7 @@
   };
 
   /* What the surface viewer shares with this one. */
-  EV.kit = { el: el, clamp: clamp, sig: sig, count: count, f32: f32, segmented: segmented, field: field, pmark: pmark, pal: pal, mix: mix, reduced: reduced,
+  EV.kit = { fetchBlob: fetchBlob, unshuffle: unshuffle, el: el, clamp: clamp, sig: sig, count: count, f32: f32, segmented: segmented, field: field, pmark: pmark, pal: pal, mix: mix, reduced: reduced,
     Store: Store, PORTS: PORTS, shownPanels: shownPanels, shownDiffs: shownDiffs, MINUS: MINUS };
 
   /* ================================================================ start */

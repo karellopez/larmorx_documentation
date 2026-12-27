@@ -94,6 +94,8 @@ The replica does every operation of FreeSurfer's, in an order that suits the pro
 
 {{ ev.speed('freesurfer-mris-sphere') }}
 
+{{ ev.table('freesurfer-mris-sphere', 'quiet') }}
+
 ## Corrections by default {#corrections}
 
 Both ports correct FreeSurfer's defects by default (`fix`) and say so on standard error; `--upstream-defects reproduce` gives FreeSurfer's behaviour. **None of them changes recon-all's spheres.** Some of them ([the register](repo:docs/findings/upstream-defects.md) has every one):
@@ -106,7 +108,7 @@ Both ports correct FreeSurfer's defects by default (`fix`) and say so on standar
 
 - Both ports are experimental: long random testing and more heads come in the final validation phase.
 - The clean room does not have `-w`, `-debug` and `-expand` yet; it says so and stops.
-- The times are first estimates, taken on a machine busy with other work.
+- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
 
 ## History {#history}
 

@@ -3,7 +3,7 @@
  "tool": "freesurfer-mri-fill",
  "title": "mri_fill",
  "provenance": {
-  "exporter": "ae8419f7219ca8dadc1b8408c2a2cd1a7f6383cc",
+  "exporter": "77c22195884b4a523b1fc6f78591b9d22e5f0db9",
   "records": [
    {
     "path": "docs/validation/freesurfer-mri-fill.json",
@@ -6361,6 +6361,66 @@
    ],
    "note": "One call a run, in both streams. A call counts when the volume it writes holds FreeSurfer's values and header, every byte but the command line the file keeps, when the log of the cuts is the same, and the exit status.",
    "fold": "**16 calls in 16 runs of recon-all**: FreeSurfer's volume, every one, from both ports; the clean room's record does not hold 3 of the runs yet."
+  },
+  {
+   "id": "quiet",
+   "title": "Seconds on a quiet machine, the clean room beside the original: FreeSurfer `mri_fill` 8.2.0",
+   "columns": [
+    {
+     "label": "recon-all's call on ds000005"
+    },
+    {
+     "label": "FreeSurfer, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "clean room, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "8 threads",
+     "num": true
+    },
+    {
+     "label": "faster, on 4",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "Call",
+     "sub": "step 24",
+     "cells": [
+      {
+       "text": "41.9"
+      },
+      {
+       "text": "35.4"
+      },
+      {
+       "text": "0.77"
+      },
+      {
+       "text": "0.54"
+      },
+      {
+       "text": "0.50"
+      },
+      {
+       "text": "66 times"
+      }
+     ]
+    }
+   ],
+   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX). The clean room: nothing else running, the better of two runs, 2026-12-26. FreeSurfer: its own runs of recon-all on one thread and on four, which had other runs beside them, so by itself it would be somewhat faster."
   }
  ],
  "examples": [

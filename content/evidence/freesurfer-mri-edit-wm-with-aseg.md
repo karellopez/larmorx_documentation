@@ -97,6 +97,8 @@ FreeSurfer asks its questions about each voxel's surroundings at every voxel, in
 
 {{ ev.speed('freesurfer-mri-edit-wm-with-aseg') }}
 
+{{ ev.table('freesurfer-mri-edit-wm-with-aseg', 'quiet') }}
+
 ## Corrections by default {#corrections}
 
 Both ports correct FreeSurfer's defects by default (`fix`) and say so on standard error; `--upstream-defects reproduce` gives FreeSurfer's behaviour. One of them reaches recon-all's calls:
@@ -113,7 +115,7 @@ The others matter for unusual calls ([the register](repo:docs/findings/upstream-
 
 - Both ports are experimental: long random testing and more heads come in the final validation phase.
 - Whether the corrected voxels move the cortex's surfaces has not been measured.
-- The times are first estimates, taken on a machine busy with other work.
+- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
 
 ## History {#history}
 

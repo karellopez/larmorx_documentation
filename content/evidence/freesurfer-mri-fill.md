@@ -87,6 +87,8 @@ FreeSurfer first makes the whole volume in Talairach space, then distances and n
 
 {{ ev.speed('freesurfer-mri-fill') }}
 
+{{ ev.table('freesurfer-mri-fill', 'quiet') }}
+
 ## Corrections by default {#corrections}
 
 Both ports correct FreeSurfer's defects by default (`fix`) and say so on standard error; `--upstream-defects reproduce` gives FreeSurfer's behaviour. None of them changes a call of recon-all with files that FreeSurfer wrote. They matter for others ([the register](repo:docs/findings/upstream-defects.md) has every one):
@@ -102,7 +104,7 @@ One value for both halves, where they overlap, makes FreeSurfer run for ever (FS
 
 - Both ports are experimental: long random testing and more heads come in the final validation phase.
 - The clean room refuses some settings on which FreeSurfer would end: a threshold of 27 or more for the holes (`-T`), and a fill value of 0 (FS-1296). No call of recon-all gives them; the replica does as FreeSurfer.
-- The times are first estimates, taken on a machine busy with other work.
+- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
 
 ## History {#history}
 

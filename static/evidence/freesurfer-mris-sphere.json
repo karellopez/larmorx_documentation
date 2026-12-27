@@ -3,31 +3,31 @@
  "tool": "freesurfer-mris-sphere",
  "title": "mris_sphere",
  "provenance": {
-  "exporter": "ae8419f7219ca8dadc1b8408c2a2cd1a7f6383cc",
+  "exporter": "77c22195884b4a523b1fc6f78591b9d22e5f0db9",
   "records": [
    {
     "path": "docs/validation/freesurfer-mris-sphere.json",
-    "sha256": "1244a1867ef4ee1e72fa4c320446310d1d08594fb2ef85af24845a9670682376",
-    "generated": "2026-12-25",
+    "sha256": "bc06e6b236d74cafe0e058a927dcc75fd97418619d62b0d66b1d322a2cd71d0c",
+    "generated": "2026-12-27",
     "larmorx_commit": "16d98d04cb92"
    },
    {
     "path": "docs/validation/freesurfer-mris-sphere.md",
-    "sha256": "65385bdc42c71d62ff1caed79417bcec048a89ad81309134f10e21993dbf33d7",
-    "generated": "2026-12-25",
+    "sha256": "9a91b01d87673798f63706e205e23cbf7e4858ff682354661f9e07f20d29cf6c",
+    "generated": "2026-12-27",
     "larmorx_commit": "16d98d04cb92"
    },
    {
     "path": "docs/validation/freesurfer-sphere.json",
-    "sha256": "2f57285ced510764c7fa93d6e00cab95ec5b99aad1a2e362d4ebbe8cb1b17dd2",
+    "sha256": "2bcab816de074151930fd7ec745515f7d2b3cbc461b2ac76112750e7d0c3de22",
     "generated": "2026-12-27",
-    "larmorx_commit": "7c94005f2bd5"
+    "larmorx_commit": "82649a7d8175"
    },
    {
     "path": "docs/validation/freesurfer-sphere.md",
-    "sha256": "20df4b0a94e94e7776715e3f9628b69967cbcc34276b37db58f3e2c982afe256",
+    "sha256": "4fb856dbca458e7894f08b964fb71fb2cc19f183128fd7533e4917c43d69dbb6",
     "generated": "2026-12-27",
-    "larmorx_commit": "7c94005f2bd5"
+    "larmorx_commit": "82649a7d8175"
    }
   ],
   "benchmarks": [],
@@ -2691,7 +2691,7 @@
   {
    "id": "flags",
    "category": "lines",
-   "description": "30 command lines: the options without a value, and several together",
+   "description": "31 command lines: the options without a value, and several together",
    "command": "",
    "results": {
     "clean-room": {
@@ -4234,6 +4234,138 @@
     }
    ],
    "note": "Averages over the vertices and over the pairs of FreeSurfer's five runs of each call on each hemisphere, along the sphere (radius 100 mm), after the best rotation. From [`band.json`](repo:validation/investigations/freesurfer-mris-sphere-compare/README.md)."
+  },
+  {
+   "id": "quiet",
+   "title": "Seconds on a quiet machine, the clean room beside the original: FreeSurfer `mris_sphere` 8.2.0",
+   "columns": [
+    {
+     "label": "recon-all's call on ds000005"
+    },
+    {
+     "label": "FreeSurfer, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "clean room, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "8 threads",
+     "num": true
+    },
+    {
+     "label": "faster, on 4",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "Quick call",
+     "sub": "step 35",
+     "cells": [
+      {
+       "text": "90.1"
+      },
+      {
+       "text": "54.5"
+      },
+      {
+       "text": "2.01"
+      },
+      {
+       "text": "0.85"
+      },
+      {
+       "text": "0.59"
+      },
+      {
+       "text": "64 times"
+      }
+     ]
+    },
+    {
+     "head": "Quick call",
+     "sub": "step 36",
+     "cells": [
+      {
+       "text": "84.4"
+      },
+      {
+       "text": "67.7"
+      },
+      {
+       "text": "1.91"
+      },
+      {
+       "text": "0.76"
+      },
+      {
+       "text": "0.53"
+      },
+      {
+       "text": "89 times"
+      }
+     ]
+    },
+    {
+     "head": "Full call",
+     "sub": "step 60",
+     "cells": [
+      {
+       "text": "655"
+      },
+      {
+       "text": "392"
+      },
+      {
+       "text": "9.63"
+      },
+      {
+       "text": "3.25"
+      },
+      {
+       "text": "2.05"
+      },
+      {
+       "text": "121 times"
+      }
+     ]
+    },
+    {
+     "head": "Full call",
+     "sub": "step 61",
+     "cells": [
+      {
+       "text": "764"
+      },
+      {
+       "text": "423"
+      },
+      {
+       "text": "10.3"
+      },
+      {
+       "text": "3.42"
+      },
+      {
+       "text": "2.08"
+      },
+      {
+       "text": "124 times"
+      }
+     ]
+    }
+   ],
+   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX). The clean room: nothing else running, the better of two runs, 2026-12-26. FreeSurfer: its own runs of recon-all on one thread and on four, which had other runs beside them, so by itself it would be somewhat faster."
   }
  ],
  "examples": [
@@ -6700,7 +6832,7 @@
   "title": "Speed, both ports against the original: FreeSurfer `mris_sphere` 8.2.0",
   "axis": [
    1.0,
-   10000.0
+   1000.0
   ],
   "ticks": [
    [
@@ -6718,10 +6850,6 @@
    [
     1000.0,
     "1000 s"
-   ],
-   [
-    10000.0,
-    "10000 s"
    ]
   ],
   "series": [
@@ -6767,30 +6895,30 @@
     "label": "the quick call, left, ds000005-sub-01",
     "input": "the quick call, left, ds000005-sub-01",
     "seconds": {
-     "original|1": 167.63,
-     "original|4": 110.3,
-     "replica|1": 49.34,
-     "replica|4": 44.75,
-     "clean-room|1": 4.36,
-     "clean-room|4": 4.37
+     "original|1": 148.21,
+     "original|4": 91.88,
+     "replica|1": 43.92,
+     "replica|4": 40.47,
+     "clean-room|1": 7.26,
+     "clean-room|4": 4.95
     },
-    "speedup": 25.24027459954233
+    "speedup": 18.56161616161616
    },
    {
     "label": "the full call, left, ds000005-sub-01",
     "input": "the full call, left, ds000005-sub-01",
     "seconds": {
-     "original|1": 1120.15,
-     "original|4": 502.43,
-     "replica|1": 131.5,
-     "replica|4": 55.42,
-     "clean-room|1": 18.15,
-     "clean-room|4": 8.12
+     "original|1": 861.92,
+     "original|4": 664.96,
+     "replica|1": 131.22,
+     "replica|4": 54.05,
+     "clean-room|1": 21.34,
+     "clean-room|4": 8.23
     },
-    "speedup": 61.875615763546804
+    "speedup": 80.79708383961118
    }
   ],
-  "note": "First estimates: other work ran beside them (loads of 32 to 46), ds000005 sub-01's recorded steps, the quick call twice and the full one once, the default (`fix`) of both ports; the clean room's program built from its own branch (0ea01b13b). The final times come from a quiet machine.",
+  "note": "First estimates beside other work (loads of 32 to 47): FreeSurfer, the replica (commit ad03b32ca) and the clean room (commit ddca90a5c) in turns on ds000005 sub-01's recorded steps, the default (`fix`) of both ports, the quick call twice and the full one once. On a quiet machine (2026-12-26, two rounds of the clean room alone) the quick call took 2.0, 0.85 and 0.60 s on 1, 4 and 8 threads and the full one 9.6, 3.3 and 2.1 s; FreeSurfer's own run of recon-all took 90 and 54 s, and 655 and 392 s, on 1 and 4.",
   "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
  },
  "presentation": "writing-guide",

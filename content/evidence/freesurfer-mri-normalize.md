@@ -104,6 +104,8 @@ The replica does FreeSurfer's work step by step, on several threads. The clean r
 
 {{ ev.speed('freesurfer-mri-normalize') }}
 
+{{ ev.table('freesurfer-mri-normalize', 'quiet') }}
+
 ## Corrections by default {#corrections}
 
 Both ports correct FreeSurfer's defects by default (`fix`) and say so on standard error; `--upstream-defects reproduce` gives FreeSurfer's behaviour. **None of them changes a voxel of recon-all's calls above.** They matter for unusual calls ([the register](repo:docs/findings/upstream-defects.md) has every one):
@@ -116,7 +118,7 @@ Both ports correct FreeSurfer's defects by default (`fix`) and say so on standar
 
 - Both ports are experimental: long random testing and the full data panel come in the final validation phase.
 - The clean room does not have `-surface` and `-interior` yet, which the T2 call needs. It says so and stops.
-- The times are first estimates, taken on a machine busy with other work.
+- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
 
 ## History {#history}
 

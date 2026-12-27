@@ -3,7 +3,7 @@
  "tool": "freesurfer-mris-inflate",
  "title": "mris_inflate",
  "provenance": {
-  "exporter": "ae8419f7219ca8dadc1b8408c2a2cd1a7f6383cc",
+  "exporter": "77c22195884b4a523b1fc6f78591b9d22e5f0db9",
   "records": [
    {
     "path": "docs/validation/freesurfer-mris-inflate.json",
@@ -19,15 +19,15 @@
    },
    {
     "path": "docs/validation/freesurfer-inflate.json",
-    "sha256": "881df86ee438de365f66e81d373e9cc39be259670dac33731143a9341dedd219",
+    "sha256": "61403061e876a90c41e0216e3c5cad444704b8265d12da33e3c629a551c72a12",
     "generated": "2026-12-27",
-    "larmorx_commit": "7c94005f2bd5"
+    "larmorx_commit": "82649a7d8175"
    },
    {
     "path": "docs/validation/freesurfer-inflate.md",
-    "sha256": "5c025e860f34c5313206fda759767f5ac285132781068156309cc81539647db8",
+    "sha256": "773fd32e5257779407acdd4fa6a44b256a6f44a3bfa80ccc0ab3fd7d3d061d85",
     "generated": "2026-12-27",
-    "larmorx_commit": "7c94005f2bd5"
+    "larmorx_commit": "82649a7d8175"
    }
   ],
   "benchmarks": [],
@@ -3261,6 +3261,138 @@
    ],
    "note": "Four calls a run: the quick one and the full one of each hemisphere. A call counts when the surface and the sulcal depth it writes hold FreeSurfer's coordinates, faces and depths, every byte but the command line the surface keeps, and the exit status is the same.",
    "fold": "**52 calls in 13 runs of recon-all**: FreeSurfer's surface, every one, from both ports."
+  },
+  {
+   "id": "quiet",
+   "title": "Seconds on a quiet machine, the clean room beside the original: FreeSurfer `mris_inflate` 8.2.0",
+   "columns": [
+    {
+     "label": "recon-all's call on ds000005"
+    },
+    {
+     "label": "FreeSurfer, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "clean room, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "8 threads",
+     "num": true
+    },
+    {
+     "label": "faster, on 4",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "First call",
+     "sub": "step 33",
+     "cells": [
+      {
+       "text": "13.8"
+      },
+      {
+       "text": "7.78"
+      },
+      {
+       "text": "0.55"
+      },
+      {
+       "text": "0.25"
+      },
+      {
+       "text": "0.20"
+      },
+      {
+       "text": "31 times"
+      }
+     ]
+    },
+    {
+     "head": "First call",
+     "sub": "step 34",
+     "cells": [
+      {
+       "text": "13.3"
+      },
+      {
+       "text": "7.75"
+      },
+      {
+       "text": "0.53"
+      },
+      {
+       "text": "0.22"
+      },
+      {
+       "text": "0.17"
+      },
+      {
+       "text": "35 times"
+      }
+     ]
+    },
+    {
+     "head": "Full call",
+     "sub": "step 54",
+     "cells": [
+      {
+       "text": "20.0"
+      },
+      {
+       "text": "17.5"
+      },
+      {
+       "text": "0.55"
+      },
+      {
+       "text": "0.23"
+      },
+      {
+       "text": "0.18"
+      },
+      {
+       "text": "76 times"
+      }
+     ]
+    },
+    {
+     "head": "Full call",
+     "sub": "step 55",
+     "cells": [
+      {
+       "text": "25.7"
+      },
+      {
+       "text": "18.1"
+      },
+      {
+       "text": "0.57"
+      },
+      {
+       "text": "0.25"
+      },
+      {
+       "text": "0.19"
+      },
+      {
+       "text": "73 times"
+      }
+     ]
+    }
+   ],
+   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX). The clean room: nothing else running, the better of two runs, 2026-12-26. FreeSurfer: its own runs of recon-all on one thread and on four, which had other runs beside them, so by itself it would be somewhat faster."
   }
  ],
  "examples": [
