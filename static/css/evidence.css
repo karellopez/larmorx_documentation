@@ -512,3 +512,50 @@ th[aria-sort="descending"] .ev-sort::after { content: " ↓"; }
 .ev-ported .ev-panels { grid-template-columns: repeat(auto-fill, minmax(min(100%, 184px), 1fr)); }
 @media (max-width: 760px) { .ev-ported .ev-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ev-difftest td small { display: block; color: var(--ink-2); font-size: 0.78rem; }
+
+/* ------------------------------------------------- examples on a surface
+ * (static/js/surface-example.js): larger panels, the paint's and the maps' colour bars one above the other. */
+.ev-surface .ev-panels { grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); }
+.ev-surface .ev-panels.ev-sf-one { grid-template-columns: minmax(0, 560px); }
+.ev-surface .ev-sf-canvas { cursor: grab; }
+.ev-surface .ev-sf-canvas:active { cursor: grabbing; }
+.ev-sf-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px 28px; align-items: start; }
+.ev-sf-bar { display: grid; grid-template-columns: auto minmax(80px, 240px) auto; align-items: center; justify-content: start; gap: 4px 10px; }
+@media (max-width: 760px) { .ev-surface .ev-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* a line of an input, dotted (the writing guide, section 5) */
+.ev-ported .ev-lines-svg .ln-input { stroke: var(--port-input, var(--ink-3)); stroke-dasharray: 1.5 3; stroke-linecap: round; stroke-width: 2; }
+.ev-ported .ev-lines-key i.ln-input::before { background: repeating-linear-gradient(90deg, var(--port-input, var(--ink-3)) 0 2px, transparent 2px 5px); }
+
+/* the comparisons with the same bytes on both sides: one line that opens to every one of them */
+.ev-same { margin: 0 0 14px; border: 1px solid var(--line); border-radius: var(--r-sm); font-size: 0.88rem; }
+.ev-same > summary { cursor: pointer; padding: 10px 14px; line-height: 1.6; color: var(--ink-2); }
+.ev-same > summary .verdict { margin: 0 6px 0 4px; }
+.ev-same > summary b { color: var(--ink); font-weight: 600; }
+.ev-same .ev-same-open { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; white-space: nowrap; }
+.ev-same[open] .ev-same-open { display: none; }
+.ev-same > .table-wrap { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.ev-same .ev-mtable thead th.cmph { min-width: 0; }
+.ev-same .ev-mtable td.same { white-space: normal; }
+
+/* the lines between a table's rows run under its row names too */
+.table-wrap .ev-ttable.ev-stack tbody th { border-top: 1px solid var(--line-soft); }
+.table-wrap .ev-ttable.ev-stack tbody tr:first-child th { border-top: 0; }
+.ev-ttable.ev-stack tr.is-total :is(th, td) { font-weight: 600; }
+/* a table on a narrow page: each row a list, every value with its column's name, so that none stands outside the box */
+@media (max-width: 760px) {
+  .ev-stack thead { display: none; }
+  .ev-stack, .ev-stack tbody, .ev-stack tr, .ev-stack :is(th, td) { display: block; width: auto !important; }
+  .ev-stack tbody tr { padding: 8px 0; border-top: 1px solid var(--line-soft); }
+  .ev-stack tbody tr:first-child { border-top: 0; }
+  .ev-stack :is(th, td) { border: 0 !important; padding: 4px 14px !important; white-space: normal !important; }
+  .ev-stack tbody tr[hidden] { display: none; }
+  .ev-stack tr.grp-head { padding: 0; }
+  .ev-stack tr.grp-head th { padding: 12px 14px 8px !important; }
+  .ev-stack td[data-l] { text-align: right !important; }
+  .ev-stack td[data-l]::before { content: attr(data-l); float: left; margin-right: 16px; text-align: left; font-family: var(--font); font-size: 0.8rem; color: var(--ink-2); }
+  .ev-stack td small { white-space: nowrap; }
+  .ev-ctable.ev-stack td.vd { text-align: left !important; }
+  .ev-ctable.ev-stack td.vd[data-l]::before { float: none; display: block; margin: 0 0 4px; }
+  .ev-ctable.ev-stack td.what { min-width: 0; }
+  .ev-stack td[data-l]::after { content: ""; display: block; clear: both; }
+}

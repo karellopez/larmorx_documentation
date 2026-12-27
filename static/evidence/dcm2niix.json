@@ -1,0 +1,7200 @@
+{
+ "schema": 1,
+ "tool": "dcm2niix",
+ "title": "dcm2niix",
+ "provenance": {
+  "exporter": "ae8419f7219ca8dadc1b8408c2a2cd1a7f6383cc",
+  "records": [
+   {
+    "path": "docs/validation/dcm2niix.json",
+    "sha256": "2d6c5307fc7512b021a05b7f9305d1a70d83ea144e91e4b76f8c4a3836bc69f2",
+    "generated": "2026-12-25",
+    "larmorx_commit": "eb6a6c30b093"
+   },
+   {
+    "path": "docs/validation/dcm2niix.md",
+    "sha256": "ad3497e670ffb55937d79e53df7cfe354d38311adcd4962956693a0f5a851304",
+    "generated": "2026-12-25",
+    "larmorx_commit": "eb6a6c30b093"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "dcm2niix/mosaic",
+    "description": "a phantom's EPI mosaic (dcm_qa): dcm2niix v1.0.20241211 and larmorx in both modes",
+    "computed": "2026-12-25T00:01:37+00:00",
+    "larmorx_commit": "6006ccf6d802f5f82272b1594acfc851e0a811ac",
+    "commands": [
+     {
+      "label": "original",
+      "argv": [
+       "<workspace>/oracles/dcm2niix-1.0.20241211-codecs/bin/dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/mosaic/original",
+       "<workspace>/oracles/inputs/dcm2niix/qa/dcm_qa/In/TotalReadoutTime/PF_PAT_POS_PFOV_PEres_INTERP_test2/NOPF_NOPAT_NOPOS_PERES100_ES0P59_BW2222_AP_0008"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/mosaic/original"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "fix",
+      "argv": [
+       "<workspace>/.venv/bin/python",
+       "-m",
+       "larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/mosaic/fix",
+       "<workspace>/oracles/inputs/dcm2niix/qa/dcm_qa/In/TotalReadoutTime/PF_PAT_POS_PFOV_PEres_INTERP_test2/NOPF_NOPAT_NOPOS_PERES100_ES0P59_BW2222_AP_0008"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/mosaic/fix"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     },
+     {
+      "label": "reproduce",
+      "argv": [
+       "<workspace>/.venv/bin/python",
+       "-m",
+       "larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/mosaic/reproduce",
+       "<workspace>/oracles/inputs/dcm2niix/qa/dcm_qa/In/TotalReadoutTime/PF_PAT_POS_PFOV_PEres_INTERP_test2/NOPF_NOPAT_NOPOS_PERES100_ES0P59_BW2222_AP_0008"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/mosaic/reproduce"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     }
+    ],
+    "versions": {
+     "dcm2niix": "dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS)"
+    }
+   },
+   {
+    "entry": "dcm2niix/tilted-ct",
+    "description": "a CT phantom under a tilted gantry (dcm_qa_ct): dcm2niix v1.0.20241211 and larmorx in both modes",
+    "computed": "2026-12-25T00:01:38+00:00",
+    "larmorx_commit": "6006ccf6d802f5f82272b1594acfc851e0a811ac",
+    "commands": [
+     {
+      "label": "original",
+      "argv": [
+       "<workspace>/oracles/dcm2niix-1.0.20241211-codecs/bin/dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/tilted-ct/original",
+       "<workspace>/oracles/inputs/dcm2niix/qa/dcm_qa_ct/In/Philips/S21610/S3010"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/tilted-ct/original"
+      },
+      "exit": 0,
+      "seconds": 0.23
+     },
+     {
+      "label": "fix",
+      "argv": [
+       "<workspace>/.venv/bin/python",
+       "-m",
+       "larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/tilted-ct/fix",
+       "<workspace>/oracles/inputs/dcm2niix/qa/dcm_qa_ct/In/Philips/S21610/S3010"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/tilted-ct/fix"
+      },
+      "exit": 0,
+      "seconds": 0.18
+     },
+     {
+      "label": "reproduce",
+      "argv": [
+       "<workspace>/.venv/bin/python",
+       "-m",
+       "larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/tilted-ct/reproduce",
+       "<workspace>/oracles/inputs/dcm2niix/qa/dcm_qa_ct/In/Philips/S21610/S3010"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/tilted-ct/reproduce"
+      },
+      "exit": 0,
+      "seconds": 0.18
+     }
+    ],
+    "versions": {
+     "dcm2niix": "dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS)"
+    }
+   },
+   {
+    "entry": "dcm2niix/par-coronal",
+    "description": "a made PAR/REC phantom, coronal slices called transverse: dcm2niix v1.0.20241211 and larmorx in both modes",
+    "computed": "2026-12-25T00:01:44+00:00",
+    "larmorx_commit": "6006ccf6d802f5f82272b1594acfc851e0a811ac",
+    "commands": [
+     {
+      "label": "original",
+      "argv": [
+       "<workspace>/oracles/dcm2niix-1.0.20241211-codecs/bin/dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/original",
+       "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/in"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/original"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "fix",
+      "argv": [
+       "<workspace>/.venv/bin/python",
+       "-m",
+       "larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/fix",
+       "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/in"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/fix"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     },
+     {
+      "label": "reproduce",
+      "argv": [
+       "<workspace>/.venv/bin/python",
+       "-m",
+       "larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "dcm2niix",
+       "-b",
+       "y",
+       "-z",
+       "n",
+       "-f",
+       "image",
+       "-o",
+       "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/reproduce",
+       "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/in"
+      ],
+      "env": {
+       "HOME": "<workspace>/oracles/figures-cache/dcm2niix/par-coronal/reproduce"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     }
+    ],
+    "versions": {
+     "dcm2niix": "dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence dcm2niix --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "port",
+   "label": "replica against the original: dcm2niix v1.0.20241211 (standard comparison)",
+   "short": "replica",
+   "record": "docs/validation/dcm2niix.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 139,
+    "verdicts": {
+     "bit-identical": 139
+    }
+   },
+   "agreement": [
+    {
+     "category": "public",
+     "counts": {
+      "bit-identical": 56
+     }
+    },
+    {
+     "category": "made",
+     "counts": {
+      "bit-identical": 20
+     }
+    },
+    {
+     "category": "samples",
+     "counts": {
+      "bit-identical": 1
+     }
+    },
+    {
+     "category": "foreign",
+     "counts": {
+      "bit-identical": 14
+     }
+    },
+    {
+     "category": "codecs",
+     "counts": {
+      "bit-identical": 5
+     }
+    },
+    {
+     "category": "command",
+     "counts": {
+      "bit-identical": 22
+     }
+    },
+    {
+     "category": "function",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "difftest",
+     "counts": {
+      "bit-identical": 19
+     }
+    }
+   ],
+   "title": "Agreement, replica against the original: `dcm2niix` v1.0.20241211",
+   "comparison": "standard comparison",
+   "port": "replica"
+  }
+ ],
+ "cases": [
+  {
+   "id": "public-dcm_qa",
+   "category": "public",
+   "description": "the public set dcm_qa, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs, 820 files: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_12bit",
+   "category": "public",
+   "description": "the public set dcm_qa_12bit, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 54 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_agfa",
+   "category": "public",
+   "description": "the public set dcm_qa_agfa, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 30 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_asl",
+   "category": "public",
+   "description": "the public set dcm_qa_asl, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 190 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_canon",
+   "category": "public",
+   "description": "the public set dcm_qa_canon, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 286 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_canon_61",
+   "category": "public",
+   "description": "the public set dcm_qa_canon_61, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_canon_enh",
+   "category": "public",
+   "description": "the public set dcm_qa_canon_enh, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 286 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_cs_dl",
+   "category": "public",
+   "description": "the public set dcm_qa_cs_dl, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_ct",
+   "category": "public",
+   "description": "the public set dcm_qa_ct, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "16 runs, 836 files: every file and every line the program's; counted apart: 5 whose answer hangs on memory it never set. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_decubitus",
+   "category": "public",
+   "description": "the public set dcm_qa_decubitus, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 144 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_decubitus_ge",
+   "category": "public",
+   "description": "the public set dcm_qa_decubitus_ge, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_deident",
+   "category": "public",
+   "description": "the public set dcm_qa_deident, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "16 runs, 20 files: every file and every line the program's; counted apart: 2 whose answer hangs on memory it never set. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_dixon",
+   "category": "public",
+   "description": "the public set dcm_qa_dixon, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_dti",
+   "category": "public",
+   "description": "the public set dcm_qa_dti, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 130 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_enh",
+   "category": "public",
+   "description": "the public set dcm_qa_enh, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 152 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_enh_compressed",
+   "category": "public",
+   "description": "the public set dcm_qa_enh_compressed, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs: every file and every line the program's; counted apart: 10 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_ep3d",
+   "category": "public",
+   "description": "the public set dcm_qa_ep3d, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 182 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_fmap",
+   "category": "public",
+   "description": "the public set dcm_qa_fmap, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 232 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_frag",
+   "category": "public",
+   "description": "the public set dcm_qa_frag, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_ge",
+   "category": "public",
+   "description": "the public set dcm_qa_ge, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 472 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_jpg",
+   "category": "public",
+   "description": "the public set dcm_qa_jpg, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 30 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_me",
+   "category": "public",
+   "description": "the public set dcm_qa_me, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 82 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_mosaic",
+   "category": "public",
+   "description": "the public set dcm_qa_mosaic, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 144 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_mprage",
+   "category": "public",
+   "description": "the public set dcm_qa_mprage, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_mrs",
+   "category": "public",
+   "description": "the public set dcm_qa_mrs, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_nih",
+   "category": "public",
+   "description": "the public set dcm_qa_nih, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 126 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_noRF",
+   "category": "public",
+   "description": "the public set dcm_qa_noRF, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 54 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_parametermap",
+   "category": "public",
+   "description": "the public set dcm_qa_parametermap, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "16 runs, 132 files: every file and every line the program's; counted apart: 1 whose answer hangs on memory it never set. By default 1 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_pdt2",
+   "category": "public",
+   "description": "the public set dcm_qa_pdt2, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 32 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips",
+   "category": "public",
+   "description": "the public set dcm_qa_philips, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 126 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_asl",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_asl, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 108 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_asl_enh",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_asl_enh, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_dwi",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_dwi, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_enh",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_enh, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_physio",
+   "category": "public",
+   "description": "the public set dcm_qa_physio, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 128 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_polar",
+   "category": "public",
+   "description": "the public set dcm_qa_polar, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 108 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_rgb",
+   "category": "public",
+   "description": "the public set dcm_qa_rgb, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 214 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_sag",
+   "category": "public",
+   "description": "the public set dcm_qa_sag, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 220 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_seg",
+   "category": "public",
+   "description": "the public set dcm_qa_seg, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 256 files: every file and every line the program's. By default 1 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_spec",
+   "category": "public",
+   "description": "the public set dcm_qa_spec, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_stc",
+   "category": "public",
+   "description": "the public set dcm_qa_stc, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "16 runs, 324 files: every file and every line the program's; counted apart: 2 whose answer hangs on memory it never set. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_table",
+   "category": "public",
+   "description": "the public set dcm_qa_table, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 520 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_toshiba",
+   "category": "public",
+   "description": "the public set dcm_qa_toshiba, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 130 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_trt",
+   "category": "public",
+   "description": "the public set dcm_qa_trt, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 234 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_ts",
+   "category": "public",
+   "description": "the public set dcm_qa_ts, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 162 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_uih",
+   "category": "public",
+   "description": "the public set dcm_qa_uih, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 132 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_xa30",
+   "category": "public",
+   "description": "the public set dcm_qa_xa30, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 366 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_xa30i",
+   "category": "public",
+   "description": "the public set dcm_qa_xa30i, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "16 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_xa60",
+   "category": "public",
+   "description": "the public set dcm_qa_xa60, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 368 files: every file and every line the program's. By default 4 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_canon_61-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_canon_61, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 506 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_decubitus_ge-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_decubitus_ge, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 160 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_dixon-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_dixon, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 310 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_asl_enh-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_asl_enh, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 234 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_dwi-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_dwi, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 46 files: every file and every line the program's. By default 2 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_philips_enh-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_philips_enh, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 346 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "public-dcm_qa_xa30i-unpacked",
+   "category": "public",
+   "description": "the public set dcm_qa_xa30i, unpacked, 5 sets of options, both modes, and lx.dcm2niix",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "16 runs, 452 files: every file and every line the program's. By default 5 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "samples-nibabel",
+   "category": "samples",
+   "description": "nibabel's 32 PAR files, three sets of options, both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "9/9",
+     "reason": "192 runs, 578 files: every file and every line the program's. By default 56 of the runs are corrected, each named; 1,841 of 1,841 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "made-1",
+   "category": "made",
+   "description": "25 folders of made series (seed 1), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "50 runs, 200 files: every file and every line the program's; counted apart: 2 where the program crashes. By default 19 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-2",
+   "category": "made",
+   "description": "25 folders of made series (seed 2), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "50 runs, 220 files: every file and every line the program's; counted apart: 2 where the program crashes. By default 19 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "command-1",
+   "category": "command",
+   "description": "50 calls with random arguments (seed 1)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "50 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-2",
+   "category": "command",
+   "description": "50 calls with random arguments (seed 2)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "50 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "foreign-1",
+   "category": "foreign",
+   "description": "30 folders of made PAR/REC and ECAT 7 files (seed 1), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "60 runs, 124 files: every file and every line the program's. By default 16 of the runs are corrected, each named; 319 of 319 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-2",
+   "category": "foreign",
+   "description": "30 folders of made PAR/REC and ECAT 7 files (seed 2), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "60 runs, 116 files: every file and every line the program's; counted apart: 6 where the program crashes. By default 9 of the runs are corrected, each named; 54 of 54 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "codecs-1",
+   "category": "codecs",
+   "description": "30 made series in JPEG 2000 and JPEG-LS (seed 1), their voxels known",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "30 runs, 46 files: every file and every line the program's; counted apart: 1 where the program crashes and 4 whose answer hangs on memory it never set; every image holds the voxels it was made of"
+    }
+   }
+  },
+  {
+   "id": "function-smoke",
+   "category": "function",
+   "description": "lx.dcm2niix on 5 folders of made series, three sets of options, both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "30 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "made-101",
+   "category": "made",
+   "description": "100 folders of made series (seed 101), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 734 files: every file and every line the program's; counted apart: 8 where the program crashes and 2 whose answer hangs on memory it never set. By default 70 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-102",
+   "category": "made",
+   "description": "100 folders of made series (seed 102), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 739 files: every file and every line the program's; counted apart: 12 where the program crashes and 3 whose answer hangs on memory it never set. By default 68 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-103",
+   "category": "made",
+   "description": "100 folders of made series (seed 103), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "200 runs, 781 files: every file and every line the program's; counted apart: 8 where the program crashes. By default 64 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-104",
+   "category": "made",
+   "description": "100 folders of made series (seed 104), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 791 files: every file and every line the program's; counted apart: 6 where the program crashes and 1 whose answer hangs on memory it never set. By default 72 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-105",
+   "category": "made",
+   "description": "100 folders of made series (seed 105), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 892 files: every file and every line the program's; counted apart: 14 where the program crashes and 1 whose answer hangs on memory it never set. By default 67 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-106",
+   "category": "made",
+   "description": "100 folders of made series (seed 106), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "200 runs, 648 files: every file and every line the program's; counted apart: 4 where the program crashes. By default 70 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-107",
+   "category": "made",
+   "description": "100 folders of made series (seed 107), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 751 files: every file and every line the program's; counted apart: 7 where the program crashes and 2 whose answer hangs on memory it never set. By default 71 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-108",
+   "category": "made",
+   "description": "100 folders of made series (seed 108), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 909 files: every file and every line the program's; counted apart: 6 where the program crashes and 5 whose answer hangs on memory it never set. By default 71 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-109",
+   "category": "made",
+   "description": "100 folders of made series (seed 109), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 863 files: every file and every line the program's; counted apart: 10 where the program crashes and 3 whose answer hangs on memory it never set. By default 71 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-110",
+   "category": "made",
+   "description": "100 folders of made series (seed 110), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 739 files: every file and every line the program's; counted apart: 10 where the program crashes and 2 whose answer hangs on memory it never set. By default 71 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-111",
+   "category": "made",
+   "description": "100 folders of made series (seed 111), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 841 files: every file and every line the program's; counted apart: 4 where the program crashes and 1 whose answer hangs on memory it never set. By default 76 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-112",
+   "category": "made",
+   "description": "100 folders of made series (seed 112), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "200 runs, 712 files: every file and every line the program's; counted apart: 16 where the program crashes. By default 71 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-113",
+   "category": "made",
+   "description": "100 folders of made series (seed 113), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 720 files: every file and every line the program's; counted apart: 11 where the program crashes and 1 whose answer hangs on memory it never set. By default 68 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-114",
+   "category": "made",
+   "description": "100 folders of made series (seed 114), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 819 files: every file and every line the program's; counted apart: 4 where the program crashes and 5 whose answer hangs on memory it never set. By default 77 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-115",
+   "category": "made",
+   "description": "100 folders of made series (seed 115), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 646 files: every file and every line the program's; counted apart: 12 where the program crashes and 3 whose answer hangs on memory it never set. By default 64 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-116",
+   "category": "made",
+   "description": "100 folders of made series (seed 116), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 749 files: every file and every line the program's; counted apart: 8 where the program crashes and 4 whose answer hangs on memory it never set. By default 67 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-117",
+   "category": "made",
+   "description": "100 folders of made series (seed 117), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "200 runs, 895 files: every file and every line the program's; counted apart: 8 where the program crashes. By default 77 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "made-118",
+   "category": "made",
+   "description": "100 folders of made series (seed 118), both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "200 runs, 806 files: every file and every line the program's; counted apart: 10 where the program crashes and 1 whose answer hangs on memory it never set. By default 69 of the runs are corrected, each named"
+    }
+   }
+  },
+  {
+   "id": "command-101",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 101)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "214 calls: every line, file and exit status the program's; counted apart: 36 whose answer hangs on memory it never set"
+    }
+   }
+  },
+  {
+   "id": "command-102",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 102)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "249 calls: every line, file and exit status the program's; counted apart: 1 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-103",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 103)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "225 calls: every line, file and exit status the program's; counted apart: 25 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-104",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 104)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "248 calls: every line, file and exit status the program's; counted apart: 1 where the program crashes and 1 whose answer hangs on memory it never set"
+    }
+   }
+  },
+  {
+   "id": "command-105",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 105)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-106",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 106)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "205 calls: every line, file and exit status the program's; counted apart: 45 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-107",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 107)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-108",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 108)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "248 calls: every line, file and exit status the program's; counted apart: 2 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-109",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 109)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-110",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 110)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "231 calls: every line, file and exit status the program's; counted apart: 19 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-111",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 111)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "222 calls: every line, file and exit status the program's; counted apart: 1 where the program crashes and 27 whose answer hangs on memory it never set"
+    }
+   }
+  },
+  {
+   "id": "command-112",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 112)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "249 calls: every line, file and exit status the program's; counted apart: 1 whose answer hangs on memory it never set"
+    }
+   }
+  },
+  {
+   "id": "command-113",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 113)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-114",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 114)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "225 calls: every line, file and exit status the program's; counted apart: 25 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-115",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 115)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-116",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 116)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "249 calls: every line, file and exit status the program's; counted apart: 1 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "command-117",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 117)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-118",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 118)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "249 calls: every line, file and exit status the program's; counted apart: 1 whose answer hangs on memory it never set"
+    }
+   }
+  },
+  {
+   "id": "command-119",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 119)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "250 calls: every line, file and exit status the program's"
+    }
+   }
+  },
+  {
+   "id": "command-120",
+   "category": "command",
+   "description": "250 calls with random arguments (seed 120)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "219 calls: every line, file and exit status the program's; counted apart: 31 where the program crashes"
+    }
+   }
+  },
+  {
+   "id": "foreign-101",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 101), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 643 files: every file and every line the program's; counted apart: 10 where the program crashes. By default 47 of the runs are corrected, each named; 1,115 of 1,115 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-102",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 102), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "13/13",
+     "reason": "240 runs, 545 files: every file and every line the program's; counted apart: 11 where the program crashes and 2 whose answer hangs on memory it never set. By default 47 of the runs are corrected, each named; 550 of 550 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-103",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 103), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 762 files: every file and every line the program's; counted apart: 15 where the program crashes. By default 51 of the runs are corrected, each named; 856 of 856 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-104",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 104), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "13/13",
+     "reason": "240 runs, 962 files: every file and every line the program's; counted apart: 12 where the program crashes and 1 whose answer hangs on memory it never set. By default 62 of the runs are corrected, each named; 1,539 of 1,539 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-105",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 105), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 686 files: every file and every line the program's; counted apart: 18 where the program crashes. By default 54 of the runs are corrected, each named; 578 of 578 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-106",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 106), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 679 files: every file and every line the program's; counted apart: 26 where the program crashes. By default 45 of the runs are corrected, each named; 1,122 of 1,122 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-107",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 107), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 1,008 files: every file and every line the program's; counted apart: 14 where the program crashes. By default 56 of the runs are corrected, each named; 886 of 886 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-108",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 108), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 553 files: every file and every line the program's; counted apart: 14 where the program crashes. By default 46 of the runs are corrected, each named; 1,075 of 1,075 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-109",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 109), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 592 files: every file and every line the program's; counted apart: 12 where the program crashes. By default 55 of the runs are corrected, each named; 586 of 586 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-110",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 110), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "13/13",
+     "reason": "240 runs, 577 files: every file and every line the program's; counted apart: 14 where the program crashes and 1 whose answer hangs on memory it never set. By default 55 of the runs are corrected, each named; 1,494 of 1,494 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-111",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 111), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "13/13",
+     "reason": "240 runs, 700 files: every file and every line the program's; counted apart: 16 where the program crashes and 1 whose answer hangs on memory it never set. By default 54 of the runs are corrected, each named; 721 of 721 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "foreign-112",
+   "category": "foreign",
+   "description": "120 folders of made PAR/REC and ECAT 7 files (seed 112), both modes, every slice's place",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "12/12",
+     "reason": "240 runs, 587 files: every file and every line the program's; counted apart: 8 where the program crashes. By default 53 of the runs are corrected, each named; 926 of 926 slices lie where their file says"
+    }
+   }
+  },
+  {
+   "id": "codecs-101",
+   "category": "codecs",
+   "description": "150 made series in JPEG 2000 and JPEG-LS (seed 101), their voxels known",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "150 runs, 262 files: every file and every line the program's; counted apart: 20 whose answer hangs on memory it never set; every image holds the voxels it was made of"
+    }
+   }
+  },
+  {
+   "id": "codecs-102",
+   "category": "codecs",
+   "description": "150 made series in JPEG 2000 and JPEG-LS (seed 102), their voxels known",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "150 runs, 254 files: every file and every line the program's; counted apart: 16 whose answer hangs on memory it never set; every image holds the voxels it was made of"
+    }
+   }
+  },
+  {
+   "id": "codecs-103",
+   "category": "codecs",
+   "description": "150 made series in JPEG 2000 and JPEG-LS (seed 103), their voxels known",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "5/5",
+     "reason": "150 runs, 238 files: every file and every line the program's; counted apart: 13 whose answer hangs on memory it never set; every image holds the voxels it was made of"
+    }
+   }
+  },
+  {
+   "id": "codecs-104",
+   "category": "codecs",
+   "description": "150 made series in JPEG 2000 and JPEG-LS (seed 104), their voxels known",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "150 runs, 254 files: every file and every line the program's; counted apart: 2 where the program crashes and 19 whose answer hangs on memory it never set; every image holds the voxels it was made of"
+    }
+   }
+  },
+  {
+   "id": "function-standard",
+   "category": "function",
+   "description": "lx.dcm2niix on 20 folders of made series, three sets of options, both modes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "120 runs: every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/b-values-beyond-counting",
+   "category": "difftest",
+   "description": "damaged b-values of 1e23: one more is the same number, so no volume counts as measured and none is moved",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/empty-pixel-spacing",
+   "category": "difftest",
+   "description": "an empty pixel spacing is not told, noted (DCM-03)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/empty-slice-orientation",
+   "category": "difftest",
+   "description": "an empty orientation of Philips' slices is not told, noted (DCM-03)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/line-of-the-top-as-a-slice-old",
+   "category": "difftest",
+   "description": "the same in a version 3 file, whose image the replica saves by default",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/line-of-the-top-as-a-slice",
+   "category": "difftest",
+   "description": "a line of a PAR file's top that has lost its point is a slice, put by the counts read by then, noted (DCM-113)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/list-of-frames-far-behind",
+   "category": "difftest",
+   "description": "a damaged ECAT file whose next list of frames lies 4 GiB behind its place: 32 bits find it all the same, noted (DCM-129)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/no-times-but-an-order",
+   "category": "difftest",
+   "description": "slice times that are all 0: the protocol's order gives them, noted (DCM-77)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/par-by-name-dcm-in-pattern",
+   "category": "difftest",
+   "description": "a PAR file given by its name keeps the .dcm of the images' pattern",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/rows-below-zero",
+   "category": "difftest",
+   "description": "a damaged file of -248 rows: its values are not stretched",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/sampling-alone",
+   "category": "difftest",
+   "description": "a percent sampling without a percent phase field of view, noted (DCM-04)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/scales-of-another-file",
+   "category": "difftest",
+   "description": "the scales of the folder's last file, a multi-frame one, are not a series' own: noted (DCM-45)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/slice-times-in-seconds",
+   "category": "difftest",
+   "description": "slice times of 5 s with a repetition time of 2.5 s: the program compares seconds with milliseconds, noted (DCM-78)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/slices-far-away",
+   "category": "difftest",
+   "description": "a damaged position 1.5e19 mm away: the slices are not made even",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/spacing-of-zero-damaged",
+   "category": "difftest",
+   "description": "the same in a damaged series",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/spacing-of-zero",
+   "category": "difftest",
+   "description": "a slice's thickness over a spacing of 0 is no factor of interpolation",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/tilt-of-90-degrees",
+   "category": "difftest",
+   "description": "a damaged tilt of 90 degrees: the rows it asks for overflow the header (DCM-36)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/tilt-of-files-in-no-order",
+   "category": "difftest",
+   "description": "a gantry's tilt told by the farthest slice, noted (DCM-102)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/times-beyond-an-int",
+   "category": "difftest",
+   "description": "damaged frames whose reference times fit no whole number: the order of the volumes",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "every file and every line the program's"
+    }
+   }
+  },
+  {
+   "id": "difftest/times-of-the-series-before",
+   "category": "difftest",
+   "description": "reference times for one of two volumes: the program compares with what the series before left, noted (DCM-69)",
+   "command": "",
+   "results": {
+    "port": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "every file and every line the program's"
+    }
+   }
+  }
+ ],
+ "cases_total": 139,
+ "speed": null,
+ "tables": [
+  {
+   "id": "truth",
+   "title": "Right by the files themselves: the original and the replica by default",
+   "columns": [
+    {
+     "label": "Checked"
+    },
+    {
+     "label": "dcm2niix v1.0.20241211"
+    },
+    {
+     "label": "replica, fix"
+    }
+   ],
+   "rows": [
+    {
+     "head": "nibabel's 32 PAR files (Philips scanners' of versions 4.0 to 4.2, releases to 11; most without their voxels, which were made): files with every slice at its place",
+     "cells": [
+      {
+       "text": "26"
+      },
+      {
+       "text": "32"
+      }
+     ]
+    },
+    {
+     "head": "... slices at their place",
+     "cells": [
+      {
+       "text": "1,474 of 1,841 (154 in no image)"
+      },
+      {
+       "text": "1,841 of 1,841"
+      }
+     ]
+    },
+    {
+     "head": "1,500 made PAR files, what a scanner writes, the lines in any order: slices at their place",
+     "cells": [
+      {
+       "text": "32,347 of 50,274 (7,730 in no image)"
+      },
+      {
+       "text": "50,274 of 50,274"
+      }
+     ]
+    },
+    {
+     "head": "500 made ECAT files, 9,971 frames: files with every frame, text and time right",
+     "cells": [
+      {
+       "text": "21"
+      },
+      {
+       "text": "500"
+      }
+     ]
+    },
+    {
+     "head": "900 made series in JPEG 2000 and JPEG-LS: right",
+     "cells": [
+      {
+       "text": "597"
+      },
+      {
+       "text": "896 (the others: CharLS's own files that no reader takes)"
+      }
+     ]
+    }
+   ],
+   "note": "Philips PAR/REC files by nibabel's formula, ECAT 7 files by nibabel's reader, coded series by the voxels they were made of; the tools: `check_foreign.py` and `made_codecs.py`."
+  },
+  {
+   "id": "complete",
+   "title": "What is complete, item by item",
+   "columns": [
+    {
+     "label": "What"
+    },
+    {
+     "label": "Items",
+     "num": true
+    },
+    {
+     "label": "Complete",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "Options",
+     "cells": [
+      {
+       "text": "95"
+      },
+      {
+       "text": "95"
+      }
+     ]
+    },
+    {
+     "head": "Codes of a file's name",
+     "cells": [
+      {
+       "text": "26"
+      },
+      {
+       "text": "26"
+      }
+     ]
+    },
+    {
+     "head": "The settings file",
+     "cells": [
+      {
+       "text": "9"
+      },
+      {
+       "text": "9"
+      }
+     ]
+    },
+    {
+     "head": "Exit statuses",
+     "cells": [
+      {
+       "text": "10"
+      },
+      {
+       "text": "10"
+      }
+     ]
+    },
+    {
+     "head": "Inputs",
+     "cells": [
+      {
+       "text": "7"
+      },
+      {
+       "text": "7"
+      }
+     ]
+    },
+    {
+     "head": "Transfer syntaxes of DICOM",
+     "cells": [
+      {
+       "text": "28"
+      },
+      {
+       "text": "28"
+      }
+     ]
+    },
+    {
+     "head": "Forms of voxels",
+     "cells": [
+      {
+       "text": "94"
+      },
+      {
+       "text": "94"
+      }
+     ]
+    },
+    {
+     "head": "Philips PAR/REC",
+     "cells": [
+      {
+       "text": "35"
+      },
+      {
+       "text": "35"
+      }
+     ]
+    },
+    {
+     "head": "ECAT 7",
+     "cells": [
+      {
+       "text": "19"
+      },
+      {
+       "text": "19"
+      }
+     ]
+    },
+    {
+     "head": "Formats written, from each type of voxels",
+     "cells": [
+      {
+       "text": "99"
+      },
+      {
+       "text": "99"
+      }
+     ]
+    }
+   ],
+   "note": "Each item proved by runs of both programs on small made files, in `reproduce`: the exit status, every line printed and every byte of every file."
+  }
+ ],
+ "examples": [
+  {
+   "id": "mosaic",
+   "title": "A phantom's mosaic, tile by tile",
+   "summary": "Siemens scanners keep a whole volume of an EPI series in one picture, its slices as tiles. One such file of the public sets, converted by both programs, beside the same file read by GDCM, another library, its tiles put into a volume by the evidence's own code.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "dcm_qa, of Chris Rorden's validation sets (github.com/neurolabusc), BSD 2-Clause: series 8, a ball filled with liquid; 1 file, 720 × 720 pixels, 60 tiles of 90 × 90"
+    },
+    {
+     "label": "Command",
+     "text": "`dcm2niix -b y -z n -f image -o <out> <folder>`"
+    },
+    {
+     "label": "Shown",
+     "text": "the file's own voxels, all of them"
+    },
+    {
+     "label": "Programs",
+     "text": "dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS); larmorx at commit `6006ccf6d802`"
+    }
+   ],
+   "metrics_note": null,
+   "tables": [
+    {
+     "id": "mosaic-header-same",
+     "title": "The NIfTI header, the replica against the original: what is the same",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`sizeof_hdr`",
+       "cells": [
+        {
+         "text": "348"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`regular`",
+       "cells": [
+        {
+         "text": "r"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`dim_info`",
+       "cells": [
+        {
+         "text": "57"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`dim`",
+       "cells": [
+        {
+         "text": "3, 90, 90, 60, 1, 1, 1, 1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`datatype`",
+       "cells": [
+        {
+         "text": "512"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`bitpix`",
+       "cells": [
+        {
+         "text": "16"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`pixdim`",
+       "cells": [
+        {
+         "text": "-1, 2.4, 2.4, 2.4, 6.1, 0, 0, 0"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`scl_slope`",
+       "cells": [
+        {
+         "text": "nan"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`scl_inter`",
+       "cells": [
+        {
+         "text": "nan"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`slice_code`",
+       "cells": [
+        {
+         "text": "5"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`xyzt_units`",
+       "cells": [
+        {
+         "text": "10"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`descrip`",
+       "cells": [
+        {
+         "text": "TE=60;Time=152433.090;phase=1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qform_code`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`sform_code`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_c`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_x`",
+       "cells": [
+        {
+         "text": "110.1792"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_y`",
+       "cells": [
+        {
+         "text": "-96.97772"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_z`",
+       "cells": [
+        {
+         "text": "-64.07361"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`srow_x`",
+       "cells": [
+        {
+         "text": "-2.4, 0, -0, 110.1792"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`srow_y`",
+       "cells": [
+        {
+         "text": "-0, 2.4, -0, -96.97772"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`srow_z`",
+       "cells": [
+        {
+         "text": "0, 0, 2.4, -64.07361"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`magic`",
+       "cells": [
+        {
+         "text": "n+1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      }
+     ],
+     "note": "Every field that holds something, read by nibabel.",
+     "fold": "**22 fields**: the replica's value is the program's, in both modes."
+    },
+    {
+     "id": "mosaic-sidecar",
+     "title": "The BIDS sidecar, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`ConversionSoftware`",
+       "cells": [
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"larmorx (dcm2niix)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftwareVersion`",
+       "cells": [
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      }
+     ],
+     "note": "Every key of the three files (—: not there); 7 more, that name the scanner's place, are the same in all three."
+    },
+    {
+     "id": "mosaic-sidecar-same",
+     "title": "The BIDS sidecar, the replica against the original: what is the same",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`Modality`",
+       "cells": [
+        {
+         "text": "\"MR\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`MagneticFieldStrength`",
+       "cells": [
+        {
+         "text": "3"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImagingFrequency`",
+       "cells": [
+        {
+         "text": "123.261672"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`Manufacturer`",
+       "cells": [
+        {
+         "text": "\"Siemens\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ManufacturersModelName`",
+       "cells": [
+        {
+         "text": "\"Prisma\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`BodyPart`",
+       "cells": [
+        {
+         "text": "\"BRAIN\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PatientPosition`",
+       "cells": [
+        {
+         "text": "\"HFS\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SoftwareVersions`",
+       "cells": [
+        {
+         "text": "\"syngo MR E11\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`MRAcquisitionType`",
+       "cells": [
+        {
+         "text": "\"2D\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SeriesDescription`",
+       "cells": [
+        {
+         "text": "\"noPF_noPAT_noPOS_PEres100_ES0p59_B…"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ProtocolName`",
+       "cells": [
+        {
+         "text": "\"noPF_noPAT_noPOS_PEres100_ES0p59_B…"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ScanningSequence`",
+       "cells": [
+        {
+         "text": "\"EP\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SequenceVariant`",
+       "cells": [
+        {
+         "text": "\"SK\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ScanOptions`",
+       "cells": [
+        {
+         "text": "\"FS\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SequenceName`",
+       "cells": [
+        {
+         "text": "\"epse2d1_90\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImageType`",
+       "cells": [
+        {
+         "text": "[\"ORIGINAL\", \"PRIMARY\", \"M\", \"ND\", …"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`NonlinearGradientCorrection`",
+       "cells": [
+        {
+         "text": "false"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SeriesNumber`",
+       "cells": [
+        {
+         "text": "8"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`AcquisitionTime`",
+       "cells": [
+        {
+         "text": "\"15:24:33.090000\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`AcquisitionNumber`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SliceThickness`",
+       "cells": [
+        {
+         "text": "2.4"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SpacingBetweenSlices`",
+       "cells": [
+        {
+         "text": "2.4"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SAR`",
+       "cells": [
+        {
+         "text": "0.153873"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`TablePosition`",
+       "cells": [
+        {
+         "text": "[0, 0, 0]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`EchoTime`",
+       "cells": [
+        {
+         "text": "0.06"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`RepetitionTime`",
+       "cells": [
+        {
+         "text": "6.1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`FlipAngle`",
+       "cells": [
+        {
+         "text": "90"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PartialFourier`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`BaseResolution`",
+       "cells": [
+        {
+         "text": "90"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ShimSetting`",
+       "cells": [
+        {
+         "text": "[-2173, -2599, 7633, 33, 30, -81, 1…"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`TxRefAmp`",
+       "cells": [
+        {
+         "text": "245.022"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PhaseResolution`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`VendorReportedEchoSpacing`",
+       "cells": [
+        {
+         "text": "0.00059"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ReceiveCoilName`",
+       "cells": [
+        {
+         "text": "\"Head_32\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ReceiveCoilActiveElements`",
+       "cells": [
+        {
+         "text": "\"HEA;HEP\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PulseSequenceDetails`",
+       "cells": [
+        {
+         "text": "\"%CustomerSeq%\\\\cmrr_mbep2d_se\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`WipMemBlock`",
+       "cells": [
+        {
+         "text": "\"37ad7e36-aab4-4366-bc99-fb799b8c16…"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`CoilCombinationMethod`",
+       "cells": [
+        {
+         "text": "\"Sum of Squares\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ConsistencyInfo`",
+       "cells": [
+        {
+         "text": "\"N4_VE11C_LATEST_20160120\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`MatrixCoilMode`",
+       "cells": [
+        {
+         "text": "\"SENSE\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PercentPhaseFOV`",
+       "cells": [
+        {
+         "text": "100"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PercentSampling`",
+       "cells": [
+        {
+         "text": "100"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`EchoTrainLength`",
+       "cells": [
+        {
+         "text": "90"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PhaseEncodingSteps`",
+       "cells": [
+        {
+         "text": "90"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`AcquisitionMatrixPE`",
+       "cells": [
+        {
+         "text": "90"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ReconMatrixPE`",
+       "cells": [
+        {
+         "text": "90"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`BandwidthPerPixelPhaseEncode`",
+       "cells": [
+        {
+         "text": "18.832"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`EffectiveEchoSpacing`",
+       "cells": [
+        {
+         "text": "0.000590012"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`DerivedVendorReportedEchoSpacing`",
+       "cells": [
+        {
+         "text": "0.000590012"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`TotalReadoutTime`",
+       "cells": [
+        {
+         "text": "0.0525111"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PixelBandwidth`",
+       "cells": [
+        {
+         "text": "2220"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`DwellTime`",
+       "cells": [
+        {
+         "text": "2.5e-06"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PhaseEncodingDirection`",
+       "cells": [
+        {
+         "text": "\"j-\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SliceTiming`",
+       "cells": [
+        {
+         "text": "[3.04, 0, 3.14, 0.1, 3.2425, 0.2025…"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImageOrientationPatientDICOM`",
+       "cells": [
+        {
+         "text": "[1, 0, 0, 0, 1, 0]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImageOrientationText`",
+       "cells": [
+        {
+         "text": "\"Tra\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`InPlanePhaseEncodingDirectionDICOM`",
+       "cells": [
+        {
+         "text": "\"COL\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`BidsGuess`",
+       "cells": [
+        {
+         "text": "[\"fmap\", \"_acq-epse2_dir-AP_run-8_e…"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "fold": "**58 keys**: the replica's value is the program's, in both modes."
+    }
+   ],
+   "provenance": [
+    "Data: dcm_qa (github.com/neurolabusc/dcm_qa), BSD 2-Clause",
+    "Inputs: PF_PAT_POS_BW_INTERP_TEST.MR.HEAD_HARMS.0008.0001.2017.09.20.16.16.44.39766.120085044.IMA (sha256 6752e4def155e799…)",
+    "Runs: figures cache entry `dcm2niix/mosaic`, computed 2026-12-25T00:01:37+00:00 with larmorx `6006ccf6d802`; dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "grid": {
+    "shape": [
+     90,
+     90,
+     60
+    ],
+    "spacing": [
+     2.4,
+     2.4,
+     2.4
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      89
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      2.4,
+      0.0,
+      0.0,
+      -103.42084
+     ],
+     [
+      0.0,
+      2.4,
+      0.0,
+      -96.977722
+     ],
+     [
+      0.0,
+      0.0,
+      2.4,
+      -64.073608
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     90,
+     90,
+     60
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "d4e22e4b52a55caf86e38014.bin",
+    "dtype": "u1",
+    "bytes": 494
+   },
+   "outputs": [
+    {
+     "id": "image",
+     "label": "Image",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "image, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 14202.005000000005
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 53028.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "truth",
+     "role": "input",
+     "label": "The files, placed as they say",
+     "sub": "read by GDCM (SimpleITK), its tiles as slices",
+     "arrays": {
+      "all": {
+       "blob": "945b230dd5ce2bde966e41bc.bin",
+       "dtype": "u2",
+       "bytes": 575663
+      }
+     },
+     "window": [
+      0.0,
+      14202.005000000005
+     ],
+     "port": "input"
+    },
+    {
+     "id": "original",
+     "role": "original",
+     "label": "dcm2niix v1.0.20241211",
+     "sub": "as built, with its decoders",
+     "arrays": {
+      "image": {
+       "same": "truth:all",
+       "dtype": "u2"
+      }
+     },
+     "own": {
+      "image": [
+       0.0,
+       14202.005000000005
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "reproduce",
+     "role": "larmorx",
+     "label": "replica, reproduce",
+     "sub": "larmorx, Apache-2.0, the program's defects kept",
+     "arrays": {
+      "image": {
+       "same": "truth:all",
+       "dtype": "u2"
+      }
+     },
+     "own": {
+      "image": [
+       0.0,
+       14202.005000000005
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "fix",
+     "role": "larmorx",
+     "label": "replica, fix (the default)",
+     "sub": "larmorx, Apache-2.0",
+     "arrays": {
+      "image": {
+       "same": "truth:all",
+       "dtype": "u2"
+      }
+     },
+     "own": {
+      "image": [
+       0.0,
+       14202.005000000005
+      ]
+     },
+     "port": "replica"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "original-truth",
+     "a": "original",
+     "b": "truth",
+     "kind": "main",
+     "label": "dcm2niix v1.0.20241211 − the files",
+     "role_label": "the original against the known answer",
+     "metrics": {
+      "image": {
+       "identical": true,
+       "voxels": 486000,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 53028.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        89,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 124.0,
+       "b": 124.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The original's voxels are the file's.",
+     "port": "original"
+    },
+    {
+     "id": "reproduce-original",
+     "a": "reproduce",
+     "b": "original",
+     "kind": "main",
+     "label": "replica (reproduce) − dcm2niix v1.0.20241211",
+     "role_label": "the replica against the original",
+     "metrics": {
+      "image": {
+       "identical": true,
+       "voxels": 486000,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 53028.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        89,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 124.0,
+       "b": 124.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same file, byte for byte.",
+     "port": "replica"
+    },
+    {
+     "id": "fix-original",
+     "a": "fix",
+     "b": "original",
+     "kind": "main",
+     "label": "replica (fix) − dcm2niix v1.0.20241211",
+     "role_label": "the replica against the original",
+     "metrics": {
+      "image": {
+       "identical": true,
+       "voxels": 486000,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 53028.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        89,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 124.0,
+       "b": 124.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "Nothing in this image to correct: the same voxels and the same header.",
+     "port": "replica"
+    },
+    {
+     "id": "fix-truth",
+     "a": "fix",
+     "b": "truth",
+     "kind": "main",
+     "label": "replica (fix) − the files",
+     "role_label": "the replica against the known answer",
+     "metrics": {
+      "image": {
+       "identical": true,
+       "voxels": 486000,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 53028.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        89,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 124.0,
+       "b": 124.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The replica's voxels are the file's.",
+     "port": "replica"
+    }
+   ],
+   "default": {
+    "output": "image",
+    "plane": "axial",
+    "voxel": [
+     45,
+     45,
+     30
+    ],
+    "panels": [
+     "truth",
+     "original",
+     "reproduce",
+     "fix"
+    ],
+    "diffs": [
+     "original-truth",
+     "fix-truth"
+    ],
+    "compare": {
+     "a": "original",
+     "b": "fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "axial",
+    "slice": 30,
+    "aspect": 1.0,
+    "panels": {
+     "truth": "45ad9d96f671f61aa909000d.webp",
+     "original": "45ad9d96f671f61aa909000d.webp",
+     "reproduce": "45ad9d96f671f61aa909000d.webp",
+     "fix": "45ad9d96f671f61aa909000d.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "Axial slice 31 of 60; a slice of the ball, squeezed where the magnetic field bends the picture."
+   },
+   "order": {
+    "panels": [
+     "truth",
+     "original",
+     "reproduce",
+     "fix"
+    ],
+    "diffs": [
+     "original-truth",
+     "reproduce-original",
+     "fix-original",
+     "fix-truth"
+    ],
+    "groups": [
+     [
+      "The original against the known answer",
+      [
+       "original-truth"
+      ]
+     ],
+     [
+      "The replica against the original",
+      [
+       "reproduce-original",
+       "fix-original"
+      ]
+     ],
+     [
+      "The replica against the known answer",
+      [
+       "fix-truth"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Both programs put every tile where it belongs: the image, its header and its place are the same, bit for bit, and its voxels are those another library reads. Every key of the sidecar is the same too, by default as well, but the two that name the converter.",
+    "verdicts": [
+     {
+      "diff": "fix-original",
+      "port": "replica",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": []
+  },
+  {
+   "id": "tilted-ct",
+   "title": "A CT phantom under a tilted gantry",
+   "summary": "A CT scanner can lean its ring: the slices are then parallel, but not stacked at right angles. dcm2niix writes the series twice, as scanned, and with each slice moved so that they stack straight. Each DICOM file tells where its slice lies, so the right answer is known.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "dcm_qa_ct, of Chris Rorden's validation sets (github.com/neurolabusc), BSD 2-Clause: series 301, a skull phantom scanned by Paul Morgan (Nottingham) on a Philips Ingenuity CT; 58 files of 512 × 512 pixels"
+    },
+    {
+     "label": "Command",
+     "text": "`dcm2niix -b y -z n -f image -o <out> <folder>`"
+    },
+    {
+     "label": "Shown",
+     "text": "all images on one 1.5 mm grid of the scanner's coordinates, at each point the nearest voxel of the image, placed by its own header: an image whose header is wrong lies wrong"
+    },
+    {
+     "label": "Programs",
+     "text": "dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS); larmorx at commit `6006ccf6d802`"
+    }
+   ],
+   "metrics_note": "The set-straight image cannot hold the files' own values: rows moved by a part of a pixel are interpolated, by both programs alike.",
+   "tables": [
+    {
+     "id": "tilted-ct-header",
+     "title": "The NIfTI header, the replica against the original (the image set straight): what differs by default",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`qoffset_y`",
+       "cells": [
+        {
+         "text": "-244.6225"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-244.476"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_z`",
+       "cells": [
+        {
+         "text": "648.8696"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "728.4442"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_x`",
+       "cells": [
+        {
+         "text": "-0.40625, 0, -0, 104"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-0.40625, 0, 0, 104"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_y`",
+       "cells": [
+        {
+         "text": "0, 0.3895206, 0.6807988, -244.6225"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-0, 0.3895206, 0.6807987, -244.476"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_z`",
+       "cells": [
+        {
+         "text": "0, -0.1153812, 2.298338, 648.8696"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0, -0.1153812, 2.298338, 728.4442"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      }
+     ],
+     "note": "Every field that holds something, read by nibabel."
+    },
+    {
+     "id": "tilted-ct-header-same",
+     "title": "The NIfTI header, the replica against the original (the image set straight): what is the same",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`sizeof_hdr`",
+       "cells": [
+        {
+         "text": "348"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`regular`",
+       "cells": [
+        {
+         "text": "r"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`dim`",
+       "cells": [
+        {
+         "text": "3, 512, 612, 58, 0, 0, 0, 0"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`datatype`",
+       "cells": [
+        {
+         "text": "4"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`bitpix`",
+       "cells": [
+        {
+         "text": "16"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`pixdim`",
+       "cells": [
+        {
+         "text": "-1, 0.40625, 0.40625, 2.397049, 0, 0, 0, 0"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`scl_slope`",
+       "cells": [
+        {
+         "text": "nan"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`scl_inter`",
+       "cells": [
+        {
+         "text": "nan"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`xyzt_units`",
+       "cells": [
+        {
+         "text": "10"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`descrip`",
+       "cells": [
+        {
+         "text": "Time=93808.000"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`aux_file`",
+       "cells": [
+        {
+         "text": "STEREOTAXIS"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qform_code`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`sform_code`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_c`",
+       "cells": [
+        {
+         "text": "0.9896514"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_d`",
+       "cells": [
+        {
+         "text": "-0.1434926"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_x`",
+       "cells": [
+        {
+         "text": "104"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`magic`",
+       "cells": [
+        {
+         "text": "n+1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "fold": "**17 fields**: the replica's value is the program's, in both modes."
+    },
+    {
+     "id": "tilted-ct-sidecar",
+     "title": "The BIDS sidecar, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`AcquisitionTime`",
+       "cells": [
+        {
+         "text": "\"09:38:8.000000\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "\"09:38:08.000000\""
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftware`",
+       "cells": [
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"larmorx (dcm2niix)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftwareVersion`",
+       "cells": [
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      }
+     ],
+     "note": "Every key of the three files (—: not there); 6 more, that name the scanner's place, are the same in all three."
+    },
+    {
+     "id": "tilted-ct-sidecar-same",
+     "title": "The BIDS sidecar, the replica against the original: what is the same",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`Modality`",
+       "cells": [
+        {
+         "text": "\"CT\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`Manufacturer`",
+       "cells": [
+        {
+         "text": "\"Philips\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ManufacturersModelName`",
+       "cells": [
+        {
+         "text": "\"Ingenuity CT\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`BodyPart`",
+       "cells": [
+        {
+         "text": "\"BRAIN\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PatientPosition`",
+       "cells": [
+        {
+         "text": "\"HFS\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SoftwareVersions`",
+       "cells": [
+        {
+         "text": "\"4.1\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SeriesDescription`",
+       "cells": [
+        {
+         "text": "\"STEREOTAXIS\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ProtocolName`",
+       "cells": [
+        {
+         "text": "\"1F STEREOTAXIS /Head\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ScanOptions`",
+       "cells": [
+        {
+         "text": "\"AXIAL\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImageType`",
+       "cells": [
+        {
+         "text": "[\"ORIGINAL\", \"PRIMARY\", \"AXIAL\"]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SeriesNumber`",
+       "cells": [
+        {
+         "text": "301"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`AcquisitionNumber`",
+       "cells": [
+        {
+         "text": "2"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImageComments`",
+       "cells": [
+        {
+         "text": "\"STEREOTAXIS\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ConvolutionKernel`",
+       "cells": [
+        {
+         "text": "\"UB\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ExposureTime`",
+       "cells": [
+        {
+         "text": "0.875"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`XRayTubeCurrent`",
+       "cells": [
+        {
+         "text": "343"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`XRayExposure`",
+       "cells": [
+        {
+         "text": "300"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ImageOrientationPatientDICOM`",
+       "cells": [
+        {
+         "text": "[1, 0, 0, 0, 0.95882, 0.284015]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`BidsGuess`",
+       "cells": [
+        {
+         "text": "[\"CT\", \"CT\"]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "fold": "**19 keys**: the replica's value is the program's, in both modes."
+    }
+   ],
+   "provenance": [
+    "Data: dcm_qa_ct (github.com/neurolabusc/dcm_qa_ct), BSD 2-Clause",
+    "Inputs: I10 (sha256 f3bf035beae38906…); I100 (sha256 b57987abe94cd24e…); I110 (sha256 7cf219cac6655032…)",
+    "Runs: figures cache entry `dcm2niix/tilted-ct`, computed 2026-12-25T00:01:38+00:00 with larmorx `6006ccf6d802`; dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "grid": {
+    "shape": [
+     141,
+     187,
+     189
+    ],
+    "spacing": [
+     1.5,
+     1.5,
+     1.5
+    ],
+    "to_file": [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      1.5,
+      0.0,
+      0.0,
+      -104.9683
+     ],
+     [
+      0.0,
+      1.5,
+      0.0,
+      -245.9683
+     ],
+     [
+      0.0,
+      0.0,
+      1.5,
+      577.5317
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     141,
+     187,
+     189
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "4a564b5be16de625e6cc7453.bin",
+    "dtype": "u1",
+    "bytes": 4865
+   },
+   "outputs": [
+    {
+     "id": "scanned",
+     "label": "As scanned",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "image, 0.5–99.5 %",
+       "lo": -1024.0,
+       "hi": 717.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": -1024.0,
+       "hi": 790.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    },
+    {
+     "id": "straight",
+     "label": "Set straight",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "image, 0.5–99.5 %",
+       "lo": -1024.0,
+       "hi": 717.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": -1024.0,
+       "hi": 790.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "truth",
+     "role": "input",
+     "label": "The files, placed as they say",
+     "sub": "read by GDCM (SimpleITK), each slice at its own position",
+     "arrays": {
+      "all": {
+       "blob": "ac848133e60d8691b8815e1d.bin",
+       "dtype": "i2",
+       "bytes": 957510
+      }
+     },
+     "window": [
+      -1024.0,
+      717.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "original",
+     "role": "original",
+     "label": "dcm2niix v1.0.20241211",
+     "sub": "as built, with its decoders",
+     "arrays": {
+      "scanned": {
+       "blob": "710b6f12108738fc9a0366f1.bin",
+       "dtype": "i2",
+       "bytes": 955642
+      },
+      "straight": {
+       "blob": "5552b9cf55df2e09e9efca4d.bin",
+       "dtype": "i2",
+       "bytes": 1527287
+      }
+     },
+     "own": {
+      "scanned": [
+       -1024.0,
+       716.0
+      ],
+      "straight": [
+       -1024.0,
+       717.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "reproduce",
+     "role": "larmorx",
+     "label": "replica, reproduce",
+     "sub": "larmorx, Apache-2.0, the program's defects kept",
+     "arrays": {
+      "scanned": {
+       "same": "original:scanned",
+       "dtype": "i2"
+      },
+      "straight": {
+       "same": "original:straight",
+       "dtype": "i2"
+      }
+     },
+     "own": {
+      "scanned": [
+       -1024.0,
+       716.0
+      ],
+      "straight": [
+       -1024.0,
+       717.0
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "fix",
+     "role": "larmorx",
+     "label": "replica, fix (the default)",
+     "sub": "larmorx, Apache-2.0",
+     "arrays": {
+      "scanned": {
+       "same": "truth:all",
+       "dtype": "i2"
+      },
+      "straight": {
+       "blob": "10a8e2b80ad4cb284a08f669.bin",
+       "dtype": "i2",
+       "xor": "truth:all",
+       "zero": false,
+       "bytes": 908692
+      }
+     },
+     "own": {
+      "scanned": [
+       -1024.0,
+       717.0
+      ],
+      "straight": [
+       -1024.0,
+       717.0
+      ]
+     },
+     "port": "replica"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "original-truth",
+     "a": "original",
+     "b": "truth",
+     "kind": "variability",
+     "label": "dcm2niix v1.0.20241211 − the files",
+     "role_label": "the original against the known answer",
+     "metrics": {
+      "scanned": {
+       "identical": false,
+       "voxels": 4983363,
+       "differ": 1285043,
+       "share": 0.2578666254093872,
+       "max_abs": 1786.0,
+       "at": [
+        106,
+        78,
+        153
+       ],
+       "a_at": -1018.0,
+       "b_at": 768.0,
+       "rms": 164.66409840085493,
+       "range": 1814.0,
+       "max_rel_range": 0.9845644983461963,
+       "one_minus_ncc": 0.15276987231964786,
+       "at_display": [
+        106,
+        78,
+        153
+       ]
+      },
+      "straight": {
+       "identical": false,
+       "voxels": 4983363,
+       "differ": 2734716,
+       "share": 0.5487691745514023,
+       "max_abs": 1814.0,
+       "at": [
+        72,
+        151,
+        124
+       ],
+       "a_at": -1024.0,
+       "b_at": 790.0,
+       "rms": 416.62392534951806,
+       "range": 1814.0,
+       "max_rel_range": 1.0,
+       "one_minus_ncc": 0.960545210737907,
+       "at_display": [
+        72,
+        151,
+        124
+       ]
+      }
+     },
+     "display": {
+      "scanned": {
+       "max_abs": 1786.0,
+       "at": [
+        106,
+        78,
+        153
+       ],
+       "a": -1018.0,
+       "b": 768.0,
+       "differ": 1285043
+      },
+      "straight": {
+       "max_abs": 1814.0,
+       "at": [
+        72,
+        151,
+        124
+       ],
+       "a": -1024.0,
+       "b": 790.0,
+       "differ": 2734716
+      }
+     },
+     "reason": "DCM-47 and DCM-55: the slices' distance is that along the slices' normal in an image whose slices lean, and the image set straight is moved off its place.",
+     "port": "original"
+    },
+    {
+     "id": "reproduce-original",
+     "a": "reproduce",
+     "b": "original",
+     "kind": "main",
+     "label": "replica (reproduce) − dcm2niix v1.0.20241211",
+     "role_label": "the replica against the original",
+     "metrics": {
+      "scanned": {
+       "identical": true,
+       "voxels": 4983363,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": -1024.0,
+       "b_at": -1024.0,
+       "rms": 0.0,
+       "range": 1814.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        0,
+        0,
+        0
+       ]
+      },
+      "straight": {
+       "identical": true,
+       "voxels": 4983363,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": -1024.0,
+       "b_at": -1024.0,
+       "rms": 0.0,
+       "range": 1813.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "scanned": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": -1024.0,
+       "b": -1024.0,
+       "differ": 0
+      },
+      "straight": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": -1024.0,
+       "b": -1024.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one of them.",
+     "port": "replica"
+    },
+    {
+     "id": "fix-original",
+     "a": "fix",
+     "b": "original",
+     "kind": "main",
+     "label": "replica (fix) − dcm2niix v1.0.20241211",
+     "role_label": "the replica against the original",
+     "metrics": {
+      "scanned": {
+       "identical": false,
+       "voxels": 4983363,
+       "differ": 1285043,
+       "share": 0.2578666254093872,
+       "max_abs": 1786.0,
+       "at": [
+        106,
+        78,
+        153
+       ],
+       "a_at": 768.0,
+       "b_at": -1018.0,
+       "rms": 164.66409840085493,
+       "range": 1814.0,
+       "max_rel_range": 0.9845644983461963,
+       "one_minus_ncc": 0.15276987231964786,
+       "at_display": [
+        106,
+        78,
+        153
+       ]
+      },
+      "straight": {
+       "identical": false,
+       "voxels": 4983363,
+       "differ": 2735511,
+       "share": 0.5489287053742623,
+       "max_abs": 1808.0,
+       "at": [
+        28,
+        76,
+        134
+       ],
+       "a_at": 784.0,
+       "b_at": -1024.0,
+       "rms": 416.5393270589913,
+       "range": 1813.0,
+       "max_rel_range": 0.9972421400992829,
+       "one_minus_ncc": 0.9605862309050605,
+       "at_display": [
+        28,
+        76,
+        134
+       ]
+      }
+     },
+     "display": {
+      "scanned": {
+       "max_abs": 1786.0,
+       "at": [
+        106,
+        78,
+        153
+       ],
+       "a": 768.0,
+       "b": -1018.0,
+       "differ": 1285043
+      },
+      "straight": {
+       "max_abs": 1808.0,
+       "at": [
+        28,
+        76,
+        134
+       ],
+       "a": 784.0,
+       "b": -1024.0,
+       "differ": 2735511
+      }
+     },
+     "verdict": "d13",
+     "reason": "DCM-47 and DCM-55 corrected: the images lie where the files say.",
+     "port": "replica"
+    },
+    {
+     "id": "fix-truth",
+     "a": "fix",
+     "b": "truth",
+     "kind": "check",
+     "label": "replica (fix) − the files",
+     "role_label": "the replica against the known answer",
+     "metrics": {
+      "scanned": {
+       "identical": true,
+       "voxels": 4983363,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": -1024.0,
+       "b_at": -1024.0,
+       "rms": 0.0,
+       "range": 1814.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        0,
+        0,
+        0
+       ]
+      },
+      "straight": {
+       "identical": false,
+       "voxels": 4983363,
+       "differ": 915537,
+       "share": 0.18371870562108358,
+       "max_abs": 1407.0,
+       "at": [
+        28,
+        27,
+        127
+       ],
+       "a_at": -1024.0,
+       "b_at": 383.0,
+       "rms": 19.332835755794875,
+       "range": 1814.0,
+       "max_rel_range": 0.7756339581036383,
+       "one_minus_ncc": 0.002068712037451869,
+       "at_display": [
+        28,
+        27,
+        127
+       ]
+      }
+     },
+     "display": {
+      "scanned": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": -1024.0,
+       "b": -1024.0,
+       "differ": 0
+      },
+      "straight": {
+       "max_abs": 1407.0,
+       "at": [
+        28,
+        27,
+        127
+       ],
+       "a": -1024.0,
+       "b": 383.0,
+       "differ": 915537
+      }
+     },
+     "reason": "As scanned: every value at its place. Set straight: the slices' rows are moved by parts of a pixel, so values are interpolated along edges.",
+     "port": "replica"
+    }
+   ],
+   "default": {
+    "output": "straight",
+    "plane": "sagittal",
+    "voxel": [
+     73,
+     111,
+     122
+    ],
+    "panels": [
+     "truth",
+     "original",
+     "reproduce",
+     "fix"
+    ],
+    "diffs": [
+     "original-truth",
+     "fix-truth"
+    ],
+    "compare": {
+     "a": "original",
+     "b": "fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "sagittal",
+    "slice": 73,
+    "aspect": 0.98942,
+    "panels": {
+     "truth": "f1976afc8ba8314db5c4c0f9.webp",
+     "original": "8f75da6c3f380030f1053f38.webp",
+     "reproduce": "8f75da6c3f380030f1053f38.webp",
+     "fix": "ee2b935c37acfa992520288e.webp"
+    },
+    "diffs": {
+     "original-truth": "50154aa35e7d58bf793ad701.webp",
+     "fix-truth": "19bc35e782524ca4487ec226.webp"
+    },
+    "ranges": {
+     "original-truth": 1814.0,
+     "fix-truth": 1814.0
+    },
+    "caption": "Sagittal slice 74 of 141; the block and the bars inside the skull are straight."
+   },
+   "order": {
+    "panels": [
+     "truth",
+     "original",
+     "reproduce",
+     "fix"
+    ],
+    "diffs": [
+     "original-truth",
+     "reproduce-original",
+     "fix-original",
+     "fix-truth"
+    ],
+    "groups": [
+     [
+      "The original against the known answer",
+      [
+       "original-truth"
+      ]
+     ],
+     [
+      "The replica against the original",
+      [
+       "reproduce-original",
+       "fix-original"
+      ]
+     ],
+     [
+      "The replica against the known answer",
+      [
+       "fix-truth"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "In `reproduce` the replica gives both of dcm2niix's images, bit for bit. By default it corrects where they lie: the original puts the image it sets straight 80 mm below the phantom's place and squeezes the one as scanned by 4 % (DCM-55, DCM-47); the replica's images lie on the files' own positions.",
+    "verdicts": [
+     {
+      "diff": "fix-original",
+      "port": "replica",
+      "verdict": "d13"
+     }
+    ]
+   },
+   "credits": []
+  },
+  {
+   "id": "par-coronal",
+   "title": "A Philips PAR/REC scan whose slices are called by the wrong name",
+   "summary": "Philips scanners export a text file (PAR) and the voxels (REC). Release 11 calls the slices of a coronal scan transverse, though the positions it writes advance from front to back. A made phantom, three volumes written as such a scanner writes them, has a known answer at every point.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "a made phantom (`made_phantom.py`): no person, no scanner; 2 files, 3 volumes of 32 slices of 80 × 80 pixels, turned by 10°"
+    },
+    {
+     "label": "Command",
+     "text": "`dcm2niix -b y -z n -f image -o <out> <folder>`"
+    },
+    {
+     "label": "Shown",
+     "text": "all images on one 2.5 mm grid of the scanner's coordinates, at each point the nearest voxel of the image, placed by its own header; the first of three volumes"
+    },
+    {
+     "label": "Programs",
+     "text": "dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS); larmorx at commit `6006ccf6d802`"
+    }
+   ],
+   "metrics_note": null,
+   "tables": [
+    {
+     "id": "par-coronal-header",
+     "title": "The NIfTI header, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`pixdim`",
+       "cells": [
+        {
+         "text": "-1, 2.5, 2.5, 5.499651, 0, 0, 0, 0"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-1, 2.5, 2.5, 5.499651, 2, 0, 0, 0"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_c`",
+       "cells": [
+        {
+         "text": "0.9961947"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0.7660444"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`quatern_d`",
+       "cells": [
+        {
+         "text": "-0.08715575"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0.6427876"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_y`",
+       "cells": [
+        {
+         "text": "-106.0523"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "72.80178"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_z`",
+       "cells": [
+        {
+         "text": "-62.80178"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-108.0523"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_y`",
+       "cells": [
+        {
+         "text": "0, 2.462019, 0.9550045, -106.0523"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "-0, 0.4341204, -5.416099, 72.80178"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`srow_z`",
+       "cells": [
+        {
+         "text": "0, -0.4341204, 5.416099, -62.80178"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "0, 2.462019, 0.9550045, -108.0523"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      }
+     ],
+     "note": "Every field that holds something, read by nibabel."
+    },
+    {
+     "id": "par-coronal-header-same",
+     "title": "The NIfTI header, the replica against the original: what is the same",
+     "columns": [
+      {
+       "label": "Field"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`sizeof_hdr`",
+       "cells": [
+        {
+         "text": "348"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`regular`",
+       "cells": [
+        {
+         "text": "r"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`dim`",
+       "cells": [
+        {
+         "text": "4, 80, 80, 32, 3, 1, 1, 1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`datatype`",
+       "cells": [
+        {
+         "text": "4"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`bitpix`",
+       "cells": [
+        {
+         "text": "16"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`scl_slope`",
+       "cells": [
+        {
+         "text": "nan"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`scl_inter`",
+       "cells": [
+        {
+         "text": "nan"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`xyzt_units`",
+       "cells": [
+        {
+         "text": "10"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`descrip`",
+       "cells": [
+        {
+         "text": "Time=0.000"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qform_code`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`sform_code`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`qoffset_x`",
+       "cells": [
+        {
+         "text": "95.75"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`srow_x`",
+       "cells": [
+        {
+         "text": "-2.5, 0, -0, 95.75"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`magic`",
+       "cells": [
+        {
+         "text": "n+1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "fold": "**14 fields**: the replica's value is the program's, in both modes."
+    },
+    {
+     "id": "par-coronal-sidecar",
+     "title": "The BIDS sidecar, the replica against the original: what differs by default",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`ImageOrientationPatientDICOM`",
+       "cells": [
+        {
+         "text": "[1, 0, 0, 0, 0.984808, 0.173648]"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "[1, 0, 0, 0, 0.173648, -0.984808]"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftware`",
+       "cells": [
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"dcm2niix\""
+        },
+        {
+         "text": "\"larmorx (dcm2niix)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`ConversionSoftwareVersion`",
+       "cells": [
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211\""
+        },
+        {
+         "text": "\"v1.0.20241211 (larmorx 0.1.0-rc.1)\""
+        },
+        {
+         "text": "its own name"
+        }
+       ]
+      },
+      {
+       "head": "`RepetitionTime`",
+       "cells": [
+        {
+         "text": "—"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "2"
+        },
+        {
+         "verdict": "d13"
+        }
+       ]
+      }
+     ],
+     "note": "Every key of the three files (—: not there)."
+    },
+    {
+     "id": "par-coronal-sidecar-same",
+     "title": "The BIDS sidecar, the replica against the original: what is the same",
+     "columns": [
+      {
+       "label": "Key"
+      },
+      {
+       "label": "dcm2niix v1.0.20241211"
+      },
+      {
+       "label": "replica, reproduce"
+      },
+      {
+       "label": "replica, fix"
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "`Manufacturer`",
+       "cells": [
+        {
+         "text": "\"Philips\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PatientPosition`",
+       "cells": [
+        {
+         "text": "\"FFP\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`ProtocolName`",
+       "cells": [
+        {
+         "text": "\"WIPEPI\""
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`SeriesNumber`",
+       "cells": [
+        {
+         "text": "15"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`AcquisitionNumber`",
+       "cells": [
+        {
+         "text": "15"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PhilipsRescaleSlope`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PhilipsRescaleIntercept`",
+       "cells": [
+        {
+         "text": "0"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`PhilipsScaleSlope`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`UsePhilipsFloatNotDisplayScaling`",
+       "cells": [
+        {
+         "text": "1"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      },
+      {
+       "head": "`EchoTime`",
+       "cells": [
+        {
+         "text": "0.03"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "text": "the same"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "fold": "**10 keys**: the replica's value is the program's, in both modes."
+    }
+   ],
+   "provenance": [
+    "Data: made by validation/investigations/dcm2niix/made_phantom.py, Apache-2.0",
+    "Inputs: phantom_coronal.PAR (sha256 c88b0fc30a9472d8…); phantom_coronal.REC (sha256 c10e63bb967c54c0…)",
+    "Runs: figures cache entry `dcm2niix/par-coronal`, computed 2026-12-25T00:01:44+00:00 with larmorx `6006ccf6d802`; dcm2niix v1.0.20241211 (with its decoders for JPEG 2000 and JPEG-LS); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "grid": {
+    "shape": [
+     81,
+     92,
+     92
+    ],
+    "spacing": [
+     2.5,
+     2.5,
+     2.5
+    ],
+    "to_file": [
+     [
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      2.5,
+      0.0,
+      0.0,
+      -102.4683
+     ],
+     [
+      0.0,
+      2.5,
+      0.0,
+      -107.4683
+     ],
+     [
+      0.0,
+      0.0,
+      2.5,
+      -109.9683
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     81,
+     92,
+     92
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "c3ad3d267ee7b473ddf9feac.bin",
+    "dtype": "u1",
+    "bytes": 688
+   },
+   "outputs": [
+    {
+     "id": "image",
+     "label": "First volume",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "image, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 420.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 950.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "truth",
+     "role": "input",
+     "label": "The files, placed as they say",
+     "sub": "the lines' own positions and nibabel's formula",
+     "arrays": {
+      "all": {
+       "blob": "6103f588777397c15f4fb8bb.bin",
+       "dtype": "i2",
+       "bytes": 14403
+      }
+     },
+     "window": [
+      0.0,
+      420.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "original",
+     "role": "original",
+     "label": "dcm2niix v1.0.20241211",
+     "sub": "as built, with its decoders",
+     "arrays": {
+      "image": {
+       "blob": "95926a3a3662e7cf68aa8a75.bin",
+       "dtype": "i2",
+       "bytes": 12695
+      }
+     },
+     "own": {
+      "image": [
+       0.0,
+       420.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "reproduce",
+     "role": "larmorx",
+     "label": "replica, reproduce",
+     "sub": "larmorx, Apache-2.0, the program's defects kept",
+     "arrays": {
+      "image": {
+       "same": "original:image",
+       "dtype": "i2"
+      }
+     },
+     "own": {
+      "image": [
+       0.0,
+       420.0
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "fix",
+     "role": "larmorx",
+     "label": "replica, fix (the default)",
+     "sub": "larmorx, Apache-2.0",
+     "arrays": {
+      "image": {
+       "same": "truth:all",
+       "dtype": "i2"
+      }
+     },
+     "own": {
+      "image": [
+       0.0,
+       420.0
+      ]
+     },
+     "port": "replica"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "original-truth",
+     "a": "original",
+     "b": "truth",
+     "kind": "variability",
+     "label": "dcm2niix v1.0.20241211 − the files",
+     "role_label": "the original against the known answer",
+     "metrics": {
+      "image": {
+       "identical": false,
+       "voxels": 685584,
+       "differ": 55424,
+       "share": 0.0808420266517305,
+       "max_abs": 730.0,
+       "at": [
+        39,
+        40,
+        63
+       ],
+       "a_at": 220.0,
+       "b_at": 950.0,
+       "rms": 94.65590015326968,
+       "range": 950.0,
+       "max_rel_range": 0.7684210526315789,
+       "one_minus_ncc": 0.33110388034140303,
+       "at_display": [
+        39,
+        40,
+        63
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 730.0,
+       "at": [
+        39,
+        40,
+        63
+       ],
+       "a": 220.0,
+       "b": 950.0,
+       "differ": 55424
+      }
+     },
+     "reason": "DCM-109: turned by the word, not by the positions; every voxel but the middle lies wrong.",
+     "port": "original"
+    },
+    {
+     "id": "reproduce-original",
+     "a": "reproduce",
+     "b": "original",
+     "kind": "main",
+     "label": "replica (reproduce) − dcm2niix v1.0.20241211",
+     "role_label": "the replica against the original",
+     "metrics": {
+      "image": {
+       "identical": true,
+       "voxels": 685584,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 950.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one of them.",
+     "port": "replica"
+    },
+    {
+     "id": "fix-original",
+     "a": "fix",
+     "b": "original",
+     "kind": "main",
+     "label": "replica (fix) − dcm2niix v1.0.20241211",
+     "role_label": "the replica against the original",
+     "metrics": {
+      "image": {
+       "identical": false,
+       "voxels": 685584,
+       "differ": 55424,
+       "share": 0.0808420266517305,
+       "max_abs": 730.0,
+       "at": [
+        39,
+        40,
+        63
+       ],
+       "a_at": 950.0,
+       "b_at": 220.0,
+       "rms": 94.65590015326968,
+       "range": 950.0,
+       "max_rel_range": 0.7684210526315789,
+       "one_minus_ncc": 0.33110388034140303,
+       "at_display": [
+        39,
+        40,
+        63
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 730.0,
+       "at": [
+        39,
+        40,
+        63
+       ],
+       "a": 950.0,
+       "b": 220.0,
+       "differ": 55424
+      }
+     },
+     "verdict": "d13",
+     "reason": "DCM-109 corrected: the image is turned as its slices' positions say.",
+     "port": "replica"
+    },
+    {
+     "id": "fix-truth",
+     "a": "fix",
+     "b": "truth",
+     "kind": "main",
+     "label": "replica (fix) − the files",
+     "role_label": "the replica against the known answer",
+     "metrics": {
+      "image": {
+       "identical": true,
+       "voxels": 685584,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 950.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "display": {
+      "image": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "Every voxel at the place its line tells.",
+     "port": "replica"
+    }
+   ],
+   "default": {
+    "output": "image",
+    "plane": "sagittal",
+    "voxel": [
+     41,
+     43,
+     62
+    ],
+    "panels": [
+     "truth",
+     "original",
+     "reproduce",
+     "fix"
+    ],
+    "diffs": [
+     "original-truth",
+     "fix-truth"
+    ],
+    "compare": {
+     "a": "original",
+     "b": "fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "sagittal",
+    "slice": 41,
+    "aspect": 1.0,
+    "panels": {
+     "truth": "4374aab406dfe6155f489a7e.webp",
+     "original": "37f6be357fb2344c1639f574.webp",
+     "reproduce": "37f6be357fb2344c1639f574.webp",
+     "fix": "4374aab406dfe6155f489a7e.webp"
+    },
+    "diffs": {
+     "original-truth": "da1076736a8884bb7e7704d2.webp"
+    },
+    "ranges": {
+     "original-truth": 730.0
+    },
+    "caption": "Sagittal slice 42 of 81; the small ellipsoid is the phantom's front, and the bar inside points to its top."
+   },
+   "order": {
+    "panels": [
+     "truth",
+     "original",
+     "reproduce",
+     "fix"
+    ],
+    "diffs": [
+     "original-truth",
+     "reproduce-original",
+     "fix-original",
+     "fix-truth"
+    ],
+    "groups": [
+     [
+      "The original against the known answer",
+      [
+       "original-truth"
+      ]
+     ],
+     [
+      "The replica against the original",
+      [
+       "reproduce-original",
+       "fix-original"
+      ]
+     ],
+     [
+      "The replica against the known answer",
+      [
+       "fix-truth"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "In `reproduce` the replica gives dcm2niix's image, bit for bit: the phantom is tipped forward, its top in front and its front below. By default the replica believes the positions (DCM-109), and every voxel lies where the file says. It also keeps the repetition time, 2 s, which dcm2niix loses for every PAR file of several volumes (DCM-104).",
+    "verdicts": [
+     {
+      "diff": "fix-original",
+      "port": "replica",
+      "verdict": "d13"
+     }
+    ]
+   },
+   "credits": []
+  }
+ ],
+ "fold_same": true,
+ "category_labels": {
+  "public": "public validation sets",
+  "samples": "nibabel's PAR files",
+  "made": "made DICOM series",
+  "command": "the command line",
+  "foreign": "made PAR/REC and ECAT 7 files",
+  "codecs": "made JPEG 2000 and JPEG-LS series",
+  "function": "the Python function",
+  "difftest": "random testing's permanent cases"
+ },
+ "presentation": "writing-guide",
+ "credits": {}
+}
