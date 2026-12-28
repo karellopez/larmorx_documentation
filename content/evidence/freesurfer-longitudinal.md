@@ -83,7 +83,7 @@ A case is a group of command lines, up to several hundred, and counts as identic
 
 ## Speed {#speed}
 
-For the vote FreeSurfer asks for each voxel's labels and brightness one by one. The clean room takes a row of voxels at a time, on several threads, and reads a session's volumes side by side.
+FreeSurfer brings each session's volumes into the template's space voxel by voxel, and weighs every session at every voxel. The clean room moves whole rows, and weighs the sessions only where their labels differ.
 
 {{ ev.speed('freesurfer-longitudinal') }}
 
@@ -103,5 +103,5 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 ## History {#history}
 
 - **2026-12-27**: the three clean rooms.
-- **2026-12-28**: `mri_fuse_segmentations` reads a session's volumes side by side.
+- **2026-12-28**: `mri_fuse_segmentations` weighs the sessions only where their labels differ, and is some twelve times faster than before on recon-all's own call.
 - **2026-12-28**: this page.

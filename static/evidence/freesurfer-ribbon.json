@@ -3,7 +3,7 @@
  "tool": "freesurfer-ribbon",
  "title": "mris_volmask and mri_surf2volseg",
  "provenance": {
-  "exporter": "05ed7c1f185c286aff03728177be180d7340f041-dirty",
+  "exporter": "2bd80b071e885b43a5b479a819a590736c5bd8a1-dirty",
   "records": [
    {
     "path": "docs/validation/freesurfer-volmask.json",
@@ -30,7 +30,12 @@
     "larmorx_commit": "3aff42bd6d65"
    }
   ],
-  "benchmarks": [],
+  "benchmarks": [
+   {
+    "path": "validation/investigations/freesurfer-cleanroom-measures/page_times.json",
+    "sha256": "abf69e031e8e0d7237ebdb2e185a0f6ea48e7668ef70831595fef4eebf154841"
+   }
+  ],
   "cache": [
    {
     "entry": "freesurfer-ribbon/ribbon-ds000005-sub-01-classic",
@@ -961,7 +966,7 @@
   {
    "id": "mris-volmask/random-smoke",
    "category": "random",
-   "description": "30 command lines: 30 lines drawn with volumes made for them",
+   "description": "30 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mris-volmask": {
@@ -975,7 +980,7 @@
   {
    "id": "mris-volmask/random-standard",
    "category": "random",
-   "description": "400 command lines: 400 lines drawn with volumes made for them",
+   "description": "400 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mris-volmask": {
@@ -1327,7 +1332,7 @@
   {
    "id": "mri-surf2volseg/random-smoke",
    "category": "random",
-   "description": "12 command lines: 12 lines drawn with volumes made for them",
+   "description": "12 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mri-surf2volseg": {
@@ -1341,7 +1346,7 @@
   {
    "id": "mri-surf2volseg/random-standard",
    "category": "random",
-   "description": "150 command lines: 150 lines drawn with volumes made for them",
+   "description": "150 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mri-surf2volseg": {
@@ -3099,7 +3104,7 @@
   {
    "id": "aparc-ds000005",
    "title": "The regions of the cortex in the volume: aparc+aseg.mgz",
-   "summary": "Before the call the cortex has one label on each side. The regions are known on the surface, vertex by vertex. Each voxel of the cortex gets the region of the vertex it belongs to. fMRIPrep reads this volume.",
+   "summary": "Before the call the cortex has one label on each side. The regions are known on the surface, vertex by vertex. Each voxel of the cortex gets the region of the vertex it belongs to. fMRIPrep takes this volume over into its results.",
    "facts": [
     {
      "label": "Data",
@@ -15047,7 +15052,109 @@
    ]
   }
  ],
- "speed": null,
+ "speed": {
+  "title": "Speed, clean rooms against the original: FreeSurfer 8.2.0",
+  "axis": [
+   0.1,
+   1000.0
+  ],
+  "ticks": [
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ],
+   [
+    100.0,
+    "100 s"
+   ],
+   [
+    1000.0,
+    "1000 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "mris_volmask: the ribbon of a head",
+    "input": "the ribbon of a head",
+    "seconds": {
+     "original|1": 275.548,
+     "original|4": 288.052,
+     "clean-room|1": 1.397,
+     "clean-room|4": 0.77
+    },
+    "speedup": 374.09350649350654
+   },
+   {
+    "label": "mri_surf2volseg: aseg corrected by the ribbon",
+    "input": "aseg corrected by the ribbon",
+    "seconds": {
+     "original|1": 11.307,
+     "original|4": 6.907,
+     "clean-room|1": 0.632,
+     "clean-room|4": 0.266
+    },
+    "speedup": 25.966165413533833
+   },
+   {
+    "label": "mri_surf2volseg: the cortex's regions",
+    "input": "the cortex's regions",
+    "seconds": {
+     "original|1": 188.954,
+     "original|4": 53.401,
+     "clean-room|1": 1.787,
+     "clean-room|4": 0.689
+    },
+    "speedup": 77.50507982583456
+   },
+   {
+    "label": "mri_surf2volseg: the white matter's regions",
+    "input": "the white matter's regions",
+    "seconds": {
+     "original|1": 47.438,
+     "original|4": 35.161,
+     "clean-room|1": 1.785,
+     "clean-room|4": 0.965
+    },
+    "speedup": 36.436269430051816
+   }
+  ],
+  "note": "2026-12-28, first times, on a machine busy with other work (32 threads, load 20 to 77); times on a quiet machine replace them. The two programs in turns, the least of 3 runs each; FreeSurfer's one run where it takes more than half a minute.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads."
+ },
  "presentation": "writing-guide",
  "fold_same": true,
  "cases_credits": [

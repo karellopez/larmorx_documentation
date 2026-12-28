@@ -3,7 +3,7 @@
  "tool": "freesurfer-mris-convert",
  "title": "mris_convert",
  "provenance": {
-  "exporter": "05ed7c1f185c286aff03728177be180d7340f041-dirty",
+  "exporter": "2bd80b071e885b43a5b479a819a590736c5bd8a1-dirty",
   "records": [
    {
     "path": "docs/validation/freesurfer-surface-convert.json",
@@ -18,7 +18,12 @@
     "larmorx_commit": "da4cc2c03556"
    }
   ],
-  "benchmarks": [],
+  "benchmarks": [
+   {
+    "path": "validation/investigations/freesurfer-cleanroom-measures/page_times.json",
+    "sha256": "abf69e031e8e0d7237ebdb2e185a0f6ea48e7668ef70831595fef4eebf154841"
+   }
+  ],
   "cache": [
    {
     "entry": "freesurfer-mris-convert/to-scanner",
@@ -1910,7 +1915,7 @@
   {
    "id": "mris-convert/random-smoke",
    "category": "random",
-   "description": "25 command lines: 25 lines drawn with volumes made for them",
+   "description": "25 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mris-convert": {
@@ -1924,7 +1929,7 @@
   {
    "id": "mris-convert/random-standard",
    "category": "random",
-   "description": "400 command lines: 400 lines drawn with volumes made for them",
+   "description": "400 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mris-convert": {
@@ -3438,7 +3443,105 @@
    ]
   }
  ],
- "speed": null,
+ "speed": {
+  "title": "Speed, clean rooms against the original: FreeSurfer 8.2.0",
+  "axis": [
+   0.01,
+   10.0
+  ],
+  "ticks": [
+   [
+    0.01,
+    "0.01 s"
+   ],
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "mris_convert: a surface to GIFTI",
+    "input": "a surface to GIFTI",
+    "seconds": {
+     "original|1": 1.114,
+     "original|4": 0.848,
+     "clean-room|1": 0.424,
+     "clean-room|4": 0.409
+    },
+    "speedup": 2.073349633251834
+   },
+   {
+    "label": "mris_convert: the thickness to GIFTI",
+    "input": "the thickness to GIFTI",
+    "seconds": {
+     "original|1": 0.589,
+     "original|4": 0.562,
+     "clean-room|1": 0.036,
+     "clean-room|4": 0.037
+    },
+    "speedup": 15.189189189189191
+   },
+   {
+    "label": "mris_convert: the volume at each vertex",
+    "input": "the volume at each vertex",
+    "seconds": {
+     "original|1": 1.604,
+     "original|4": 1.096,
+     "clean-room|1": 0.07,
+     "clean-room|4": 0.059
+    },
+    "speedup": 18.57627118644068
+   },
+   {
+    "label": "mris_convert: a finer surface",
+    "input": "a finer surface",
+    "seconds": {
+     "original|1": 3.824,
+     "original|4": 2.74,
+     "clean-room|1": 0.688,
+     "clean-room|4": 0.538
+    },
+    "speedup": 5.092936802973978
+   }
+  ],
+  "note": "2026-12-28, first times, on a machine busy with other work (32 threads, load 20 to 77); times on a quiet machine replace them. The two programs in turns, the least of 3 runs each; FreeSurfer's one run where it takes more than half a minute.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads."
+ },
  "presentation": "writing-guide",
  "fold_same": true,
  "cases_credits": [

@@ -30,7 +30,7 @@ By this point recon-all has two surfaces around each hemisphere: the white surfa
 - **`mris_volmask`** gives each voxel a side: inside the white surface, between the two surfaces, or outside. What lies between them is the cortex's ribbon. recon-all calls it once a head.
 - **`mri_surf2volseg`** goes on from there, in five calls. The first corrects the labels of the volume by the ribbon. The next three name each voxel of the cortex after its region, in three ways of dividing the cortex. The last names the white matter below each region.
 
-fMRIPrep reads two of these volumes: `ribbon.mgz` and `aparc+aseg.mgz`.
+fMRIPrep takes two of these volumes over into its results: `aseg.mgz`, corrected by the first call, and `aparc+aseg.mgz`.
 
 ```bash
 larmorx freesurfer mris_volmask --aseg_name aseg.presurf --label_left_white 2 --label_left_ribbon 3 --label_right_white 41 --label_right_ribbon 42 --save_ribbon <subject>

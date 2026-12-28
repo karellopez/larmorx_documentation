@@ -2,8 +2,8 @@
 title: mris_convert
 kicker: Evidence · FreeSurfer
 lede: >-
-  `mris_convert` writes a surface, and what lies on it, in another format. Every surface and every map of the cortex that
-  fMRIPrep hands on comes out of one of its calls. The clean room (`larmorx`) gives FreeSurfer 8.2.0's files, every number
+  `mris_convert` writes a surface, and what lies on it, in another format. The surfaces of a head that fMRIPrep hands on,
+  and the maps of their folds and thickness, come out of its calls. The clean room (`larmorx`) gives FreeSurfer 8.2.0's files, every number
   and every word but the date.
 description: >-
   How LARMORX's clean room of FreeSurfer's mris_convert compares with FreeSurfer 8.2.0: the conversions sMRIPrep makes for

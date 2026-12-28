@@ -3,7 +3,7 @@
  "tool": "freesurfer-transforms",
  "title": "Transforms put together",
  "provenance": {
-  "exporter": "05ed7c1f185c286aff03728177be180d7340f041-dirty",
+  "exporter": "2bd80b071e885b43a5b479a819a590736c5bd8a1-dirty",
   "records": [
    {
     "path": "docs/validation/freesurfer-small-transforms.json",
@@ -18,7 +18,12 @@
     "larmorx_commit": "a5da3bc8c484"
    }
   ],
-  "benchmarks": [],
+  "benchmarks": [
+   {
+    "path": "validation/investigations/freesurfer-cleanroom-measures/page_times.json",
+    "sha256": "abf69e031e8e0d7237ebdb2e185a0f6ea48e7668ef70831595fef4eebf154841"
+   }
+  ],
   "cache": [
    {
     "entry": "freesurfer-transforms/inverse-test",
@@ -1810,7 +1815,7 @@
   {
    "id": "mri-concatenate-lta/random-smoke",
    "category": "random",
-   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "description": "20 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mri-concatenate-lta": {
@@ -1824,7 +1829,7 @@
   {
    "id": "mri-concatenate-lta/random-standard",
    "category": "random",
-   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "description": "300 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mri-concatenate-lta": {
@@ -1908,7 +1913,7 @@
   {
    "id": "mri-matrix-multiply/random-smoke",
    "category": "random",
-   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "description": "20 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mri-matrix-multiply": {
@@ -1922,7 +1927,7 @@
   {
    "id": "mri-matrix-multiply/random-standard",
    "category": "random",
-   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "description": "300 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "mri-matrix-multiply": {
@@ -1964,7 +1969,7 @@
   {
    "id": "avi2talxfm/random-smoke",
    "category": "random",
-   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "description": "20 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "avi2talxfm": {
@@ -1978,7 +1983,7 @@
   {
    "id": "avi2talxfm/random-standard",
    "category": "random",
-   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "description": "300 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "avi2talxfm": {
@@ -2048,7 +2053,7 @@
   {
    "id": "talairach-afd/random-smoke",
    "category": "random",
-   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "description": "20 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "talairach-afd": {
@@ -2062,7 +2067,7 @@
   {
    "id": "talairach-afd/random-standard",
    "category": "random",
-   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "description": "300 command lines drawn with volumes made for them",
    "command": "",
    "results": {
     "talairach-afd": {
@@ -2644,7 +2649,86 @@
   }
  ],
  "examples": [],
- "speed": null,
+ "speed": {
+  "title": "Speed, clean rooms against the original: FreeSurfer 8.2.0",
+  "axis": [
+   0.001,
+   0.01
+  ],
+  "ticks": [
+   [
+    0.001,
+    "0.001 s"
+   ],
+   [
+    0.01,
+    "0.01 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "mri_concatenate_lta: a transform turned round",
+    "input": "a transform turned round",
+    "seconds": {
+     "original|1": 0.003,
+     "original|4": 0.004,
+     "clean-room|1": 0.002,
+     "clean-room|4": 0.002
+    },
+    "speedup": 2.0
+   },
+   {
+    "label": "talairach_afd: a head",
+    "input": "a head",
+    "seconds": {
+     "original|1": 0.004,
+     "original|4": 0.003,
+     "clean-room|1": 0.003,
+     "clean-room|4": 0.002
+    },
+    "speedup": 1.5
+   },
+   {
+    "label": "mri_matrix_multiply: two transforms",
+    "input": "two transforms",
+    "seconds": {
+     "original|1": 0.002,
+     "original|4": 0.002,
+     "clean-room|1": 0.001,
+     "clean-room|4": 0.001
+    },
+    "speedup": 2.0
+   }
+  ],
+  "note": "2026-12-28, first times, on a machine busy with other work (32 threads, load 20 to 77); times on a quiet machine replace them. The two programs in turns, the least of 3 runs each; FreeSurfer's one run where it takes more than half a minute.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads."
+ },
  "presentation": "writing-guide",
  "fold_same": true,
  "cases_credits": [
