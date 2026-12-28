@@ -19,10 +19,10 @@ reference:
     crates/larmorx-ants/src/cli/atropos.rs: "9499a47e87adb516"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     docs/api/ants-atropos.md: "32ba0d7549d8c1c7"
     python/larmorx/ants/atropos.py: "738a7e61bdbeccb5"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}

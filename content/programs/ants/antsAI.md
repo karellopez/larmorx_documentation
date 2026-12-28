@@ -19,10 +19,10 @@ reference:
     crates/larmorx-ants/src/cli/ai.rs: "cb20ae779fa3ff5c"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     docs/api/ants-ai.md: "5735fd1ac297da8b"
     python/larmorx/ants/initializers.py: "bacadf661f34b676"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}

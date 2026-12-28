@@ -19,10 +19,10 @@ reference:
     crates/larmorx-ants/src/cli/image_math/mod.rs: "84a7c541406d7b0a"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     docs/api/ants-image-math.md: "65d2adb52254f0d5"
     python/larmorx/ants/image_math.py: "6f5def0b7a765aca"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}

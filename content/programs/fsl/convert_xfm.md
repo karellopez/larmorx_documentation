@@ -19,11 +19,11 @@ reference:
     CHANGELOG.md: "c863c7b2a619086c"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     crates/larmorx-fsl/src/cli/convert_xfm.rs: "04725ca060b5ef97"
     docs/api/fsl-flirt.md: "abc8e4a5001ff9ef"
     python/larmorx/fsl/flirt.py: "185eb1b0aa54582c"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}

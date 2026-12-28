@@ -18,11 +18,11 @@ reference:
     CHANGELOG.md: "c863c7b2a619086c"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     crates/larmorx-tedana/src/cli.rs: "ce00851fe6e9bc07"
     docs/api/tedana-t2smap.md: "26fcb5dca281c1d5"
     python/larmorx/tedana/t2smap.py: "b2d6b751ac619d49"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}

@@ -18,10 +18,10 @@ reference:
     crates/larmorx-ants/src/cli/smooth_image.rs: "243017d436806223"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     docs/api/ants-smooth-image.md: "5dbc8419432165d3"
     python/larmorx/ants/smoothing.py: "be224e100de8754e"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}

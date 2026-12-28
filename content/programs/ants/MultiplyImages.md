@@ -19,10 +19,10 @@ reference:
     crates/larmorx-ants/src/cli/multiply_images.rs: "28eca0a2384e76d3"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "8690cba51419f184"
+    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
     docs/api/ants-multiply-images.md: "87b90fe8a70b8d99"
     python/larmorx/ants/threshold.py: "2ee0e7e548c22b72"
-    validation/tools.toml: "0873aa21774c68d2"
+    validation/tools.toml: "90935cdc7f6fab41"
 ---
 
 ## What it does {#what-it-does}
