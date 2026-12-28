@@ -422,9 +422,10 @@
   P.colourBuffer = function (kind, id) {
     var key = this.paintKey(kind, id), p = kind === 'd' ? null : this.paintFor(id), range = kind === 'd' ? this.mapRange() : p ? p.range : 1;
     var palette = kind === 'd' ? (this.outputOf(this.s.output).kind === 'value' ? 'diverging' : 'sequential') : p ? p.palette : 'folds', name = key + '|' + range;
+    var regions = palette === 'regions' ? p.colors : null;
     if (this.colours[name]) return this.colours[name];
     var gl = renderer().gl, n = this.sf.vertices, out = new Uint8Array(3 * n), a = key ? this.arrays[key] : null;
-    for (var i = 0; i < n; i++) { var c = a ? this.colour(palette, a[i] / range) : [158, 153, 145]; out[3 * i] = c[0]; out[3 * i + 1] = c[1]; out[3 * i + 2] = c[2]; }
+    for (var i = 0; i < n; i++) { var c = regions ? regions[a[i]] || [200, 195, 186] : a ? this.colour(palette, a[i] / range) : [158, 153, 145]; out[3 * i] = c[0]; out[3 * i + 1] = c[1]; out[3 * i + 2] = c[2]; }
     var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, out, gl.STATIC_DRAW);
     this.colours[name] = b;
     return b;
@@ -464,11 +465,22 @@
     var el = this.K.el;
     return el('div', { class: 'ev-sf-bar' }, [el('span', { class: 'ev-cb-l', text: lo }), el('span', { class: 'ev-cb-bar', style: 'background:linear-gradient(90deg,' + stops.join(',') + ')' }), el('span', { class: 'ev-cb-r', text: hi }), el('span', { class: 'ev-cb-note', text: note })]);
   };
+  /* The regions' names in their colours (a paint's `colors`: value -> [r, g, b, name]). */
+  P.names = function (p) {
+    var el = this.K.el;
+    return el('div', { class: 'ev-sf-names' }, Object.keys(p.colors).map(function (v) {
+      var c = p.colors[v];
+      return el('span', { class: 'ev-sf-name' }, [el('i', { style: 'background:rgb(' + c.slice(0, 3).join(',') + ')' }), c[3]]);
+    }).concat([el('span', { class: 'ev-cb-note', text: p.label + (p.note ? ': ' + p.note : '') })]));
+  };
   P.drawLegend = function () {
     var p = this.paintOf(this.s.paint), sig = this.K.sig, unit = p.unit ? ' ' + p.unit : '', o = this.outputOf(this.s.output), u = o.unit ? ' ' + o.unit : '';
     this.legend.innerHTML = '';
-    var ends = p.ends || [(p.palette === 'sequential' ? '0' : this.K.MINUS + sig(p.range)), (p.palette === 'sequential' ? '' : '+') + sig(p.range) + unit];
-    this.legend.appendChild(this.bar(p.palette, ends[0], ends[1], p.label + (p.note ? ': ' + p.note : '')));
+    if (p.palette === 'regions') this.legend.appendChild(this.names(p));
+    else {
+      var ends = p.ends || [(p.palette === 'sequential' ? '0' : this.K.MINUS + sig(p.range)), (p.palette === 'sequential' ? '' : '+') + sig(p.range) + unit];
+      this.legend.appendChild(this.bar(p.palette, ends[0], ends[1], p.label + (p.note ? ': ' + p.note : '')));
+    }
     if (this.s.mode === 'grid' && this.cells.some(function (c) { return c.kind === 'd' && !c.same; })) {
       var value = o.kind === 'value', r = sig(this.mapRange());
       this.legend.appendChild(this.bar(value ? 'diverging' : 'sequential', value ? this.K.MINUS + r : '0', (value ? '+' : '') + r + u + ' or more', o.map_note));
@@ -485,6 +497,7 @@
       var a = self.arrays[p.id + ':' + key];
       if (!a) { wait.push(p.id + ':' + key); return; }
       var text = o.kind === 'value' ? K.f32(a[i]) + unit : K.f32(a[3 * i]) + ', ' + K.f32(a[3 * i + 1]) + ', ' + K.f32(a[3 * i + 2]);
+      if (o.names && o.names[a[i]]) text = o.names[a[i]] + ' (' + text + ')';
       rows.push(el('tr', {}, [el('th', { scope: 'row', text: p.label + (p.sub ? ', ' + p.sub : '') }), el('td', { class: 'n', text: text })]));
     });
     if (wait.length) { Promise.all(wait.map(function (k) { return self.load(k); })).then(function () { self.drawReadout(); }); return; }
