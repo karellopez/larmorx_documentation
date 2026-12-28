@@ -1,0 +1,4052 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-surface-labels",
+ "title": "mri_label2label and mris_label2annot",
+ "provenance": {
+  "exporter": "05ed7c1f185c286aff03728177be180d7340f041-dirty",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-label2label.json",
+    "sha256": "ae5a7677a9cb0637fee38e862122c020cde0270580efd7dcd008465a54dc5764",
+    "generated": "2026-12-27",
+    "larmorx_commit": "3cba489036f2"
+   },
+   {
+    "path": "docs/validation/freesurfer-label2label.md",
+    "sha256": "079db7125637576eb9e520a88095671cb35a7eb29235e50f2990334225ce840e",
+    "generated": "2026-12-27",
+    "larmorx_commit": "3cba489036f2"
+   },
+   {
+    "path": "docs/validation/freesurfer-label2annot.json",
+    "sha256": "a00aa8aeb322c18daa823f67c5628f843c2d11ee02353c943aa30a83baa14ba3",
+    "generated": "2026-12-27",
+    "larmorx_commit": "3aff42bd6d65"
+   },
+   {
+    "path": "docs/validation/freesurfer-label2annot.md",
+    "sha256": "248fa7ac81122816a21f36bffec62aa336d8839c42f079f3e78bf34d8798c66d",
+    "generated": "2026-12-27",
+    "larmorx_commit": "3aff42bd6d65"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-surface-labels/cortex-ds000005-lh",
+    "description": "recon-all's mri_label2label call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:14:29+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_label2label",
+       "--label-cortex",
+       "../surf/lh.white.preaparc",
+       "aseg.presurf.mgz",
+       "1",
+       "../label/lh.cortex+hipamyg.label"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 10.54
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mri_label2label",
+       "--label-cortex",
+       "../surf/lh.white.preaparc",
+       "aseg.presurf.mgz",
+       "1",
+       "../label/lh.cortex+hipamyg.label"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 9.69
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_label2label",
+       "--label-cortex",
+       "../surf/lh.white.preaparc",
+       "aseg.presurf.mgz",
+       "1",
+       "../label/lh.cortex+hipamyg.label"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.18
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_label2label",
+       "--label-cortex",
+       "../surf/lh.white.preaparc",
+       "aseg.presurf.mgz",
+       "1",
+       "../label/lh.cortex+hipamyg.label"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.74
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_label2label",
+       "--label-cortex",
+       "../surf/lh.white.preaparc",
+       "aseg.presurf.mgz",
+       "1",
+       "../label/lh.cortex+hipamyg.label"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.58
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-surface-labels/v1-ds000005-lh",
+    "description": "recon-all's mri_label2label call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:14:51+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_label2label",
+       "--srcsubject",
+       "fsaverage",
+       "--srclabel",
+       "<subjects>/fsaverage/label/lh.V1_exvivo.label",
+       "--trgsubject",
+       "sub-01",
+       "--trglabel",
+       "./lh.V1_exvivo.label",
+       "--hemi",
+       "lh",
+       "--regmethod",
+       "surface"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 3.17
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mri_label2label",
+       "--srcsubject",
+       "fsaverage",
+       "--srclabel",
+       "<subjects>/fsaverage/label/lh.V1_exvivo.label",
+       "--trgsubject",
+       "sub-01",
+       "--trglabel",
+       "./lh.V1_exvivo.label",
+       "--hemi",
+       "lh",
+       "--regmethod",
+       "surface"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 3.87
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_label2label",
+       "--srcsubject",
+       "fsaverage",
+       "--srclabel",
+       "<scratch>/fs-cleanroom-8/w/v1-ds000005-lh-t4/subjects/fsaverage/label/lh.V1_exvivo.label",
+       "--trgsubject",
+       "sub-01",
+       "--trglabel",
+       "./lh.V1_exvivo.label",
+       "--hemi",
+       "lh",
+       "--regmethod",
+       "surface"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_label2label",
+       "--srcsubject",
+       "fsaverage",
+       "--srclabel",
+       "<scratch>/fs-cleanroom-8/w/v1-ds000005-lh-t4/subjects/fsaverage/label/lh.V1_exvivo.label",
+       "--trgsubject",
+       "sub-01",
+       "--trglabel",
+       "./lh.V1_exvivo.label",
+       "--hemi",
+       "lh",
+       "--regmethod",
+       "surface"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.18
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_label2label",
+       "--srcsubject",
+       "fsaverage",
+       "--srclabel",
+       "<scratch>/fs-cleanroom-8/w/v1-ds000005-lh-t1/subjects/fsaverage/label/lh.V1_exvivo.label",
+       "--trgsubject",
+       "sub-01",
+       "--trglabel",
+       "./lh.V1_exvivo.label",
+       "--hemi",
+       "lh",
+       "--regmethod",
+       "surface"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.56
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-surface-labels/areas-ds000005-lh",
+    "description": "recon-all's mris_label2annot call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:15:12+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_label2annot",
+       "--s",
+       "sub-01",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.57
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_label2annot",
+       "--s",
+       "sub-01",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.65
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_label2annot",
+       "--s",
+       "sub-01",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.15
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_label2annot",
+       "--s",
+       "sub-01",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.11
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_label2annot",
+       "--s",
+       "sub-01",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.07
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-surface-labels/areas-ds005003-lh",
+    "description": "recon-all's mris_label2annot call on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:15:33+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_label2annot",
+       "--s",
+       "sub-RS001",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.63
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "mris_label2annot",
+       "--s",
+       "sub-RS001",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.93
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_label2annot",
+       "--s",
+       "sub-RS001",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_label2annot",
+       "--s",
+       "sub-RS001",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_label2annot",
+       "--s",
+       "sub-RS001",
+       "--hemi",
+       "lh",
+       "--ctab",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/colortable_BA.txt",
+       "--l",
+       "lh.BA1_exvivo.label",
+       "--l",
+       "lh.BA2_exvivo.label",
+       "--l",
+       "lh.BA3a_exvivo.label",
+       "--l",
+       "lh.BA3b_exvivo.label",
+       "--l",
+       "lh.BA4a_exvivo.label",
+       "--l",
+       "lh.BA4p_exvivo.label",
+       "--l",
+       "lh.BA6_exvivo.label",
+       "--l",
+       "lh.BA44_exvivo.label",
+       "--l",
+       "lh.BA45_exvivo.label",
+       "--l",
+       "lh.V1_exvivo.label",
+       "--l",
+       "lh.V2_exvivo.label",
+       "--l",
+       "lh.MT_exvivo.label",
+       "--l",
+       "lh.perirhinal_exvivo.label",
+       "--l",
+       "lh.entorhinal_exvivo.label",
+       "--a",
+       "BA_exvivo",
+       "--maxstatwinner",
+       "--noverbose"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.14
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-surface-labels --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "mri-label2label",
+   "label": "clean room against the original: FreeSurfer mri_label2label 8.2.0 (standard comparison)",
+   "short": "clean room: mri_label2label",
+   "record": "docs/validation/freesurfer-label2label.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 43,
+    "verdicts": {
+     "bit-identical": 43
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 12
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 29
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_label2label` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_label2label"
+  },
+  {
+   "id": "mris-label2annot",
+   "label": "clean room against the original: FreeSurfer mris_label2annot 8.2.0 (standard comparison)",
+   "short": "clean room: mris_label2annot",
+   "record": "docs/validation/freesurfer-label2annot.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 11,
+    "verdicts": {
+     "bit-identical": 11
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 3
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 6
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mris_label2annot` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mris_label2annot"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "whole volumes and surfaces",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random"
+ },
+ "cases": [
+  {
+   "id": "mri-label2label/messages",
+   "category": "lines",
+   "description": "44 command lines: the command line: the usage, the help, versions, unknown options, missing values, what does not go together",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/options",
+   "category": "lines",
+   "description": "43 command lines: every option with a value",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/flags",
+   "category": "lines",
+   "description": "22 command lines: the options without a value, and several together",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/labels",
+   "category": "lines",
+   "description": "34 command lines: labels with and without vertices, beyond the surface, empty",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/paint",
+   "category": "lines",
+   "description": "16 command lines: labels painted onto a surface",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/paths",
+   "category": "lines",
+   "description": "20 command lines: tksurfer's path files",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/masks",
+   "category": "lines",
+   "description": "22 command lines: source masks",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/volume",
+   "category": "lines",
+   "description": "14 command lines: the volume mapping",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/ico",
+   "category": "lines",
+   "description": "6 command lines: the icosahedron as source and target",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/direct",
+   "category": "lines",
+   "description": "48 command lines: an annotation taken from one head to another, and its regions' holes filled",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/cortex",
+   "category": "lines",
+   "description": "23 command lines: the label of the cortex from a segmentation",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/alone",
+   "category": "lines",
+   "description": "19 command lines: the options that are programs of their own",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/random-smoke",
+   "category": "random",
+   "description": "30 command lines: 30 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/random-standard",
+   "category": "random",
+   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/recorded-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   },
+   "example": "v1-ds000005"
+  },
+  {
+   "id": "mri-label2label/recorded-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/recorded-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/recorded-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/recorded-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/recorded-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000005-sub-01-classic-1thread",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000005-sub-01-v8",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000114-sub-01-classic-base",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000114-sub-01-classic-long",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000114-sub-01-classic-tp1",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000114-sub-01-classic-tp2",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000228-sub-pixar008-classic-1thread",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000228-sub-pixar008-v8",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds000256-sub-CTS203-classic-t2pial",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000256-sub-CTS203, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds002422-sub-02-classic-1thread",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds002422-sub-02-v8",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds004173-sub-603309-classic-1thread",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds004173-sub-603309-v8",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds005003-sub-RS001-classic-1thread",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds005003-sub-RS001-v8",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds005454-sub-16-classic-1thread",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-label2label/calls-ds005454-sub-16-v8",
+   "category": "recon-all",
+   "description": "labels of fsaverage on a recorded head",
+   "command": "",
+   "results": {
+    "mri-label2label": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/messages",
+   "category": "lines",
+   "description": "43 command lines: the command line: the usage, the help, versions, unknown options, missing values, what is lacking",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/options",
+   "category": "lines",
+   "description": "52 command lines: the labels and what decides between them",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/table",
+   "category": "lines",
+   "description": "22 command lines: the labels that the table names",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/random-smoke",
+   "category": "random",
+   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/random-standard",
+   "category": "random",
+   "description": "200 command lines: 200 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/recorded-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   },
+   "example": "areas-ds000005"
+  },
+  {
+   "id": "mris-label2annot/recorded-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/recorded-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/recorded-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mris-label2annot/recorded-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   },
+   "example": "areas-ds005003"
+  },
+  {
+   "id": "mris-label2annot/recorded-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mris-label2annot": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on recorded-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  }
+ ],
+ "cases_total": 54,
+ "tables": [],
+ "examples": [
+  {
+   "id": "cortex-ds000005",
+   "title": "The label of the whole cortex",
+   "summary": "A hemisphere's surface is closed, so a part of it runs where there is no cortex: through the corpus callosum and along the thalamus. The program looks at the labels of the volume around each vertex and leaves that part out. Everything recon-all measures afterwards is measured inside this label.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 49 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_label2label --label-cortex ../surf/lh.white.preaparc aseg.presurf.mgz 1 ../label/lh.cortex+hipamyg.label`"
+    },
+    {
+     "label": "The file",
+     "text": "`lh.cortex+hipamyg.label`: 117,120 of 123,004 vertices, each with its coordinates; every line of the text is the same"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_label2label took 10.5 s on 4 threads and 9.7 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "dcf413c8451b6555fd48d602.bin",
+      "dtype": "f4",
+      "bytes": 1146128
+     }
+    ],
+    "paints": [
+     {
+      "id": "value",
+      "label": "The label",
+      "range": 1.0,
+      "palette": "regions",
+      "unit": "",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "colors": {
+       "1": [
+        199,
+        103,
+        23,
+        "cortex, with hippocampus and amygdala"
+       ]
+      },
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "2a3d6d38bf0cea3120142a4c.bin",
+      "dtype": "f4",
+      "bytes": 411969
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "value",
+     "kind": "value",
+     "name": "cortex, with hippocampus and amygdala",
+     "label": "lh.cortex+hipamyg.label: cortex, with hippocampus and amygdala",
+     "unit": "",
+     "windows": [],
+     "where": "its value in each program's file",
+     "map_note": "The two values' difference, A − B",
+     "names": {
+      "1": "cortex, with hippocampus and amygdala"
+     }
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white.preaparc",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mri_label2label 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "value": {
+       "blob": "a3ef89d2c4e89595eb378f24.bin",
+       "dtype": "f4",
+       "bytes": 8438
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mri_label2label 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mri_label2label 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.0,
+       "b_at": 1.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.cortex+hipamyg.label`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_label2label 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.0,
+       "b_at": 1.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.cortex+hipamyg.label`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_label2label 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.0,
+       "b_at": 1.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.cortex+hipamyg.label`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.0,
+       "b_at": 1.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.cortex+hipamyg.label`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.0,
+       "b_at": 1.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.cortex+hipamyg.label`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mri_label2label 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.0,
+       "b_at": 1.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mri_label2label does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "value",
+    "shape": "inflated",
+    "paint": "value",
+    "side": "medial",
+    "vertex": 8840,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "00aa71fa2f5ab0a33e286e4f.webp",
+     "fs": "ad6d9bd4e6cecfb3fe3bd32b.webp",
+     "clean-fix": "ad6d9bd4e6cecfb3fe3bd32b.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its inner side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices of the hemisphere. The record's threshold: every line of the file FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.cortex+hipamyg.label (sha256 79bebfffe85bad31…); fs-1/lh.cortex+hipamyg.label (sha256 79bebfffe85bad31…); lh.white (sha256 3cc25ad692aaffa7…)",
+    "Runs: figures cache entry `freesurfer-surface-labels/cortex-ds000005-lh`, computed 2026-12-28T02:14:29+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "117,120 of 123,004 vertices are cortex, the same ones for FreeSurfer and for the clean room.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "v1-ds000005",
+   "title": "A label of the average brain on a head: the primary visual cortex",
+   "summary": "The label was made from brains whose visual cortex was mapped after death; each vertex carries how often it belonged to V1. The two heads' surfaces were aligned as spheres before, so each vertex of the label finds the nearest one on the new head, and the other way round where vertices were left over.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 120 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_label2label --srcsubject fsaverage --srclabel lh.V1_exvivo.label --trgsubject sub-01 --trglabel ./lh.V1_exvivo.label --hemi lh --regmethod surface`"
+    },
+    {
+     "label": "The file",
+     "text": "`lh.V1_exvivo.label`: 5,512 of 123,004 vertices, each with its coordinates; every line of the text is the same"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_label2label took 3.2 s on 4 threads and 3.9 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "dcf413c8451b6555fd48d602.bin",
+      "dtype": "f4",
+      "bytes": 1146128
+     }
+    ],
+    "paints": [
+     {
+      "id": "value",
+      "label": "Probability of V1",
+      "range": 1.0,
+      "palette": "sequential",
+      "unit": "",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "2a3d6d38bf0cea3120142a4c.bin",
+      "dtype": "f4",
+      "bytes": 411969
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "value",
+     "kind": "value",
+     "name": "Probability of V1",
+     "label": "lh.V1_exvivo.label: probability of v1",
+     "unit": "",
+     "windows": [],
+     "where": "its value in each program's file",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mri_label2label 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "value": {
+       "blob": "ee4bf29b23216c0b55f77f52.bin",
+       "dtype": "f4",
+       "bytes": 13368
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mri_label2label 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mri_label2label 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.V1_exvivo.label`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_label2label 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.V1_exvivo.label`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_label2label 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.V1_exvivo.label`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.V1_exvivo.label`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.V1_exvivo.label`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mri_label2label 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mri_label2label does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "value",
+    "shape": "inflated",
+    "paint": "value",
+    "side": "medial",
+    "vertex": 9919,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "00aa71fa2f5ab0a33e286e4f.webp",
+     "fs": "b4a7fe322ca4f4a8002e4428.webp",
+     "clean-fix": "b4a7fe322ca4f4a8002e4428.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its inner side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices of the hemisphere. The record's threshold: every line of the file FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.V1_exvivo.label (sha256 fafa339d086ef2f3…); fs-1/lh.V1_exvivo.label (sha256 fafa339d086ef2f3…); lh.white (sha256 ec891339bcf22057…)",
+    "Runs: figures cache entry `freesurfer-surface-labels/v1-ds000005-lh`, computed 2026-12-28T02:14:51+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "5,512 vertices carry the label, the same ones with the same numbers.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "areas-ds000005",
+   "title": "Fourteen labels joined into one annotation",
+   "summary": "Fourteen labels like the one above, each made for one area. Where several claim a vertex, the one with the highest probability wins.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 148 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_label2annot --s sub-01 --hemi lh --ctab colortable_BA.txt --l lh.BA1_exvivo.label --l lh.BA2_exvivo.label ... --a BA_exvivo --maxstatwinner --noverbose`"
+    },
+    {
+     "label": "The file",
+     "text": "`lh.BA_exvivo.annot`: 38,415 of 123,004 vertices in 14 regions; the colour table inside is the same too"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_label2annot took 0.6 s on 4 threads and 0.7 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "dcf413c8451b6555fd48d602.bin",
+      "dtype": "f4",
+      "bytes": 1146128
+     }
+    ],
+    "paints": [
+     {
+      "id": "value",
+      "label": "Areas",
+      "range": 1.0,
+      "palette": "regions",
+      "unit": "",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "colors": {
+       "1": [
+        0,
+        92,
+        23,
+        "BA1_exvivo"
+       ],
+       "2": [
+        131,
+        148,
+        255,
+        "BA2_exvivo"
+       ],
+       "3": [
+        0,
+        0,
+        255,
+        "BA3a_exvivo"
+       ],
+       "4": [
+        255,
+        102,
+        51,
+        "BA3b_exvivo"
+       ],
+       "5": [
+        196,
+        255,
+        20,
+        "BA4a_exvivo"
+       ],
+       "6": [
+        255,
+        51,
+        204,
+        "BA4p_exvivo"
+       ],
+       "7": [
+        1,
+        38,
+        153,
+        "BA6_exvivo"
+       ],
+       "8": [
+        153,
+        0,
+        38,
+        "BA44_exvivo"
+       ],
+       "9": [
+        115,
+        153,
+        0,
+        "BA45_exvivo"
+       ],
+       "10": [
+        153,
+        15,
+        0,
+        "V1_exvivo"
+       ],
+       "11": [
+        0,
+        214,
+        129,
+        "V2_exvivo"
+       ],
+       "12": [
+        155,
+        0,
+        153,
+        "MT_exvivo"
+       ],
+       "13": [
+        33,
+        150,
+        250,
+        "perirhinal_exvivo"
+       ],
+       "14": [
+        150,
+        33,
+        250,
+        "entorhinal_exvivo"
+       ]
+      },
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "2a3d6d38bf0cea3120142a4c.bin",
+      "dtype": "f4",
+      "bytes": 411969
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "value",
+     "kind": "value",
+     "name": "Areas",
+     "label": "lh.BA_exvivo.annot: areas",
+     "unit": "",
+     "windows": [],
+     "where": "its value in each program's file",
+     "map_note": "The two values' difference, A − B",
+     "names": {
+      "1": "BA1_exvivo",
+      "2": "BA2_exvivo",
+      "3": "BA3a_exvivo",
+      "4": "BA3b_exvivo",
+      "5": "BA4a_exvivo",
+      "6": "BA4p_exvivo",
+      "7": "BA6_exvivo",
+      "8": "BA44_exvivo",
+      "9": "BA45_exvivo",
+      "10": "V1_exvivo",
+      "11": "V2_exvivo",
+      "12": "MT_exvivo",
+      "13": "perirhinal_exvivo",
+      "14": "entorhinal_exvivo"
+     }
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_label2annot 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "value": {
+       "blob": "10373fd2e7e8613bc0d4dd85.bin",
+       "dtype": "f4",
+       "bytes": 25963
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_label2annot 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_label2annot 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_label2annot 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_label2annot 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_label2annot 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_label2annot does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "value",
+    "shape": "inflated",
+    "paint": "value",
+    "side": "lateral",
+    "vertex": 46796,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "3c5fd46c31e25362ca5cec09.webp",
+     "fs": "e207259d08aa4043366244f4.webp",
+     "clean-fix": "e207259d08aa4043366244f4.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its outer side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices of the hemisphere. The record's threshold: every line of the file FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.BA_exvivo.annot (sha256 3b1d0cbfef6ed673…); fs-1/lh.BA_exvivo.annot (sha256 3b1d0cbfef6ed673…); lh.white (sha256 ec891339bcf22057…)",
+    "Runs: figures cache entry `freesurfer-surface-labels/areas-ds000005-lh`, computed 2026-12-28T02:15:12+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "38,415 vertices belong to an area, each to the same one in both files.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "areas-ds005003",
+   "title": "The same areas on a hemisphere with a glioma",
+   "summary": "The tumour lies in the frontal lobe and pushes its folds aside.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds005003, sub-RS001 (CC0-1.0): an adult with a glioma; the left hemisphere, 172,151 vertices and 344,298 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 148 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_label2annot --s sub-RS001 --hemi lh --ctab colortable_BA.txt --l lh.BA1_exvivo.label --l lh.BA2_exvivo.label ... --a BA_exvivo --maxstatwinner --noverbose`"
+    },
+    {
+     "label": "The file",
+     "text": "`lh.BA_exvivo.annot`: 52,013 of 172,151 vertices in 14 regions; the colour table inside is the same too"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_label2annot took 0.6 s on 4 threads and 0.9 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 172151,
+    "faces": 344298,
+    "mesh": {
+     "blob": "1c100d02a05adc7fff4555bd.bin",
+     "dtype": "i4",
+     "bytes": 2223392,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e1b687839bf502e7507d1c87.bin",
+      "dtype": "f4",
+      "bytes": 1620193
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "8e51b631a96911e5b5caa3c0.bin",
+      "dtype": "f4",
+      "bytes": 1614397
+     }
+    ],
+    "paints": [
+     {
+      "id": "value",
+      "label": "Areas",
+      "range": 1.0,
+      "palette": "regions",
+      "unit": "",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "colors": {
+       "1": [
+        0,
+        92,
+        23,
+        "BA1_exvivo"
+       ],
+       "2": [
+        131,
+        148,
+        255,
+        "BA2_exvivo"
+       ],
+       "3": [
+        0,
+        0,
+        255,
+        "BA3a_exvivo"
+       ],
+       "4": [
+        255,
+        102,
+        51,
+        "BA3b_exvivo"
+       ],
+       "5": [
+        196,
+        255,
+        20,
+        "BA4a_exvivo"
+       ],
+       "6": [
+        255,
+        51,
+        204,
+        "BA4p_exvivo"
+       ],
+       "7": [
+        1,
+        38,
+        153,
+        "BA6_exvivo"
+       ],
+       "8": [
+        153,
+        0,
+        38,
+        "BA44_exvivo"
+       ],
+       "9": [
+        115,
+        153,
+        0,
+        "BA45_exvivo"
+       ],
+       "10": [
+        153,
+        15,
+        0,
+        "V1_exvivo"
+       ],
+       "11": [
+        0,
+        214,
+        129,
+        "V2_exvivo"
+       ],
+       "12": [
+        155,
+        0,
+        153,
+        "MT_exvivo"
+       ],
+       "13": [
+        33,
+        150,
+        250,
+        "perirhinal_exvivo"
+       ],
+       "14": [
+        150,
+        33,
+        250,
+        "entorhinal_exvivo"
+       ]
+      },
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.1069827675819397,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "2ed297cd3cdf180b19929399.bin",
+      "dtype": "f4",
+      "bytes": 576557
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "value",
+     "kind": "value",
+     "name": "Areas",
+     "label": "lh.BA_exvivo.annot: areas",
+     "unit": "",
+     "windows": [],
+     "where": "its value in each program's file",
+     "map_note": "The two values' difference, A − B",
+     "names": {
+      "1": "BA1_exvivo",
+      "2": "BA2_exvivo",
+      "3": "BA3a_exvivo",
+      "4": "BA3b_exvivo",
+      "5": "BA4a_exvivo",
+      "6": "BA4p_exvivo",
+      "7": "BA6_exvivo",
+      "8": "BA44_exvivo",
+      "9": "BA45_exvivo",
+      "10": "V1_exvivo",
+      "11": "V2_exvivo",
+      "12": "MT_exvivo",
+      "13": "perirhinal_exvivo",
+      "14": "entorhinal_exvivo"
+     }
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_label2annot 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "value": {
+       "blob": "8e9bc44c25418906084654ac.bin",
+       "dtype": "f4",
+       "bytes": 35006
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_label2annot 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mris_label2annot 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_label2annot 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_label2annot 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.BA_exvivo.annot`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mris_label2annot 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 14.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: mris_label2annot does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "value",
+    "shape": "inflated",
+    "paint": "value",
+    "side": "lateral",
+    "vertex": 73123,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "ec70ffe15b59c30c492e3278.webp",
+     "fs": "c74f10ab913779f0abce2abf.webp",
+     "clean-fix": "c74f10ab913779f0abce2abf.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its outer side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 172,151 vertices of the hemisphere. The record's threshold: every line of the file FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds005003, sub-RS001, CC0-1.0",
+    "Inputs: fs/lh.BA_exvivo.annot (sha256 9f6a37fb3adb01a5…); fs-1/lh.BA_exvivo.annot (sha256 9f6a37fb3adb01a5…); lh.white (sha256 0fc543284a94383f…)",
+    "Runs: figures cache entry `freesurfer-surface-labels/areas-ds005003-lh`, computed 2026-12-28T02:15:33+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "52,013 vertices belong to an area, each to the same one in both files.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds005003"
+   ]
+  }
+ ],
+ "speed": null,
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds005003",
+  "openneuro-ds000228",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005454",
+  "openneuro-ds000256"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}

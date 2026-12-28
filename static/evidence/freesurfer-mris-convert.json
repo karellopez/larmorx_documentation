@@ -1,0 +1,3544 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-mris-convert",
+ "title": "mris_convert",
+ "provenance": {
+  "exporter": "05ed7c1f185c286aff03728177be180d7340f041-dirty",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-surface-convert.json",
+    "sha256": "f9b3a796d6dcdaf7cfa1af8516f9696cc86032f93b340ab40ea5414b353036d5",
+    "generated": "2026-12-27",
+    "larmorx_commit": "da4cc2c03556"
+   },
+   {
+    "path": "docs/validation/freesurfer-surface-convert.md",
+    "sha256": "1153ee1a38c1d5fcd782fc6d700d36e7576523b4aef073d87cd5ae37cb2548ff",
+    "generated": "2026-12-27",
+    "larmorx_commit": "da4cc2c03556"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-mris-convert/to-scanner",
+    "description": "mris_convert --to-scanner s/surf/lh.white out/lh.white.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:00+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.49
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.66
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.53
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.53
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/regions",
+    "description": "mris_convert --annot s/label/lh.aparc.annot s/surf/lh.white out/lh.aparc.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:25+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.15
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.07
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-01",
+    "description": "mris_convert --to-scanner s/surf/lh.white out/lh.white.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:42+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.36
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.49
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.49
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.white",
+       "out/lh.white.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.47
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-02",
+    "description": "mris_convert --to-scanner s/surf/lh.pial out/lh.pial.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:45+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.pial",
+       "out/lh.pial.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.16
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.pial",
+       "out/lh.pial.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.48
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.pial",
+       "out/lh.pial.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.48
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--to-scanner",
+       "s/surf/lh.pial",
+       "out/lh.pial.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.46
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-03",
+    "description": "mris_convert s/surf/lh.sphere.reg out/lh.sphere.reg.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:48+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "s/surf/lh.sphere.reg",
+       "out/lh.sphere.reg.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.06
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.sphere.reg",
+       "out/lh.sphere.reg.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.34
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.sphere.reg",
+       "out/lh.sphere.reg.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.36
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.sphere.reg",
+       "out/lh.sphere.reg.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.34
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-04",
+    "description": "mris_convert -c s/surf/lh.thickness s/surf/lh.white out/lh.thickness.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "-c",
+       "s/surf/lh.thickness",
+       "s/surf/lh.white",
+       "out/lh.thickness.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.58
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-c",
+       "s/surf/lh.thickness",
+       "s/surf/lh.white",
+       "out/lh.thickness.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-c",
+       "s/surf/lh.thickness",
+       "s/surf/lh.white",
+       "out/lh.thickness.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-c",
+       "s/surf/lh.thickness",
+       "s/surf/lh.white",
+       "out/lh.thickness.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-05",
+    "description": "mris_convert -c s/surf/lh.sulc s/surf/lh.white out/lh.sulc.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:51+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "-c",
+       "s/surf/lh.sulc",
+       "s/surf/lh.white",
+       "out/lh.sulc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.73
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-c",
+       "s/surf/lh.sulc",
+       "s/surf/lh.white",
+       "out/lh.sulc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-c",
+       "s/surf/lh.sulc",
+       "s/surf/lh.white",
+       "out/lh.sulc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-c",
+       "s/surf/lh.sulc",
+       "s/surf/lh.white",
+       "out/lh.sulc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-06",
+    "description": "mris_convert --annot s/label/lh.aparc.annot s/surf/lh.white out/lh.aparc.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:52+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.64
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.07
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--annot",
+       "s/label/lh.aparc.annot",
+       "s/surf/lh.white",
+       "out/lh.aparc.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-07",
+    "description": "mris_convert --label s/label/lh.cortex.label cortex s/surf/lh.white out/lh.cortex.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:53+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--label",
+       "s/label/lh.cortex.label",
+       "cortex",
+       "s/surf/lh.white",
+       "out/lh.cortex.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.86
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--label",
+       "s/label/lh.cortex.label",
+       "cortex",
+       "s/surf/lh.white",
+       "out/lh.cortex.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--label",
+       "s/label/lh.cortex.label",
+       "cortex",
+       "s/surf/lh.white",
+       "out/lh.cortex.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--label",
+       "s/label/lh.cortex.label",
+       "cortex",
+       "s/surf/lh.white",
+       "out/lh.cortex.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-08",
+    "description": "mris_convert --volume s lh out/lh.volume.mgh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:30:08+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--volume",
+       "s",
+       "lh",
+       "out/lh.volume.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.99
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--volume",
+       "s",
+       "lh",
+       "out/lh.volume.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--volume",
+       "s",
+       "lh",
+       "out/lh.volume.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.11
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--volume",
+       "s",
+       "lh",
+       "out/lh.volume.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.07
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-09",
+    "description": "mris_convert --area s/surf/lh.white out/lh.area.mgh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:57+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--area",
+       "s/surf/lh.white",
+       "out/lh.area.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.92
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--area",
+       "s/surf/lh.white",
+       "out/lh.area.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.24
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--area",
+       "s/surf/lh.white",
+       "out/lh.area.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.23
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--area",
+       "s/surf/lh.white",
+       "out/lh.area.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.17
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-10",
+    "description": "mris_convert -n s/surf/lh.white out/lh.normals.mgh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:26:58+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "-n",
+       "s/surf/lh.white",
+       "out/lh.normals.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.88
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-n",
+       "s/surf/lh.white",
+       "out/lh.normals.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-n",
+       "s/surf/lh.white",
+       "out/lh.normals.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "-n",
+       "s/surf/lh.white",
+       "out/lh.normals.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-11",
+    "description": "mris_convert s/surf/lh.white out/lh.white.asc on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:27:00+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.asc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.12
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.asc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.14
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.asc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.16
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.asc"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.16
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-12",
+    "description": "mris_convert s/surf/lh.white out/lh.white.vtk on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:27:01+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.vtk"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.83
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.vtk"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.vtk"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.2
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.vtk"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.19
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-13",
+    "description": "mris_convert s/surf/lh.white out/lh.white.stl on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:27:03+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.stl"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.88
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.stl"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.stl"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "s/surf/lh.white",
+       "out/lh.white.stl"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.07
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-14",
+    "description": "mris_convert --upsample 1 1 s/surf/lh.white out/lh.white.fine on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:27:10+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--upsample",
+       "1",
+       "1",
+       "s/surf/lh.white",
+       "out/lh.white.fine"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 4.58
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--upsample",
+       "1",
+       "1",
+       "s/surf/lh.white",
+       "out/lh.white.fine"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.93
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--upsample",
+       "1",
+       "1",
+       "s/surf/lh.white",
+       "out/lh.white.fine"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.84
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--upsample",
+       "1",
+       "1",
+       "s/surf/lh.white",
+       "out/lh.white.fine"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.56
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-15",
+    "description": "mris_convert --max-edge-stat s/surf/lh.white 2 out/lh.angle.mgh on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:27:13+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--max-edge-stat",
+       "s/surf/lh.white",
+       "2",
+       "out/lh.angle.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.32
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--max-edge-stat",
+       "s/surf/lh.white",
+       "2",
+       "out/lh.angle.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.26
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--max-edge-stat",
+       "s/surf/lh.white",
+       "2",
+       "out/lh.angle.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.22
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--max-edge-stat",
+       "s/surf/lh.white",
+       "2",
+       "out/lh.angle.mgh"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.14
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mris-convert/call-16",
+    "description": "mris_convert --combinesurfs s/surf/lh.white s/surf/rh.white out/both.gii on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:27:18+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mris_convert",
+       "--combinesurfs",
+       "s/surf/lh.white",
+       "s/surf/rh.white",
+       "out/both.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.3
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--combinesurfs",
+       "s/surf/lh.white",
+       "s/surf/rh.white",
+       "out/both.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.94
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--combinesurfs",
+       "s/surf/lh.white",
+       "s/surf/rh.white",
+       "out/both.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.73
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mris_convert",
+       "--combinesurfs",
+       "s/surf/lh.white",
+       "s/surf/rh.white",
+       "out/both.gii"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.83
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-mris-convert --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "mris-convert",
+   "label": "clean room against the original: FreeSurfer mris_convert 8.2.0 (standard comparison)",
+   "short": "clean room: mris_convert",
+   "record": "docs/validation/freesurfer-surface-convert.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 19,
+    "verdicts": {
+     "bit-identical": 19
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 11
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 6
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mris_convert` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mris_convert"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "whole volumes and surfaces",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random"
+ },
+ "cases": [
+  {
+   "id": "mris-convert/messages",
+   "category": "lines",
+   "description": "55 command lines: the command line: the help, versions, unknown options, what does not go together",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/surfaces",
+   "category": "lines",
+   "description": "49 command lines: a surface in every format",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/changes",
+   "category": "lines",
+   "description": "78 command lines: a surface that is changed on its way",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/normals",
+   "category": "lines",
+   "description": "69 command lines: the normals after a move",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/finer",
+   "category": "lines",
+   "description": "50 command lines: a surface cut finer",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/overlays",
+   "category": "lines",
+   "description": "40 command lines: numbers of the vertices",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/annotations",
+   "category": "lines",
+   "description": "120 command lines: regions and labels",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/texts",
+   "category": "lines",
+   "description": "59 command lines: normals, neighbours, places, paint files, two surfaces as one",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/measures",
+   "category": "lines",
+   "description": "71 command lines: what ends the program at once",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/patches",
+   "category": "lines",
+   "description": "78 command lines: a part of a surface cut out",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/split",
+   "category": "lines",
+   "description": "35 command lines: the overlays of a GIFTI file, each in a file of its own",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/random-smoke",
+   "category": "random",
+   "description": "25 command lines: 25 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/random-standard",
+   "category": "random",
+   "description": "400 command lines: 400 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/whole-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "sMRIPrep's and vertexvol's calls on a recorded head's surfaces",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   },
+   "example": "scanner-ds000005"
+  },
+  {
+   "id": "mris-convert/whole-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "sMRIPrep's and vertexvol's calls on a recorded head's surfaces",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/whole-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "sMRIPrep's and vertexvol's calls on a recorded head's surfaces",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/whole-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "sMRIPrep's and vertexvol's calls on a recorded head's surfaces",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/whole-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "sMRIPrep's and vertexvol's calls on a recorded head's surfaces",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mris-convert/whole-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "sMRIPrep's and vertexvol's calls on a recorded head's surfaces",
+   "command": "",
+   "results": {
+    "mris-convert": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  }
+ ],
+ "cases_total": 19,
+ "tables": [
+  {
+   "id": "calls",
+   "title": "One surface, sixteen conversions, clean room against the original: FreeSurfer mris_convert 8.2.0",
+   "columns": [
+    {
+     "label": "What is written"
+    },
+    {
+     "label": "Call"
+    },
+    {
+     "label": "The file",
+     "num": true
+    },
+    {
+     "label": "clean room, 1 and 4 threads"
+    }
+   ],
+   "rows": [
+    {
+     "head": "A surface, for fMRIPrep's derivatives",
+     "sub": "sMRIPrep makes this call",
+     "cells": [
+      {
+       "text": "`--to-scanner lh.white lh.white.gii`"
+      },
+      {
+       "text": "4.1 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The outer surface",
+     "sub": "sMRIPrep makes this call",
+     "cells": [
+      {
+       "text": "`--to-scanner lh.pial lh.pial.gii`"
+      },
+      {
+       "text": "4.2 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The registered sphere",
+     "sub": "sMRIPrep makes this call",
+     "cells": [
+      {
+       "text": "`lh.sphere.reg lh.sphere.reg.gii`"
+      },
+      {
+       "text": "4.2 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "A number a vertex: the thickness",
+     "sub": "sMRIPrep makes this call",
+     "cells": [
+      {
+       "text": "`-c lh.thickness lh.white lh.thickness.gii`"
+      },
+      {
+       "text": "0.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The folds' depth",
+     "sub": "sMRIPrep makes this call",
+     "cells": [
+      {
+       "text": "`-c lh.sulc lh.white lh.sulc.gii`"
+      },
+      {
+       "text": "0.6 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "Regions with their colours",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`--annot lh.aparc.annot lh.white lh.aparc.gii`"
+      },
+      {
+       "text": "0.1 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "A label",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`--label lh.cortex.label cortex lh.white lh.cortex.gii`"
+      },
+      {
+       "text": "0.0 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The volume between the two surfaces at each vertex",
+     "sub": "vertexvol makes this call",
+     "cells": [
+      {
+       "text": "`--volume s lh lh.volume.mgh`"
+      },
+      {
+       "text": "0.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The area at each vertex",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`--area lh.white lh.area.mgh`"
+      },
+      {
+       "text": "0.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The surface's normals",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`-n lh.white lh.normals.mgh`"
+      },
+      {
+       "text": "1.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "Text",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`lh.white lh.white.asc`"
+      },
+      {
+       "text": "9.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "A VTK file",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`lh.white lh.white.vtk`"
+      },
+      {
+       "text": "10.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "An STL file, for a printer",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`lh.white lh.white.stl`"
+      },
+      {
+       "text": "12.3 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "A finer surface: every triangle made four",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`--upsample 1 1 lh.white lh.white.fine`"
+      },
+      {
+       "text": "8.4 MB"
+      },
+      {
+       "verdict": "d13",
+       "text": "the same with `reproduce`; corrected by default (FS-2442)"
+      }
+     ],
+     "verdict": "d13"
+    },
+    {
+     "head": "The angles between the triangles, the largest at each vertex",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`--max-edge-stat lh.white 2 lh.angle.mgh`"
+      },
+      {
+       "text": "0.5 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "Both hemispheres in one file",
+     "sub": "",
+     "cells": [
+      {
+       "text": "`--combinesurfs lh.white rh.white both.gii`"
+      },
+      {
+       "text": "8.3 MB"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same file, both modes"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "The left hemisphere of ds000005. Compared: every byte of the file; of a GIFTI file every number after unpacking and every word but its date (how tightly the numbers are packed is free). Also the lines on the screen (the program's own folder aside) and the exit status.",
+   "judged": true
+  }
+ ],
+ "examples": [
+  {
+   "id": "scanner-ds000005",
+   "title": "A surface for fMRIPrep's derivatives",
+   "summary": "FreeSurfer keeps its surfaces in a format and in coordinates of its own, with the origin in the middle of the volume. Other programs want GIFTI files in the scanner's coordinates. sMRIPrep, the part of fMRIPrep that prepares the anatomy, converts every surface with this call.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Call",
+     "text": "one of sMRIPrep's, on a recorded head's files"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_convert --to-scanner lh.white lh.white.surf.gii`"
+    },
+    {
+     "label": "The move",
+     "text": "every vertex by (−1.000, −5.000, −1.000) mm"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_convert took 1.5 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "dcf413c8451b6555fd48d602.bin",
+      "dtype": "f4",
+      "bytes": 1146128
+     },
+     {
+      "id": "own",
+      "label": "Each file's own",
+      "own": true
+     }
+    ],
+    "paints": [
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "2a3d6d38bf0cea3120142a4c.bin",
+      "dtype": "f4",
+      "bytes": 411969
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "position",
+     "kind": "position",
+     "name": "Coordinates",
+     "label": "lh.white.gii: coordinates",
+     "unit": "mm",
+     "windows": [],
+     "where": "its place in each program's file",
+     "map_note": "How far apart the two files put a vertex"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "FreeSurfer's format, in its own coordinates",
+     "arrays": {
+      "position": {
+       "same": "shapes:white",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_convert 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "position": {
+       "blob": "08ac241f19bd029ffb55a91c.bin",
+       "dtype": "f4",
+       "bytes": 1142608
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "position": {
+       "same": "fs:position",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mris_convert 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.892913818359375,
+       "b_at": -9.892913818359375,
+       "rms": 0.0,
+       "range": 149.36020278930664,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.gii`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_convert 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.892913818359375,
+       "b_at": -9.892913818359375,
+       "rms": 0.0,
+       "range": 149.36020278930664,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.gii`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_convert 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.892913818359375,
+       "b_at": -9.892913818359375,
+       "rms": 0.0,
+       "range": 149.36020278930664,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.gii`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.892913818359375,
+       "b_at": -9.892913818359375,
+       "rms": 0.0,
+       "range": 149.36020278930664,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.gii`."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "position": {
+       "identical": true,
+       "voxels": 369012,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": -9.892913818359375,
+       "b_at": -9.892913818359375,
+       "rms": 0.0,
+       "range": 149.36020278930664,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "position": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.white.gii`."
+    }
+   ],
+   "default": {
+    "output": "position",
+    "shape": "own",
+    "paint": "folds",
+    "side": "lateral",
+    "vertex": 44352,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "d055b8008de444af8652b164.webp",
+     "fs": "17947e503327f077e7237cc8.webp",
+     "clean-fix": "17947e503327f077e7237cc8.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere from its outer side, painted with its folds."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices, read from the files. The record's threshold: every number and word of the file FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: s/surf/lh.white (sha256 ec891339bcf22057…)",
+    "Runs: figures cache entry `freesurfer-mris-convert/to-scanner`, computed 2026-12-28T02:26:00+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "All coordinates in the clean room's file are FreeSurfer's, every bit, and so is every word around them.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "regions-ds000005",
+   "title": "The regions of the cortex in a GIFTI file",
+   "summary": "recon-all writes the regions of the cortex as an annotation, FreeSurfer's own format. As a GIFTI file they can be opened by other viewers, with the same names and colours.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Call",
+     "text": "not one of recon-all's: run for this page on a recorded head's files"
+    },
+    {
+     "label": "Command",
+     "text": "`mris_convert --annot lh.aparc.annot lh.white lh.aparc.gii`"
+    },
+    {
+     "label": "The regions",
+     "text": "34, on 114,972 of 123,004 vertices"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mris_convert took 1.1 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "blob": "2eada41b1ec25793a9dec50f.bin",
+     "dtype": "i4",
+     "bytes": 1555365,
+     "delta": true
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "e179858bf613ec6a9b0a4a73.bin",
+      "dtype": "f4",
+      "bytes": 1160691
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "dcf413c8451b6555fd48d602.bin",
+      "dtype": "f4",
+      "bytes": 1146128
+     }
+    ],
+    "paints": [
+     {
+      "id": "value",
+      "label": "Regions",
+      "range": 1.0,
+      "palette": "regions",
+      "unit": "",
+      "note": "as each program wrote them (the input here: the surface, painted with its folds)",
+      "else": "folds",
+      "colors": {
+       "1": [
+        25,
+        100,
+        40,
+        "bankssts"
+       ],
+       "2": [
+        125,
+        100,
+        160,
+        "caudalanteriorcingulate"
+       ],
+       "3": [
+        100,
+        25,
+        0,
+        "caudalmiddlefrontal"
+       ],
+       "5": [
+        220,
+        20,
+        100,
+        "cuneus"
+       ],
+       "6": [
+        220,
+        20,
+        10,
+        "entorhinal"
+       ],
+       "7": [
+        180,
+        220,
+        140,
+        "fusiform"
+       ],
+       "8": [
+        220,
+        60,
+        220,
+        "inferiorparietal"
+       ],
+       "9": [
+        180,
+        40,
+        120,
+        "inferiortemporal"
+       ],
+       "10": [
+        140,
+        20,
+        140,
+        "isthmuscingulate"
+       ],
+       "11": [
+        20,
+        30,
+        140,
+        "lateraloccipital"
+       ],
+       "12": [
+        35,
+        75,
+        50,
+        "lateralorbitofrontal"
+       ],
+       "13": [
+        225,
+        140,
+        140,
+        "lingual"
+       ],
+       "14": [
+        200,
+        35,
+        75,
+        "medialorbitofrontal"
+       ],
+       "15": [
+        160,
+        100,
+        50,
+        "middletemporal"
+       ],
+       "16": [
+        20,
+        220,
+        60,
+        "parahippocampal"
+       ],
+       "17": [
+        60,
+        220,
+        60,
+        "paracentral"
+       ],
+       "18": [
+        220,
+        180,
+        140,
+        "parsopercularis"
+       ],
+       "19": [
+        20,
+        100,
+        50,
+        "parsorbitalis"
+       ],
+       "20": [
+        220,
+        60,
+        20,
+        "parstriangularis"
+       ],
+       "21": [
+        120,
+        100,
+        60,
+        "pericalcarine"
+       ],
+       "22": [
+        220,
+        20,
+        20,
+        "postcentral"
+       ],
+       "23": [
+        220,
+        180,
+        220,
+        "posteriorcingulate"
+       ],
+       "24": [
+        60,
+        20,
+        220,
+        "precentral"
+       ],
+       "25": [
+        160,
+        140,
+        180,
+        "precuneus"
+       ],
+       "26": [
+        80,
+        20,
+        140,
+        "rostralanteriorcingulate"
+       ],
+       "27": [
+        75,
+        50,
+        125,
+        "rostralmiddlefrontal"
+       ],
+       "28": [
+        20,
+        220,
+        160,
+        "superiorfrontal"
+       ],
+       "29": [
+        20,
+        180,
+        140,
+        "superiorparietal"
+       ],
+       "30": [
+        140,
+        220,
+        220,
+        "superiortemporal"
+       ],
+       "31": [
+        80,
+        160,
+        20,
+        "supramarginal"
+       ],
+       "32": [
+        100,
+        0,
+        100,
+        "frontalpole"
+       ],
+       "33": [
+        70,
+        20,
+        170,
+        "temporalpole"
+       ],
+       "34": [
+        150,
+        150,
+        200,
+        "transversetemporal"
+       ],
+       "35": [
+        255,
+        192,
+        32,
+        "insula"
+       ]
+      },
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "2a3d6d38bf0cea3120142a4c.bin",
+      "dtype": "f4",
+      "bytes": 411969
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "value",
+     "kind": "value",
+     "name": "Region",
+     "label": "lh.aparc.gii: region",
+     "unit": "",
+     "windows": [],
+     "where": "its region's number in each program's file",
+     "map_note": "The two numbers' difference, A − B",
+     "names": {
+      "1": "bankssts",
+      "2": "caudalanteriorcingulate",
+      "3": "caudalmiddlefrontal",
+      "5": "cuneus",
+      "6": "entorhinal",
+      "7": "fusiform",
+      "8": "inferiorparietal",
+      "9": "inferiortemporal",
+      "10": "isthmuscingulate",
+      "11": "lateraloccipital",
+      "12": "lateralorbitofrontal",
+      "13": "lingual",
+      "14": "medialorbitofrontal",
+      "15": "middletemporal",
+      "16": "parahippocampal",
+      "17": "paracentral",
+      "18": "parsopercularis",
+      "19": "parsorbitalis",
+      "20": "parstriangularis",
+      "21": "pericalcarine",
+      "22": "postcentral",
+      "23": "posteriorcingulate",
+      "24": "precentral",
+      "25": "precuneus",
+      "26": "rostralanteriorcingulate",
+      "27": "rostralmiddlefrontal",
+      "28": "superiorfrontal",
+      "29": "superiorparietal",
+      "30": "superiortemporal",
+      "31": "supramarginal",
+      "32": "frontalpole",
+      "33": "temporalpole",
+      "34": "transversetemporal",
+      "35": "insula"
+     }
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "an input: lh.white",
+     "sub": "the surface; the other input is lh.aparc.annot",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer mris_convert 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "value": {
+       "blob": "03e1b8fab36f3680fbe062f0.bin",
+       "dtype": "f4",
+       "bytes": 46143
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "value": {
+       "same": "fs:value",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mris_convert 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 36.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.aparc.gii`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mris_convert 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 36.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.aparc.gii`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mris_convert 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 36.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.aparc.gii`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 36.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.aparc.gii`."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "value": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 11.0,
+       "b_at": 11.0,
+       "rms": 0.0,
+       "range": 36.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "value": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.aparc.gii`."
+    }
+   ],
+   "default": {
+    "output": "value",
+    "shape": "inflated",
+    "paint": "value",
+    "side": "lateral",
+    "vertex": 66751,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "3c5fd46c31e25362ca5cec09.webp",
+     "fs": "70505ef86cdba7676555ebc6.webp",
+     "clean-fix": "70505ef86cdba7676555ebc6.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its outer side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices, read from the files. The record's threshold: every number and word of the file FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: s/surf/lh.white (sha256 ec891339bcf22057…); s/label/lh.aparc.annot (sha256 5f6ae8c8eacca7f9…)",
+    "Runs: figures cache entry `freesurfer-mris-convert/regions`, computed 2026-12-28T02:26:25+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Every vertex has FreeSurfer's region, and the table of names and colours is FreeSurfer's, word for word.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  }
+ ],
+ "speed": null,
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds000228",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005003",
+  "openneuro-ds005454"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}

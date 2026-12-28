@@ -1,0 +1,2766 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-transforms",
+ "title": "Transforms put together",
+ "provenance": {
+  "exporter": "05ed7c1f185c286aff03728177be180d7340f041-dirty",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-small-transforms.json",
+    "sha256": "9cea2f071d4a82e46375683fe413d0b69b4610e2bbbaaf858d93a373c8690221",
+    "generated": "2026-12-27",
+    "larmorx_commit": "a5da3bc8c484"
+   },
+   {
+    "path": "docs/validation/freesurfer-small-transforms.md",
+    "sha256": "4f4cff96f3301770c6d0f3ce384734ab2450216604228fe2fa03538757942337",
+    "generated": "2026-12-27",
+    "larmorx_commit": "a5da3bc8c484"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-transforms/inverse-test",
+    "description": "recon-all's mri_concatenate_lta call on ds000114-sub-01-classic-base: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:20:33+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_concatenate_lta",
+       "-invert1",
+       "sub-01_ses-test_to_sub-01_base.lta",
+       "identity.nofile",
+       "sub-01_base_to_sub-01_ses-test.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.02
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_concatenate_lta",
+       "-invert1",
+       "sub-01_ses-test_to_sub-01_base.lta",
+       "identity.nofile",
+       "sub-01_base_to_sub-01_ses-test.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_concatenate_lta",
+       "-invert1",
+       "sub-01_ses-test_to_sub-01_base.lta",
+       "identity.nofile",
+       "sub-01_base_to_sub-01_ses-test.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_concatenate_lta",
+       "-invert1",
+       "sub-01_ses-test_to_sub-01_base.lta",
+       "identity.nofile",
+       "sub-01_base_to_sub-01_ses-test.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/test-to-retest",
+    "description": "mri_concatenate_lta on two transforms of ds000114-sub-01-classic-base: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:20:33+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/mri_concatenate_lta",
+       "test_to_base.lta",
+       "base_to_retest.lta",
+       "test_to_retest.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_concatenate_lta",
+       "test_to_base.lta",
+       "base_to_retest.lta",
+       "test_to_retest.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_concatenate_lta",
+       "test_to_base.lta",
+       "base_to_retest.lta",
+       "test_to_retest.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_concatenate_lta",
+       "test_to_base.lta",
+       "base_to_retest.lta",
+       "test_to_retest.lta"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/product",
+    "description": "mri_matrix_multiply on the ways of ds000114's two sessions to their template: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:48+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/mri_matrix_multiply",
+       "-fsl",
+       "-im",
+       "one.mat",
+       "-iim",
+       "two.mat",
+       "-om",
+       "product.mat"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_matrix_multiply",
+       "-fsl",
+       "-im",
+       "one.mat",
+       "-iim",
+       "two.mat",
+       "-om",
+       "product.mat"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_matrix_multiply",
+       "-fsl",
+       "-im",
+       "one.mat",
+       "-iim",
+       "two.mat",
+       "-om",
+       "product.mat"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_matrix_multiply",
+       "-fsl",
+       "-im",
+       "one.mat",
+       "-iim",
+       "two.mat",
+       "-om",
+       "product.mat"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/lost-row",
+    "description": "mri_matrix_multiply on two .xfm files: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:48+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/mri_matrix_multiply",
+       "-im",
+       "one.xfm",
+       "-im",
+       "two.xfm",
+       "-om",
+       "product.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_matrix_multiply",
+       "-im",
+       "one.xfm",
+       "-im",
+       "two.xfm",
+       "-om",
+       "product.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_matrix_multiply",
+       "-im",
+       "one.xfm",
+       "-im",
+       "two.xfm",
+       "-om",
+       "product.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_matrix_multiply",
+       "-im",
+       "one.xfm",
+       "-im",
+       "two.xfm",
+       "-om",
+       "product.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/avi2talxfm",
+    "description": "avi2talxfm on ds000005's head: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:49+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/avi2talxfm",
+       "orig_nu.mgz",
+       "711-2C_as_mni_average_305.4dfp.img",
+       "vox2vox.txt",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.13
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "avi2talxfm",
+       "orig_nu.mgz",
+       "711-2C_as_mni_average_305.4dfp.img",
+       "vox2vox.txt",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "avi2talxfm",
+       "orig_nu.mgz",
+       "711-2C_as_mni_average_305.4dfp.img",
+       "vox2vox.txt",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "avi2talxfm",
+       "orig_nu.mgz",
+       "711-2C_as_mni_average_305.4dfp.img",
+       "vox2vox.txt",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds000005-sub-01-classic",
+    "description": "talairach_afd on ds000005-sub-01-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:49+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds000114-sub-01-classic-tp1",
+    "description": "talairach_afd on ds000114-sub-01-classic-tp1's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:49+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds000114-sub-01-classic-tp2",
+    "description": "talairach_afd on ds000114-sub-01-classic-tp2's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:49+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds000114-sub-01-classic-base",
+    "description": "talairach_afd on ds000114-sub-01-classic-base's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds000228-sub-pixar008-classic",
+    "description": "talairach_afd on ds000228-sub-pixar008-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds000256-sub-CTS203-classic-t2pial",
+    "description": "talairach_afd on ds000256-sub-CTS203-classic-t2pial's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds002422-sub-02-classic",
+    "description": "talairach_afd on ds002422-sub-02-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds004173-sub-603309-classic",
+    "description": "talairach_afd on ds004173-sub-603309-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds005003-sub-RS001-classic",
+    "description": "talairach_afd on ds005003-sub-RS001-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-ds005454-sub-16-classic",
+    "description": "talairach_afd on ds005454-sub-16-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:21:50+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-transforms/afd-upside-down",
+    "description": "talairach_afd on ds000005-sub-01-classic's transform: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:23:27+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 1,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 1,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 1,
+      "seconds": 0.0
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "talairach_afd",
+       "-T",
+       "0.005",
+       "-xfm",
+       "talairach.xfm"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 1,
+      "seconds": 0.0
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-transforms --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "mri-concatenate-lta",
+   "label": "clean room against the original: FreeSurfer mri_concatenate_lta 8.2.0 (standard comparison)",
+   "short": "clean room: mri_concatenate_lta",
+   "record": "docs/validation/freesurfer-small-transforms.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 9,
+    "verdicts": {
+     "bit-identical": 9
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 6
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 1
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_concatenate_lta` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_concatenate_lta"
+  },
+  {
+   "id": "mri-matrix-multiply",
+   "label": "clean room against the original: FreeSurfer mri_matrix_multiply 8.2.0 (standard comparison)",
+   "short": "clean room: mri_matrix_multiply",
+   "record": "docs/validation/freesurfer-small-transforms.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 6,
+    "verdicts": {
+     "bit-identical": 6
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 4
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_matrix_multiply` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_matrix_multiply"
+  },
+  {
+   "id": "avi2talxfm",
+   "label": "clean room against the original: FreeSurfer avi2talxfm 8.2.0 (standard comparison)",
+   "short": "clean room: avi2talxfm",
+   "record": "docs/validation/freesurfer-small-transforms.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 4,
+    "verdicts": {
+     "bit-identical": 4
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `avi2talxfm` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "avi2talxfm"
+  },
+  {
+   "id": "talairach-afd",
+   "label": "clean room against the original: FreeSurfer talairach_afd 8.2.0 (standard comparison)",
+   "short": "clean room: talairach_afd",
+   "record": "docs/validation/freesurfer-small-transforms.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 12,
+    "verdicts": {
+     "bit-identical": 12
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 4
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 6
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `talairach_afd` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "talairach_afd"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "whole volumes and surfaces",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random"
+ },
+ "cases": [
+  {
+   "id": "mri-concatenate-lta/messages",
+   "category": "lines",
+   "description": "36 command lines: the command line: versions, help, unknown options, missing values, names",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/first",
+   "category": "lines",
+   "description": "72 command lines: each kind of file as the first transform",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/second",
+   "category": "lines",
+   "description": "72 command lines: each kind of file as the second transform",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/outputs",
+   "category": "lines",
+   "description": "76 command lines: the types and files of the output",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/talairach",
+   "category": "lines",
+   "description": "56 command lines: an .xfm as the second transform, and the volumes it goes between",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/distance",
+   "category": "lines",
+   "description": "22 command lines: the distance between two transforms",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/random-smoke",
+   "category": "random",
+   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/random-standard",
+   "category": "random",
+   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-concatenate-lta/recorded-ds000114-sub-01-classic-base",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "mri-concatenate-lta": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-matrix-multiply/messages",
+   "category": "lines",
+   "description": "32 command lines: the command line: unknown words, what is lacking, missing files, names",
+   "command": "",
+   "results": {
+    "mri-matrix-multiply": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-matrix-multiply/files",
+   "category": "lines",
+   "description": "84 command lines: each kind of file, first, second and inverted",
+   "command": "",
+   "results": {
+    "mri-matrix-multiply": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-matrix-multiply/fsl",
+   "category": "lines",
+   "description": "11 command lines: FSL's matrices",
+   "command": "",
+   "results": {
+    "mri-matrix-multiply": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-matrix-multiply/options",
+   "category": "lines",
+   "description": "17 command lines: the options",
+   "command": "",
+   "results": {
+    "mri-matrix-multiply": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-matrix-multiply/random-smoke",
+   "category": "random",
+   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-matrix-multiply": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-matrix-multiply/random-standard",
+   "category": "random",
+   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-matrix-multiply": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "avi2talxfm/messages",
+   "category": "lines",
+   "description": "17 command lines: the command line, and files that are not there or cannot be made",
+   "command": "",
+   "results": {
+    "avi2talxfm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "avi2talxfm/matrices",
+   "category": "lines",
+   "description": "30 command lines: volumes and matrices",
+   "command": "",
+   "results": {
+    "avi2talxfm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "avi2talxfm/random-smoke",
+   "category": "random",
+   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "avi2talxfm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "avi2talxfm/random-standard",
+   "category": "random",
+   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "avi2talxfm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/messages",
+   "category": "lines",
+   "description": "35 command lines: the command line: versions, help, unknown options, missing values, what is lacking",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/transforms",
+   "category": "lines",
+   "description": "21 command lines: each kind of transform",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/thresholds",
+   "category": "lines",
+   "description": "16 command lines: the threshold",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/training",
+   "category": "lines",
+   "description": "18 command lines: training sets of the user's",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/random-smoke",
+   "category": "random",
+   "description": "20 command lines: 20 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/random-standard",
+   "category": "random",
+   "description": "300 command lines: 300 lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/recorded-ds000005-sub-01-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/recorded-ds000228-sub-pixar008-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/recorded-ds002422-sub-02-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/recorded-ds004173-sub-603309-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/recorded-ds005003-sub-RS001-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "talairach-afd/recorded-ds005454-sub-16-classic",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "talairach-afd": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's files, lines and exit status of every call on ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  }
+ ],
+ "cases_total": 31,
+ "tables": [
+  {
+   "id": "concatenated",
+   "title": "Transforms turned round and put together, clean room against the original: FreeSurfer `mri_concatenate_lta` 8.2.0",
+   "columns": [
+    {
+     "label": "Transform"
+    },
+    {
+     "label": "FreeSurfer's numbers, as its file holds them"
+    },
+    {
+     "label": "clean room, both modes, 1 and 4 threads"
+    }
+   ],
+   "rows": [
+    {
+     "head": "recon-all's call: the first session's way to the template, turned round (`-invert1`)",
+     "cells": [
+      {
+       "text": "`9.993183016777039e-01 -2.487374469637871e-02 2.728451415896416e-02 3.455497741699219e+00`"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 1"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`2.609103173017502e-02 9.986370801925659e-01 -4.520511627197266e-02 -1.496048736572266e+01`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 2"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`-2.612290158867836e-02 4.588617756962776e-02 9.986051321029663e-01 -1.194559478759766e+01`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 3"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`0.000000000000000e+00 0.000000000000000e+00 0.000000000000000e+00 1.000000000000000e+00`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 4"
+    },
+    {
+     "head": "from the first session straight to the second: through the template",
+     "cells": [
+      {
+       "text": "`9.972748160362244e-01 5.330956727266312e-02 -5.099431052803993e-02 -2.608894348144531e+00`"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 1"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`-4.844462126493454e-02 9.945522546768188e-01 9.229554235935211e-02 1.016718292236328e+01`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 2"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`5.563676357269287e-02 -8.957365900278091e-02 9.944248199462891e-01 2.468276977539062e+00`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 3"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`0.000000000000000e+00 0.000000000000000e+00 0.000000000000000e+00 1.000000000000000e+00`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 4"
+    }
+   ],
+   "note": "ds000114, one person's two sessions and the template between them (recon-all's longitudinal way). Compared: every line of the files but the ones that name who wrote them, when and from which file.",
+   "judged": true
+  },
+  {
+   "id": "products",
+   "title": "Matrices multiplied and rewritten, clean room against the original: FreeSurfer `mri_matrix_multiply` and `avi2talxfm` 8.2.0",
+   "columns": [
+    {
+     "label": "Transform"
+    },
+    {
+     "label": "FreeSurfer's numbers, as its file holds them"
+    },
+    {
+     "label": "clean room, both modes, 1 and 4 threads"
+    }
+   ],
+   "rows": [
+    {
+     "head": "`mri_matrix_multiply -fsl -im one.mat -iim two.mat -om product.mat`: from one session to the other, near the identity",
+     "cells": [
+      {
+       "text": "`0.997275 0.050994 0.053310 1.444144`"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 1"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`-0.055637 0.994425 0.089574 3.472026`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 2"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`-0.048445 -0.092296 0.994552 19.293617`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 3"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`0.000000 0.000000 0.000000 1.000000`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 4"
+    },
+    {
+     "head": "`avi2talxfm orig_nu.mgz <average head> vox2vox.txt talairach.xfm`: a transform between voxels made one in millimetres",
+     "cells": [
+      {
+       "text": "`1.094526 0.006521 -0.002784 2.863556`"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 1"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`-0.004651 0.422104 -1.189865 -3.431778`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 2"
+    },
+    {
+     "head": "",
+     "cells": [
+      {
+       "text": "`-0.047696 1.017984 0.452201 14.215698`"
+      },
+      {
+       "text": "the same"
+      }
+     ],
+     "verdict": "bit-identical",
+     "sub": "row 3"
+    },
+    {
+     "head": "`mri_matrix_multiply -im one.xfm -im two.xfm -om product.xfm`: the same with files of three rows (FS-1675)",
+     "sub": "row 1",
+     "cells": [
+      {
+       "text": "`1.298974e+00 2.688302e-01 9.628832e-02 -2.937272e+00`"
+      },
+      {
+       "verdict": "d13",
+       "text": "`reproduce`: the same; `fix`: `1.298974e+00 2.688302e-01 9.628832e-02 1.473880e-02`"
+      }
+     ],
+     "verdict": "d13"
+    },
+    {
+     "head": "",
+     "sub": "row 2",
+     "cells": [
+      {
+       "text": "`-2.443083e-01 1.012640e+00 7.270526e-01 -2.880144e+01`"
+      },
+      {
+       "text": "`reproduce`: the same; `fix`: `-2.443083e-01 1.012640e+00 7.270526e-01 -5.403112e+01`"
+      }
+     ],
+     "verdict": "d13"
+    },
+    {
+     "head": "",
+     "sub": "row 3",
+     "cells": [
+      {
+       "text": "`-2.238899e-05 -5.922829e-01 1.629673e+00 3.433213e+01`"
+      },
+      {
+       "text": "`reproduce`: the same; `fix`: `-2.238899e-05 -5.922829e-01 1.629673e+00 7.729172e+01`"
+      }
+     ],
+     "verdict": "d13"
+    }
+   ],
+   "note": "The first from ds000114's two sessions and their template, the second from ds000005, with the file that recon-all's registration to the average head left. The third is where the clean room corrects FreeSurfer.",
+   "judged": true
+  },
+  {
+   "id": "checked",
+   "title": "Is the way to Talairach space a likely one? Clean room against the original: FreeSurfer `talairach_afd` 8.2.0",
+   "columns": [
+    {
+     "label": "Head"
+    },
+    {
+     "label": "FreeSurfer says"
+    },
+    {
+     "label": "Exit status"
+    },
+    {
+     "label": "clean room, both modes, 1 and 4 threads"
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "an adult, 3 T",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.6248, pval=0.2817 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "an adult scanned twice, first session",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.6252, pval=0.3663 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "an adult scanned twice, second session",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.7857, pval=0.8469 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000114-sub-01",
+     "sub": "an adult scanned twice, the template of both",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.6252, pval=0.3663 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "a child of three and a half years",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.4022, pval=0.0643 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000256-sub-CTS203",
+     "sub": "a child, with a T2-weighted image",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.7086, pval=0.4932 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "an adult, 1.5 T",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.6641, pval=0.3663 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "an adult, still",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.7666, pval=0.6675 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "an adult with a glioma",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.6211, pval=0.2817 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "an adult, multiband",
+     "cells": [
+      {
+       "text": "`talairach_afd: Talairach Transform: talairach.xfm OK (p=0.6399, pval=0.3663 >= threshold=0.0050)`"
+      },
+      {
+       "text": "0"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000005-sub-01",
+     "sub": "its transform turned upside down for this page",
+     "cells": [
+      {
+       "text": "`ERROR: talairach_afd: Talairach Transform: talairach.xfm ***FAILED*** (p=0.0000, pval=0.0000 < threshold=0.0050)`"
+      },
+      {
+       "text": "1"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same line and status"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "recon-all's own call, `talairach_afd -T 0.005 -xfm transforms/talairach.xfm`, on the transform of each recorded head.",
+   "judged": true
+  }
+ ],
+ "examples": [],
+ "speed": null,
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds000228",
+  "openneuro-ds000256",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005003",
+  "openneuro-ds005454"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}
