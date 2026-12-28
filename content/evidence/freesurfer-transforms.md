@@ -7,7 +7,7 @@ lede: >-
 description: >-
   How LARMORX's clean rooms of FreeSurfer's mri_concatenate_lta, mri_matrix_multiply, avi2talxfm and talairach_afd compare
   with FreeSurfer 8.2.0: the transforms of one person's two sessions, a head's way to Talairach space, the check of ten
-  recorded heads, every case of the record, and first times.
+  recorded heads, every case of the record, and the times.
 evidence: true
 wide: true
 ---
@@ -101,7 +101,7 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 
 - The clean rooms are experimental: long random testing and more heads come in the final validation phase.
 - `mri_matrix_multiply -v` and `talairach_afd -V`, which print more, are written from the specification and compared with nothing.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 

@@ -8,7 +8,7 @@ lede: >-
 description: >-
   How LARMORX's clean rooms of FreeSurfer's mri_label2label and mris_label2annot compare with FreeSurfer 8.2.0:
   the label of the whole cortex, the visual cortex of an average brain found on a head, and fourteen areas joined into
-  one annotation, on surfaces you can turn; every case of both records with its verdict; first times.
+  one annotation, on surfaces you can turn; every case of both records with its verdict; and the times.
 evidence: true
 surface: true
 wide: true
@@ -92,7 +92,7 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 ## Known limits {#limits}
 
 - The clean rooms are experimental: long random testing and more heads come in the final validation phase.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 

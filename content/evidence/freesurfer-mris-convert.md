@@ -8,7 +8,7 @@ lede: >-
 description: >-
   How LARMORX's clean room of FreeSurfer's mris_convert compares with FreeSurfer 8.2.0: the conversions sMRIPrep makes for
   fMRIPrep's derivatives, regions and labels in GIFTI files, sixteen kinds of conversion of one surface with their
-  verdicts, every case of the record, and first times.
+  verdicts, every case of the record, and the times.
 evidence: true
 surface: true
 wide: true
@@ -79,7 +79,7 @@ The clean room corrects FreeSurfer's defects by default (`fix`) and says so on s
 ## Known limits {#limits}
 
 - The clean room is experimental: long random testing and more heads come in the final validation phase.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 

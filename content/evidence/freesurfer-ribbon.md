@@ -8,7 +8,7 @@ lede: >-
 description: >-
   How LARMORX's clean rooms of FreeSurfer's mris_volmask and mri_surf2volseg compare with FreeSurfer 8.2.0: recon-all's
   calls on an adult and on a brain with a glioma, the ribbon and the regions in their colours over the brain, every
-  case of both records with its verdict, and first times.
+  case of both records with its verdict, and the times.
 evidence: true
 wide: true
 ---
@@ -98,7 +98,7 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 
 - The clean rooms are experimental: long random testing and more heads come in the final validation phase.
 - `mri_surf2volseg --debug` and `--crs-test`, which print what happens to one voxel, are written from the specification and compared with nothing.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 

@@ -9,7 +9,7 @@ lede: >-
 description: >-
   How LARMORX's clean rooms of FreeSurfer's mris_jacobian, mrisp_paint, mris_curvature_stats and mri_brainvol_stats
   compare with FreeSurfer 8.2.0: recon-all's calls on surfaces you can turn, where the default's last digits come from,
-  the brain's volumes of three heads, every case of the records with its verdict, and first times.
+  the brain's volumes of three heads, every case of the records with its verdict, and the times.
 evidence: true
 surface: true
 wide: true
@@ -106,7 +106,7 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 ## Known limits {#limits}
 
 - The clean rooms are experimental: long random testing and more heads come in the final validation phase.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 

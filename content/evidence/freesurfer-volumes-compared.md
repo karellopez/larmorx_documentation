@@ -8,7 +8,7 @@ lede: >-
 description: >-
   How LARMORX's clean rooms of FreeSurfer's mri_diff, mri_seg_diff and mri_compile_edits compare with FreeSurfer 8.2.0 on a
   recorded head: what evening the brightness changed, the corpus callosum's labels, three edits made for the page, what
-  each program says line by line, every case of the record, and first times.
+  each program says line by line, every case of the record, and the times.
 evidence: true
 wide: true
 ---
@@ -90,7 +90,7 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 ## Known limits {#limits}
 
 - The clean rooms are experimental: long random testing and more heads come in the final validation phase.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 

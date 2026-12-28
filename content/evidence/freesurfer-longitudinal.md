@@ -8,7 +8,7 @@ lede: >-
 description: >-
   How LARMORX's clean rooms of FreeSurfer's mri_fuse_segmentations, mri_map_cpdat and mri_add_new_tp compare with FreeSurfer
   8.2.0: one person's two sessions fused, two segmentations of a head fused in their colours over the brain, points
-  carried to the template, a session added to it, every case of the records, and first times.
+  carried to the template, a session added to it, every case of the records, and the times.
 evidence: true
 wide: true
 ---
@@ -98,7 +98,7 @@ The clean rooms correct FreeSurfer's defects by default (`fix`) and say so on st
 ## Known limits {#limits}
 
 - The clean rooms are experimental: long random testing and more heads come in the final validation phase.
-- The times are first estimates, taken on a machine busy with other work.
+- The times are of one computer (16 cores) with nothing else to do: the least of five runs, or one run where FreeSurfer takes more than half a minute.
 
 ## History {#history}
 
