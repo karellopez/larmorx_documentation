@@ -685,6 +685,7 @@
      volume of labels may have a tint of their own (`tints`: value -> 'second' or 'third'). A segmentation with
      `colours` (label -> red, green, blue: the program's own colour table) shows each label in its colour, no edges. */
   Viewer.prototype.overlay = function (ov, val) {
+    if (ov.colors) return this.regions(ov, val);
     var base = this.valueFn(this.key(ov.on)), lo = ov.window[0], k = 255 / ((ov.window[1] - ov.window[0]) || 1);
     if (ov.colours) return this.slice(function (i, px, o) {
       var g = clamp((base(i) - lo) * k, 0, 255), v = val(i), c = v === 0 ? null : ov.colours[v] || [255, 255, 255];
@@ -707,6 +708,15 @@
       }
     }
     return img;
+  };
+  /* A volume of labels, each in its own colour (`colors`: value -> [r, g, b, name], a colour table's): over the image, two
+     thirds of the colour. A label without a colour is grey; `plain`: a label that leaves the image as it is. */
+  Viewer.prototype.regions = function (ov, val) {
+    var base = this.valueFn(this.key(ov.on)), lo = ov.window[0], k = 255 / ((ov.window[1] - ov.window[0]) || 1);
+    return this.slice(function (i, px, o) {
+      var g = clamp((base(i) - lo) * k, 0, 255), v = val(i), c = v === 0 || v === ov.plain ? [g, g, g] : mix([g, g, g], ov.colors[v] || [128, 128, 128], 0.65);
+      px[o] = c[0]; px[o + 1] = c[1]; px[o + 2] = c[2]; px[o + 3] = 255;
+    });
   };
   Viewer.prototype.diffRange = function (ids) {
     var o = this.s.output, self = this, m = 0;
@@ -867,8 +877,10 @@
       var spec = self.store.spec(key), raw = at < 0 ? 0 : a[at];
       var val = spec.scale === undefined ? raw : raw * spec.scale + (spec.inter || 0);
       var txt = spec.dtype === 'f4' ? f32(raw) : spec.dtype === 'f8' ? f64(raw) : (spec.scale !== undefined ? count(raw) + ' × ' + f32(Math.fround(spec.scale)) + ' = ' + f64(val) : count(raw));
-      var ov = p.overlay && p.overlay[s.output], label = ov && ov.names && ov.names[raw];
-      rows.push(el('tr', {}, [el('th', { scope: 'row', text: name }), el('td', { class: 'n', 'data-raw': String(raw), text: inMask ? txt + (label ? ' · ' + label : '') : '(outside the shown brain)' })]));
+      var ov = p.overlay && p.overlay[s.output], label = ov && ov.names && ov.names[raw], named = ov && ov.colors && ov.colors[raw];
+      if (label) txt += ' · ' + label;
+      if (named) txt += ' (' + named[3] + ')';
+      rows.push(el('tr', {}, [el('th', { scope: 'row', text: name }), el('td', { class: 'n', 'data-raw': String(raw), text: inMask ? txt : '(outside the shown brain)' })]));
     });
     if (s.mode === 'grid') s.diffs.forEach(function (id) {
       var x = ex.diffById[id], va = self.valueFn(self.key(x.a)), vb = self.valueFn(self.key(x.b));

@@ -1,0 +1,4829 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-volumes-compared",
+ "title": "Volumes compared and edited",
+ "provenance": {
+  "exporter": "2bd80b071e885b43a5b479a819a590736c5bd8a1-dirty",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-small-volumes.json",
+    "sha256": "ac7f7161cfa932b9757d35f3bf6d866771ea68aa43c5b2c71a0a4b2c29bfd120",
+    "generated": "2026-12-27",
+    "larmorx_commit": "a5da3bc8c484"
+   },
+   {
+    "path": "docs/validation/freesurfer-small-volumes.md",
+    "sha256": "dd55b7c9ba9ff772b9160f81eb8f76d20092f407266dc7365168abf71f9f6083",
+    "generated": "2026-12-27",
+    "larmorx_commit": "a5da3bc8c484"
+   }
+  ],
+  "benchmarks": [
+   {
+    "path": "validation/investigations/freesurfer-cleanroom-measures/page_times.json",
+    "sha256": "abf69e031e8e0d7237ebdb2e185a0f6ea48e7668ef70831595fef4eebf154841"
+   }
+  ],
+  "cache": [
+   {
+    "entry": "freesurfer-volumes-compared/diff-nu-norm",
+    "description": "mri_diff on two volumes of ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:19:44+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/mri_diff",
+       "nu.mgz",
+       "norm.mgz",
+       "--pix-only",
+       "--ssd",
+       "--rms",
+       "--diff",
+       "difference.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 106,
+      "seconds": 4.79
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_diff",
+       "nu.mgz",
+       "norm.mgz",
+       "--pix-only",
+       "--ssd",
+       "--rms",
+       "--diff",
+       "difference.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 106,
+      "seconds": 0.61
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_diff",
+       "nu.mgz",
+       "norm.mgz",
+       "--pix-only",
+       "--ssd",
+       "--rms",
+       "--diff",
+       "difference.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 106,
+      "seconds": 2.24
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_diff",
+       "nu.mgz",
+       "norm.mgz",
+       "--pix-only",
+       "--ssd",
+       "--rms",
+       "--diff",
+       "difference.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 106,
+      "seconds": 2.4
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-volumes-compared/segdiff-callosum",
+    "description": "mri_seg_diff on two segmentations of ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:19:57+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/mri_seg_diff",
+       "--seg1",
+       "aseg.auto_noCCseg.mgz",
+       "--seg2",
+       "aseg.auto.mgz",
+       "--diff",
+       "changed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 3.34
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_seg_diff",
+       "--seg1",
+       "aseg.auto_noCCseg.mgz",
+       "--seg2",
+       "aseg.auto.mgz",
+       "--diff",
+       "changed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.12
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_seg_diff",
+       "--seg1",
+       "aseg.auto_noCCseg.mgz",
+       "--seg2",
+       "aseg.auto.mgz",
+       "--diff",
+       "changed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.26
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_seg_diff",
+       "--seg1",
+       "aseg.auto_noCCseg.mgz",
+       "--seg2",
+       "aseg.auto.mgz",
+       "--diff",
+       "changed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.24
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   },
+   {
+    "entry": "freesurfer-volumes-compared/edits-by-hand",
+    "description": "mri_compile_edits on ds000005-sub-01-classic's volumes with three edits made for this page: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-28T02:20:24+00:00",
+    "larmorx_commit": "863a669d932e224f4dd879c9a73beed07c370cf6-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/bin/mri_compile_edits",
+       "s",
+       "edits.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.59
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_compile_edits",
+       "s",
+       "edits.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.32
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_compile_edits",
+       "s",
+       "edits.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.42
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_compile_edits",
+       "s",
+       "edits.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.26
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-volumes-compared --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "mri-diff",
+   "label": "clean room against the original: FreeSurfer mri_diff 8.2.0 (standard comparison)",
+   "short": "clean room: mri_diff",
+   "record": "docs/validation/freesurfer-small-volumes.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 13,
+    "verdicts": {
+     "bit-identical": 13
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 11
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_diff` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_diff"
+  },
+  {
+   "id": "mri-seg-diff",
+   "label": "clean room against the original: FreeSurfer mri_seg_diff 8.2.0 (standard comparison)",
+   "short": "clean room: mri_seg_diff",
+   "record": "docs/validation/freesurfer-small-volumes.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 7,
+    "verdicts": {
+     "bit-identical": 7
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 5
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_seg_diff` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_seg_diff"
+  },
+  {
+   "id": "mri-compile-edits",
+   "label": "clean room against the original: FreeSurfer mri_compile_edits 8.2.0 (standard comparison)",
+   "short": "clean room: mri_compile_edits",
+   "record": "docs/validation/freesurfer-small-volumes.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 6,
+    "verdicts": {
+     "bit-identical": 6
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 4
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_compile_edits` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_compile_edits"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "whole volumes and surfaces",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random"
+ },
+ "cases": [
+  {
+   "id": "mri-diff/messages",
+   "category": "lines",
+   "description": "57 command lines: the command line: versions, help, unknown options, missing values, names",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/headers",
+   "category": "lines",
+   "description": "104 command lines: volumes that differ in their headers",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/checks",
+   "category": "lines",
+   "description": "18 command lines: the checks turned off and on",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/values",
+   "category": "lines",
+   "description": "90 command lines: the values, their measures and the files",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/kinds",
+   "category": "lines",
+   "description": "34 command lines: volumes of every type",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/unwritten",
+   "category": "lines",
+   "description": "7 command lines: files that cannot be written",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/labels",
+   "category": "lines",
+   "description": "42 command lines: --segdiff",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/tables",
+   "category": "lines",
+   "description": "24 command lines: --diff-ctab",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/edits",
+   "category": "lines",
+   "description": "12 command lines: --merge-edits",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/morphs",
+   "category": "lines",
+   "description": "61 command lines: two morphs",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/random-smoke",
+   "category": "random",
+   "description": "20 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/random-standard",
+   "category": "random",
+   "description": "400 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-diff/mri_diff on a head-calls",
+   "category": "lines",
+   "description": "8 command lines: calls on recorded heads, volumes of 256³ voxels",
+   "command": "",
+   "results": {
+    "mri-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   },
+   "example": "diff-ds000005"
+  },
+  {
+   "id": "mri-seg-diff/messages",
+   "category": "lines",
+   "description": "30 command lines: the command line: versions, help, unknown options, missing values, what is lacking and what is too much",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-seg-diff/difference",
+   "category": "lines",
+   "description": "38 command lines: a difference",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-seg-diff/merge",
+   "category": "lines",
+   "description": "10 command lines: a difference put into a segmentation",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-seg-diff/outputs",
+   "category": "lines",
+   "description": "9 command lines: kinds of output and files that cannot be written",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-seg-diff/random-smoke",
+   "category": "random",
+   "description": "20 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-seg-diff/random-standard",
+   "category": "random",
+   "description": "300 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-seg-diff/mri_seg_diff on a head-calls",
+   "category": "lines",
+   "description": "3 command lines: calls on recorded heads, volumes of 256³ voxels",
+   "command": "",
+   "results": {
+    "mri-seg-diff": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   },
+   "example": "segdiff-ds000005"
+  },
+  {
+   "id": "mri-compile-edits/messages",
+   "category": "lines",
+   "description": "21 command lines: the command line: versions, the usage, unknown options, missing values, what is lacking",
+   "command": "",
+   "results": {
+    "mri-compile-edits": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-compile-edits/subjects",
+   "category": "lines",
+   "description": "40 command lines: subjects with edits of every kind, without, and with volumes that do not fit",
+   "command": "",
+   "results": {
+    "mri-compile-edits": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-compile-edits/outputs",
+   "category": "lines",
+   "description": "7 command lines: kinds of output and files that cannot be written",
+   "command": "",
+   "results": {
+    "mri-compile-edits": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-compile-edits/random-smoke",
+   "category": "random",
+   "description": "20 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-compile-edits": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-compile-edits/random-standard",
+   "category": "random",
+   "description": "300 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-compile-edits": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-compile-edits/mri_compile_edits on a head-calls",
+   "category": "lines",
+   "description": "4 command lines: calls on recorded heads, volumes of 256³ voxels",
+   "command": "",
+   "results": {
+    "mri-compile-edits": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   },
+   "example": "edits-ds000005"
+  }
+ ],
+ "cases_total": 26,
+ "tables": [],
+ "examples": [
+  {
+   "id": "diff-ds000005",
+   "title": "Two volumes of one head: what evening the brightness changed",
+   "summary": "`nu.mgz` is a head after the first correction of its brightness, `norm.mgz` the same head after the second, with the atlas. The program tells whether two volumes differ, counts, adds up, and writes the difference as a volume.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain"
+    },
+    {
+     "label": "Call",
+     "text": "not one of recon-all's: run for this page on a recorded head's files"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_diff nu.mgz norm.mgz --pix-only --ssd --rms --diff difference.mgz`"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_diff took 4.8 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    },
+    {
+     "label": "Grid",
+     "text": "256 × 256 × 256 voxels of 1 × 1 × 1 mm; shown: 154 × 169 × 148"
+    }
+   ],
+   "grid": {
+    "shape": [
+     154,
+     169,
+     148
+    ],
+    "spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      206
+     ],
+     [
+      0,
+      0,
+      -1,
+      215
+     ],
+     [
+      0,
+      1,
+      0,
+      26
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -78.99998
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -107.000002
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -88.000033
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     256,
+     256,
+     256
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "view": {
+    "kind": "slices",
+    "voxel": [
+     78,
+     64,
+     71
+    ],
+    "planes": {
+     "axial": {
+      "index": 71,
+      "box": [
+       3,
+       4,
+       148,
+       152
+      ],
+      "offset": 0,
+      "outside_mask": 0
+     },
+     "coronal": {
+      "index": 64,
+      "box": [
+       3,
+       7,
+       148,
+       134
+      ],
+      "offset": 22496,
+      "outside_mask": 0
+     },
+     "sagittal": {
+      "index": 78,
+      "box": [
+       4,
+       2,
+       162,
+       137
+      ],
+      "offset": 42328,
+      "outside_mask": 0
+     }
+    },
+    "per_volume": 64522
+   },
+   "mask": {
+    "blob": "3d6e4bd64deb9f70d66fae2e.bin",
+    "dtype": "u1",
+    "bytes": 1009
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "difference.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 24.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 51.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "norm",
+     "role": "input",
+     "label": "an input: norm.mgz",
+     "sub": "the brightness evened with the atlas",
+     "arrays": {
+      "all": {
+       "blob": "4ff13dab51c49eb3a4733ef9.bin",
+       "dtype": "u1",
+       "bytes": 38555
+      }
+     },
+     "window": [
+      0.0,
+      112.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "nu",
+     "role": "input",
+     "label": "the other input: nu.mgz",
+     "sub": "the head before that",
+     "arrays": {
+      "all": {
+       "blob": "110ddeac2cbc0e85de72480e.bin",
+       "dtype": "u1",
+       "xor": "norm:all",
+       "zero": false,
+       "bytes": 29447
+      }
+     },
+     "window": [
+      2.0,
+      118.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_diff 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "blob": "72aaa38e212c7f2fc0d7267c.bin",
+       "dtype": "f4",
+       "bytes": 20935
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       24.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       24.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       24.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       24.0
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mri_diff 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 201.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        4,
+        71
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `difference.mgz`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_diff 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 201.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        4,
+        71
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `difference.mgz`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_diff 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 201.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        4,
+        71
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `difference.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 201.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        4,
+        71
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `difference.mgz`."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 201.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        4,
+        71
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `difference.mgz`."
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "coronal",
+    "voxel": [
+     78,
+     64,
+     71
+    ],
+    "panels": [
+     "norm",
+     "nu",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "coronal",
+    "slice": 64,
+    "aspect": 1.04054,
+    "panels": {
+     "norm": "3890e72272acf5aec6bf9ed0.webp",
+     "nu": "879fa88c44148082af3924af.webp",
+     "fs": "905745446fb2138c5c5bad92.webp",
+     "clean-fix": "905745446fb2138c5c5bad92.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "Coronal slice 65 of 169; the difference is brighter where more was changed."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B in the units of the file, computed over all 16,777,216 voxels of `difference.mgz`, not only those shown. The record's threshold: every voxel FreeSurfer's with `reproduce`.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: nu.mgz (sha256 08ac1ccf41935028…); norm.mgz (sha256 8ec0b36e966e138a…); brain.mgz (sha256 6eb99b60066534ab…)",
+    "Runs: figures cache entry `freesurfer-volumes-compared/diff-nu-norm`, computed 2026-12-28T02:19:44+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "norm",
+     "nu",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "The clean room's difference volume is FreeSurfer's, every voxel, and so are its lines and its exit status (106: the values differ).",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "tables": [
+    {
+     "id": "diff-says",
+     "title": "What it says, clean room against the original: FreeSurfer mri_diff 8.2.0",
+     "columns": [
+      {
+       "label": "Line"
+      },
+      {
+       "label": "FreeSurfer"
+      },
+      {
+       "label": "clean room, both modes, 1 and 4 threads"
+      }
+     ],
+     "rows": [
+      {
+       "head": "the sum of the squared differences",
+       "cells": [
+        {
+         "text": "`5978564101.000000 sum of squared differences`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "their root mean",
+       "cells": [
+        {
+         "text": "`63.462128 root mean squared differences`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "voxels that differ",
+       "cells": [
+        {
+         "text": "`diffcount 8969999`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "the largest difference and where",
+       "cells": [
+        {
+         "text": "`maxdiff 201.00000000 at 115 208 102 0`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      }
+     ],
+     "note": "",
+     "judged": true
+    }
+   ],
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "segdiff-ds000005",
+   "title": "Which labels changed: the corpus callosum's step",
+   "summary": "recon-all labels the structures first and finds the corpus callosum afterwards. The program compares the two volumes: a voxel whose label changed keeps the new one, every other gets 256. The second use, `--merge`, puts such changes back into a segmentation made anew, so that a correction by hand is kept.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain"
+    },
+    {
+     "label": "Call",
+     "text": "not one of recon-all's: run for this page on a recorded head's files"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_seg_diff --seg1 aseg.auto_noCCseg.mgz --seg2 aseg.auto.mgz --diff changed.mgz`"
+    },
+    {
+     "label": "What changed",
+     "text": "3,386 of 16,777,216 voxels, all of them the corpus callosum's five parts"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_seg_diff took 3.3 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    },
+    {
+     "label": "Grid",
+     "text": "256 × 256 × 256 voxels of 1 × 1 × 1 mm; shown: 158 × 173 × 152"
+    }
+   ],
+   "grid": {
+    "shape": [
+     158,
+     173,
+     152
+    ],
+    "spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      208
+     ],
+     [
+      0,
+      0,
+      -1,
+      217
+     ],
+     [
+      0,
+      1,
+      0,
+      24
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -80.99998
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -109.000001
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -90.000033
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     256,
+     256,
+     256
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "view": {
+    "kind": "slices",
+    "voxel": [
+     80,
+     114,
+     94
+    ],
+    "planes": {
+     "axial": {
+      "index": 94,
+      "box": [
+       8,
+       6,
+       145,
+       164
+      ],
+      "offset": 0,
+      "outside_mask": 0
+     },
+     "coronal": {
+      "index": 114,
+      "box": [
+       15,
+       40,
+       129,
+       104
+      ],
+      "offset": 23780,
+      "outside_mask": 0
+     },
+     "sagittal": {
+      "index": 80,
+      "box": [
+       4,
+       2,
+       166,
+       141
+      ],
+      "offset": 37196,
+      "outside_mask": 0
+     }
+    },
+    "per_volume": 60602
+   },
+   "mask": {
+    "blob": "438a75a0a640803fed4b5a22.bin",
+    "dtype": "u1",
+    "bytes": 971
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "changed.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 256.0,
+       "hi": 256.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 251.0,
+       "hi": 256.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "brain",
+     "role": "input",
+     "label": "the head: brain.mgz",
+     "sub": "to see where one is; not an input",
+     "arrays": {
+      "all": {
+       "blob": "99b8ee18ecdf114b8d66baf4.bin",
+       "dtype": "u1",
+       "bytes": 31162
+      }
+     },
+     "window": [
+      0.0,
+      113.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "one",
+     "role": "input",
+     "label": "an input: aseg.auto_noCCseg.mgz",
+     "sub": "the structures without the corpus callosum",
+     "arrays": {
+      "volume": {
+       "blob": "9746f474e64ffc4a6ad73342.bin",
+       "dtype": "i4",
+       "bytes": 4888
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "2": [
+         245,
+         245,
+         245,
+         "Left-Cerebral-White-Matter"
+        ],
+        "3": [
+         205,
+         62,
+         78,
+         "Left-Cerebral-Cortex"
+        ],
+        "4": [
+         120,
+         18,
+         134,
+         "Left-Lateral-Ventricle"
+        ],
+        "5": [
+         196,
+         58,
+         250,
+         "Left-Inf-Lat-Vent"
+        ],
+        "7": [
+         220,
+         248,
+         164,
+         "Left-Cerebellum-White-Matter"
+        ],
+        "8": [
+         230,
+         148,
+         34,
+         "Left-Cerebellum-Cortex"
+        ],
+        "10": [
+         0,
+         118,
+         14,
+         "Left-Thalamus"
+        ],
+        "11": [
+         122,
+         186,
+         220,
+         "Left-Caudate"
+        ],
+        "12": [
+         236,
+         13,
+         176,
+         "Left-Putamen"
+        ],
+        "13": [
+         12,
+         48,
+         255,
+         "Left-Pallidum"
+        ],
+        "14": [
+         204,
+         182,
+         142,
+         "3rd-Ventricle"
+        ],
+        "15": [
+         42,
+         204,
+         164,
+         "4th-Ventricle"
+        ],
+        "16": [
+         119,
+         159,
+         176,
+         "Brain-Stem"
+        ],
+        "17": [
+         220,
+         216,
+         20,
+         "Left-Hippocampus"
+        ],
+        "18": [
+         103,
+         255,
+         255,
+         "Left-Amygdala"
+        ],
+        "24": [
+         60,
+         60,
+         60,
+         "CSF"
+        ],
+        "26": [
+         255,
+         165,
+         0,
+         "Left-Accumbens-area"
+        ],
+        "28": [
+         145,
+         42,
+         42,
+         "Left-VentralDC"
+        ],
+        "30": [
+         160,
+         32,
+         240,
+         "Left-vessel"
+        ],
+        "31": [
+         0,
+         200,
+         200,
+         "Left-choroid-plexus"
+        ],
+        "41": [
+         245,
+         245,
+         245,
+         "Right-Cerebral-White-Matter"
+        ],
+        "42": [
+         205,
+         62,
+         78,
+         "Right-Cerebral-Cortex"
+        ],
+        "43": [
+         120,
+         18,
+         134,
+         "Right-Lateral-Ventricle"
+        ],
+        "44": [
+         196,
+         58,
+         250,
+         "Right-Inf-Lat-Vent"
+        ],
+        "46": [
+         220,
+         248,
+         164,
+         "Right-Cerebellum-White-Matter"
+        ],
+        "47": [
+         230,
+         148,
+         34,
+         "Right-Cerebellum-Cortex"
+        ],
+        "49": [
+         0,
+         118,
+         14,
+         "Right-Thalamus"
+        ],
+        "50": [
+         122,
+         186,
+         220,
+         "Right-Caudate"
+        ],
+        "51": [
+         236,
+         13,
+         176,
+         "Right-Putamen"
+        ],
+        "52": [
+         13,
+         48,
+         255,
+         "Right-Pallidum"
+        ],
+        "53": [
+         220,
+         216,
+         20,
+         "Right-Hippocampus"
+        ],
+        "54": [
+         103,
+         255,
+         255,
+         "Right-Amygdala"
+        ],
+        "58": [
+         255,
+         165,
+         0,
+         "Right-Accumbens-area"
+        ],
+        "60": [
+         165,
+         42,
+         42,
+         "Right-VentralDC"
+        ],
+        "62": [
+         160,
+         32,
+         240,
+         "Right-vessel"
+        ],
+        "63": [
+         0,
+         200,
+         221,
+         "Right-choroid-plexus"
+        ],
+        "72": [
+         120,
+         190,
+         150,
+         "5th-Ventricle"
+        ],
+        "77": [
+         200,
+         70,
+         255,
+         "WM-hypointensities"
+        ],
+        "85": [
+         234,
+         169,
+         30,
+         "Optic-Chiasm"
+        ],
+        "251": [
+         0,
+         0,
+         64,
+         "CC_Posterior"
+        ],
+        "252": [
+         0,
+         0,
+         112,
+         "CC_Mid_Posterior"
+        ],
+        "253": [
+         0,
+         0,
+         160,
+         "CC_Central"
+        ],
+        "254": [
+         0,
+         0,
+         208,
+         "CC_Mid_Anterior"
+        ],
+        "255": [
+         0,
+         0,
+         255,
+         "CC_Anterior"
+        ],
+        "256": [
+         0,
+         0,
+         0,
+         "Voxel-Unchanged"
+        ]
+       },
+       "plain": 256
+      }
+     },
+     "port": "input"
+    },
+    {
+     "id": "two",
+     "role": "input",
+     "label": "the other input: aseg.auto.mgz",
+     "sub": "with it, in five parts",
+     "arrays": {
+      "volume": {
+       "blob": "505abc06670ad12021305688.bin",
+       "dtype": "i4",
+       "xor": "one:volume",
+       "zero": false,
+       "bytes": 543
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "2": [
+         245,
+         245,
+         245,
+         "Left-Cerebral-White-Matter"
+        ],
+        "3": [
+         205,
+         62,
+         78,
+         "Left-Cerebral-Cortex"
+        ],
+        "4": [
+         120,
+         18,
+         134,
+         "Left-Lateral-Ventricle"
+        ],
+        "5": [
+         196,
+         58,
+         250,
+         "Left-Inf-Lat-Vent"
+        ],
+        "7": [
+         220,
+         248,
+         164,
+         "Left-Cerebellum-White-Matter"
+        ],
+        "8": [
+         230,
+         148,
+         34,
+         "Left-Cerebellum-Cortex"
+        ],
+        "10": [
+         0,
+         118,
+         14,
+         "Left-Thalamus"
+        ],
+        "11": [
+         122,
+         186,
+         220,
+         "Left-Caudate"
+        ],
+        "12": [
+         236,
+         13,
+         176,
+         "Left-Putamen"
+        ],
+        "13": [
+         12,
+         48,
+         255,
+         "Left-Pallidum"
+        ],
+        "14": [
+         204,
+         182,
+         142,
+         "3rd-Ventricle"
+        ],
+        "15": [
+         42,
+         204,
+         164,
+         "4th-Ventricle"
+        ],
+        "16": [
+         119,
+         159,
+         176,
+         "Brain-Stem"
+        ],
+        "17": [
+         220,
+         216,
+         20,
+         "Left-Hippocampus"
+        ],
+        "18": [
+         103,
+         255,
+         255,
+         "Left-Amygdala"
+        ],
+        "24": [
+         60,
+         60,
+         60,
+         "CSF"
+        ],
+        "26": [
+         255,
+         165,
+         0,
+         "Left-Accumbens-area"
+        ],
+        "28": [
+         145,
+         42,
+         42,
+         "Left-VentralDC"
+        ],
+        "30": [
+         160,
+         32,
+         240,
+         "Left-vessel"
+        ],
+        "31": [
+         0,
+         200,
+         200,
+         "Left-choroid-plexus"
+        ],
+        "41": [
+         245,
+         245,
+         245,
+         "Right-Cerebral-White-Matter"
+        ],
+        "42": [
+         205,
+         62,
+         78,
+         "Right-Cerebral-Cortex"
+        ],
+        "43": [
+         120,
+         18,
+         134,
+         "Right-Lateral-Ventricle"
+        ],
+        "44": [
+         196,
+         58,
+         250,
+         "Right-Inf-Lat-Vent"
+        ],
+        "46": [
+         220,
+         248,
+         164,
+         "Right-Cerebellum-White-Matter"
+        ],
+        "47": [
+         230,
+         148,
+         34,
+         "Right-Cerebellum-Cortex"
+        ],
+        "49": [
+         0,
+         118,
+         14,
+         "Right-Thalamus"
+        ],
+        "50": [
+         122,
+         186,
+         220,
+         "Right-Caudate"
+        ],
+        "51": [
+         236,
+         13,
+         176,
+         "Right-Putamen"
+        ],
+        "52": [
+         13,
+         48,
+         255,
+         "Right-Pallidum"
+        ],
+        "53": [
+         220,
+         216,
+         20,
+         "Right-Hippocampus"
+        ],
+        "54": [
+         103,
+         255,
+         255,
+         "Right-Amygdala"
+        ],
+        "58": [
+         255,
+         165,
+         0,
+         "Right-Accumbens-area"
+        ],
+        "60": [
+         165,
+         42,
+         42,
+         "Right-VentralDC"
+        ],
+        "62": [
+         160,
+         32,
+         240,
+         "Right-vessel"
+        ],
+        "63": [
+         0,
+         200,
+         221,
+         "Right-choroid-plexus"
+        ],
+        "72": [
+         120,
+         190,
+         150,
+         "5th-Ventricle"
+        ],
+        "77": [
+         200,
+         70,
+         255,
+         "WM-hypointensities"
+        ],
+        "85": [
+         234,
+         169,
+         30,
+         "Optic-Chiasm"
+        ],
+        "251": [
+         0,
+         0,
+         64,
+         "CC_Posterior"
+        ],
+        "252": [
+         0,
+         0,
+         112,
+         "CC_Mid_Posterior"
+        ],
+        "253": [
+         0,
+         0,
+         160,
+         "CC_Central"
+        ],
+        "254": [
+         0,
+         0,
+         208,
+         "CC_Mid_Anterior"
+        ],
+        "255": [
+         0,
+         0,
+         255,
+         "CC_Anterior"
+        ],
+        "256": [
+         0,
+         0,
+         0,
+         "Voxel-Unchanged"
+        ]
+       },
+       "plain": 256
+      }
+     },
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_seg_diff 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "blob": "c468ca1ad0949a50aa0a79ff.bin",
+       "dtype": "i4",
+       "bytes": 1615
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "2": [
+         245,
+         245,
+         245,
+         "Left-Cerebral-White-Matter"
+        ],
+        "3": [
+         205,
+         62,
+         78,
+         "Left-Cerebral-Cortex"
+        ],
+        "4": [
+         120,
+         18,
+         134,
+         "Left-Lateral-Ventricle"
+        ],
+        "5": [
+         196,
+         58,
+         250,
+         "Left-Inf-Lat-Vent"
+        ],
+        "7": [
+         220,
+         248,
+         164,
+         "Left-Cerebellum-White-Matter"
+        ],
+        "8": [
+         230,
+         148,
+         34,
+         "Left-Cerebellum-Cortex"
+        ],
+        "10": [
+         0,
+         118,
+         14,
+         "Left-Thalamus"
+        ],
+        "11": [
+         122,
+         186,
+         220,
+         "Left-Caudate"
+        ],
+        "12": [
+         236,
+         13,
+         176,
+         "Left-Putamen"
+        ],
+        "13": [
+         12,
+         48,
+         255,
+         "Left-Pallidum"
+        ],
+        "14": [
+         204,
+         182,
+         142,
+         "3rd-Ventricle"
+        ],
+        "15": [
+         42,
+         204,
+         164,
+         "4th-Ventricle"
+        ],
+        "16": [
+         119,
+         159,
+         176,
+         "Brain-Stem"
+        ],
+        "17": [
+         220,
+         216,
+         20,
+         "Left-Hippocampus"
+        ],
+        "18": [
+         103,
+         255,
+         255,
+         "Left-Amygdala"
+        ],
+        "24": [
+         60,
+         60,
+         60,
+         "CSF"
+        ],
+        "26": [
+         255,
+         165,
+         0,
+         "Left-Accumbens-area"
+        ],
+        "28": [
+         145,
+         42,
+         42,
+         "Left-VentralDC"
+        ],
+        "30": [
+         160,
+         32,
+         240,
+         "Left-vessel"
+        ],
+        "31": [
+         0,
+         200,
+         200,
+         "Left-choroid-plexus"
+        ],
+        "41": [
+         245,
+         245,
+         245,
+         "Right-Cerebral-White-Matter"
+        ],
+        "42": [
+         205,
+         62,
+         78,
+         "Right-Cerebral-Cortex"
+        ],
+        "43": [
+         120,
+         18,
+         134,
+         "Right-Lateral-Ventricle"
+        ],
+        "44": [
+         196,
+         58,
+         250,
+         "Right-Inf-Lat-Vent"
+        ],
+        "46": [
+         220,
+         248,
+         164,
+         "Right-Cerebellum-White-Matter"
+        ],
+        "47": [
+         230,
+         148,
+         34,
+         "Right-Cerebellum-Cortex"
+        ],
+        "49": [
+         0,
+         118,
+         14,
+         "Right-Thalamus"
+        ],
+        "50": [
+         122,
+         186,
+         220,
+         "Right-Caudate"
+        ],
+        "51": [
+         236,
+         13,
+         176,
+         "Right-Putamen"
+        ],
+        "52": [
+         13,
+         48,
+         255,
+         "Right-Pallidum"
+        ],
+        "53": [
+         220,
+         216,
+         20,
+         "Right-Hippocampus"
+        ],
+        "54": [
+         103,
+         255,
+         255,
+         "Right-Amygdala"
+        ],
+        "58": [
+         255,
+         165,
+         0,
+         "Right-Accumbens-area"
+        ],
+        "60": [
+         165,
+         42,
+         42,
+         "Right-VentralDC"
+        ],
+        "62": [
+         160,
+         32,
+         240,
+         "Right-vessel"
+        ],
+        "63": [
+         0,
+         200,
+         221,
+         "Right-choroid-plexus"
+        ],
+        "72": [
+         120,
+         190,
+         150,
+         "5th-Ventricle"
+        ],
+        "77": [
+         200,
+         70,
+         255,
+         "WM-hypointensities"
+        ],
+        "85": [
+         234,
+         169,
+         30,
+         "Optic-Chiasm"
+        ],
+        "251": [
+         0,
+         0,
+         64,
+         "CC_Posterior"
+        ],
+        "252": [
+         0,
+         0,
+         112,
+         "CC_Mid_Posterior"
+        ],
+        "253": [
+         0,
+         0,
+         160,
+         "CC_Central"
+        ],
+        "254": [
+         0,
+         0,
+         208,
+         "CC_Mid_Anterior"
+        ],
+        "255": [
+         0,
+         0,
+         255,
+         "CC_Anterior"
+        ],
+        "256": [
+         0,
+         0,
+         0,
+         "Voxel-Unchanged"
+        ]
+       },
+       "plain": 256
+      }
+     },
+     "own": {
+      "volume": [
+       256.0,
+       256.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "i4"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "2": [
+         245,
+         245,
+         245,
+         "Left-Cerebral-White-Matter"
+        ],
+        "3": [
+         205,
+         62,
+         78,
+         "Left-Cerebral-Cortex"
+        ],
+        "4": [
+         120,
+         18,
+         134,
+         "Left-Lateral-Ventricle"
+        ],
+        "5": [
+         196,
+         58,
+         250,
+         "Left-Inf-Lat-Vent"
+        ],
+        "7": [
+         220,
+         248,
+         164,
+         "Left-Cerebellum-White-Matter"
+        ],
+        "8": [
+         230,
+         148,
+         34,
+         "Left-Cerebellum-Cortex"
+        ],
+        "10": [
+         0,
+         118,
+         14,
+         "Left-Thalamus"
+        ],
+        "11": [
+         122,
+         186,
+         220,
+         "Left-Caudate"
+        ],
+        "12": [
+         236,
+         13,
+         176,
+         "Left-Putamen"
+        ],
+        "13": [
+         12,
+         48,
+         255,
+         "Left-Pallidum"
+        ],
+        "14": [
+         204,
+         182,
+         142,
+         "3rd-Ventricle"
+        ],
+        "15": [
+         42,
+         204,
+         164,
+         "4th-Ventricle"
+        ],
+        "16": [
+         119,
+         159,
+         176,
+         "Brain-Stem"
+        ],
+        "17": [
+         220,
+         216,
+         20,
+         "Left-Hippocampus"
+        ],
+        "18": [
+         103,
+         255,
+         255,
+         "Left-Amygdala"
+        ],
+        "24": [
+         60,
+         60,
+         60,
+         "CSF"
+        ],
+        "26": [
+         255,
+         165,
+         0,
+         "Left-Accumbens-area"
+        ],
+        "28": [
+         145,
+         42,
+         42,
+         "Left-VentralDC"
+        ],
+        "30": [
+         160,
+         32,
+         240,
+         "Left-vessel"
+        ],
+        "31": [
+         0,
+         200,
+         200,
+         "Left-choroid-plexus"
+        ],
+        "41": [
+         245,
+         245,
+         245,
+         "Right-Cerebral-White-Matter"
+        ],
+        "42": [
+         205,
+         62,
+         78,
+         "Right-Cerebral-Cortex"
+        ],
+        "43": [
+         120,
+         18,
+         134,
+         "Right-Lateral-Ventricle"
+        ],
+        "44": [
+         196,
+         58,
+         250,
+         "Right-Inf-Lat-Vent"
+        ],
+        "46": [
+         220,
+         248,
+         164,
+         "Right-Cerebellum-White-Matter"
+        ],
+        "47": [
+         230,
+         148,
+         34,
+         "Right-Cerebellum-Cortex"
+        ],
+        "49": [
+         0,
+         118,
+         14,
+         "Right-Thalamus"
+        ],
+        "50": [
+         122,
+         186,
+         220,
+         "Right-Caudate"
+        ],
+        "51": [
+         236,
+         13,
+         176,
+         "Right-Putamen"
+        ],
+        "52": [
+         13,
+         48,
+         255,
+         "Right-Pallidum"
+        ],
+        "53": [
+         220,
+         216,
+         20,
+         "Right-Hippocampus"
+        ],
+        "54": [
+         103,
+         255,
+         255,
+         "Right-Amygdala"
+        ],
+        "58": [
+         255,
+         165,
+         0,
+         "Right-Accumbens-area"
+        ],
+        "60": [
+         165,
+         42,
+         42,
+         "Right-VentralDC"
+        ],
+        "62": [
+         160,
+         32,
+         240,
+         "Right-vessel"
+        ],
+        "63": [
+         0,
+         200,
+         221,
+         "Right-choroid-plexus"
+        ],
+        "72": [
+         120,
+         190,
+         150,
+         "5th-Ventricle"
+        ],
+        "77": [
+         200,
+         70,
+         255,
+         "WM-hypointensities"
+        ],
+        "85": [
+         234,
+         169,
+         30,
+         "Optic-Chiasm"
+        ],
+        "251": [
+         0,
+         0,
+         64,
+         "CC_Posterior"
+        ],
+        "252": [
+         0,
+         0,
+         112,
+         "CC_Mid_Posterior"
+        ],
+        "253": [
+         0,
+         0,
+         160,
+         "CC_Central"
+        ],
+        "254": [
+         0,
+         0,
+         208,
+         "CC_Mid_Anterior"
+        ],
+        "255": [
+         0,
+         0,
+         255,
+         "CC_Anterior"
+        ],
+        "256": [
+         0,
+         0,
+         0,
+         "Voxel-Unchanged"
+        ]
+       },
+       "plain": 256
+      }
+     },
+     "own": {
+      "volume": [
+       256.0,
+       256.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "i4"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "2": [
+         245,
+         245,
+         245,
+         "Left-Cerebral-White-Matter"
+        ],
+        "3": [
+         205,
+         62,
+         78,
+         "Left-Cerebral-Cortex"
+        ],
+        "4": [
+         120,
+         18,
+         134,
+         "Left-Lateral-Ventricle"
+        ],
+        "5": [
+         196,
+         58,
+         250,
+         "Left-Inf-Lat-Vent"
+        ],
+        "7": [
+         220,
+         248,
+         164,
+         "Left-Cerebellum-White-Matter"
+        ],
+        "8": [
+         230,
+         148,
+         34,
+         "Left-Cerebellum-Cortex"
+        ],
+        "10": [
+         0,
+         118,
+         14,
+         "Left-Thalamus"
+        ],
+        "11": [
+         122,
+         186,
+         220,
+         "Left-Caudate"
+        ],
+        "12": [
+         236,
+         13,
+         176,
+         "Left-Putamen"
+        ],
+        "13": [
+         12,
+         48,
+         255,
+         "Left-Pallidum"
+        ],
+        "14": [
+         204,
+         182,
+         142,
+         "3rd-Ventricle"
+        ],
+        "15": [
+         42,
+         204,
+         164,
+         "4th-Ventricle"
+        ],
+        "16": [
+         119,
+         159,
+         176,
+         "Brain-Stem"
+        ],
+        "17": [
+         220,
+         216,
+         20,
+         "Left-Hippocampus"
+        ],
+        "18": [
+         103,
+         255,
+         255,
+         "Left-Amygdala"
+        ],
+        "24": [
+         60,
+         60,
+         60,
+         "CSF"
+        ],
+        "26": [
+         255,
+         165,
+         0,
+         "Left-Accumbens-area"
+        ],
+        "28": [
+         145,
+         42,
+         42,
+         "Left-VentralDC"
+        ],
+        "30": [
+         160,
+         32,
+         240,
+         "Left-vessel"
+        ],
+        "31": [
+         0,
+         200,
+         200,
+         "Left-choroid-plexus"
+        ],
+        "41": [
+         245,
+         245,
+         245,
+         "Right-Cerebral-White-Matter"
+        ],
+        "42": [
+         205,
+         62,
+         78,
+         "Right-Cerebral-Cortex"
+        ],
+        "43": [
+         120,
+         18,
+         134,
+         "Right-Lateral-Ventricle"
+        ],
+        "44": [
+         196,
+         58,
+         250,
+         "Right-Inf-Lat-Vent"
+        ],
+        "46": [
+         220,
+         248,
+         164,
+         "Right-Cerebellum-White-Matter"
+        ],
+        "47": [
+         230,
+         148,
+         34,
+         "Right-Cerebellum-Cortex"
+        ],
+        "49": [
+         0,
+         118,
+         14,
+         "Right-Thalamus"
+        ],
+        "50": [
+         122,
+         186,
+         220,
+         "Right-Caudate"
+        ],
+        "51": [
+         236,
+         13,
+         176,
+         "Right-Putamen"
+        ],
+        "52": [
+         13,
+         48,
+         255,
+         "Right-Pallidum"
+        ],
+        "53": [
+         220,
+         216,
+         20,
+         "Right-Hippocampus"
+        ],
+        "54": [
+         103,
+         255,
+         255,
+         "Right-Amygdala"
+        ],
+        "58": [
+         255,
+         165,
+         0,
+         "Right-Accumbens-area"
+        ],
+        "60": [
+         165,
+         42,
+         42,
+         "Right-VentralDC"
+        ],
+        "62": [
+         160,
+         32,
+         240,
+         "Right-vessel"
+        ],
+        "63": [
+         0,
+         200,
+         221,
+         "Right-choroid-plexus"
+        ],
+        "72": [
+         120,
+         190,
+         150,
+         "5th-Ventricle"
+        ],
+        "77": [
+         200,
+         70,
+         255,
+         "WM-hypointensities"
+        ],
+        "85": [
+         234,
+         169,
+         30,
+         "Optic-Chiasm"
+        ],
+        "251": [
+         0,
+         0,
+         64,
+         "CC_Posterior"
+        ],
+        "252": [
+         0,
+         0,
+         112,
+         "CC_Mid_Posterior"
+        ],
+        "253": [
+         0,
+         0,
+         160,
+         "CC_Central"
+        ],
+        "254": [
+         0,
+         0,
+         208,
+         "CC_Mid_Anterior"
+        ],
+        "255": [
+         0,
+         0,
+         255,
+         "CC_Anterior"
+        ],
+        "256": [
+         0,
+         0,
+         0,
+         "Voxel-Unchanged"
+        ]
+       },
+       "plain": 256
+      }
+     },
+     "own": {
+      "volume": [
+       256.0,
+       256.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "i4"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "2": [
+         245,
+         245,
+         245,
+         "Left-Cerebral-White-Matter"
+        ],
+        "3": [
+         205,
+         62,
+         78,
+         "Left-Cerebral-Cortex"
+        ],
+        "4": [
+         120,
+         18,
+         134,
+         "Left-Lateral-Ventricle"
+        ],
+        "5": [
+         196,
+         58,
+         250,
+         "Left-Inf-Lat-Vent"
+        ],
+        "7": [
+         220,
+         248,
+         164,
+         "Left-Cerebellum-White-Matter"
+        ],
+        "8": [
+         230,
+         148,
+         34,
+         "Left-Cerebellum-Cortex"
+        ],
+        "10": [
+         0,
+         118,
+         14,
+         "Left-Thalamus"
+        ],
+        "11": [
+         122,
+         186,
+         220,
+         "Left-Caudate"
+        ],
+        "12": [
+         236,
+         13,
+         176,
+         "Left-Putamen"
+        ],
+        "13": [
+         12,
+         48,
+         255,
+         "Left-Pallidum"
+        ],
+        "14": [
+         204,
+         182,
+         142,
+         "3rd-Ventricle"
+        ],
+        "15": [
+         42,
+         204,
+         164,
+         "4th-Ventricle"
+        ],
+        "16": [
+         119,
+         159,
+         176,
+         "Brain-Stem"
+        ],
+        "17": [
+         220,
+         216,
+         20,
+         "Left-Hippocampus"
+        ],
+        "18": [
+         103,
+         255,
+         255,
+         "Left-Amygdala"
+        ],
+        "24": [
+         60,
+         60,
+         60,
+         "CSF"
+        ],
+        "26": [
+         255,
+         165,
+         0,
+         "Left-Accumbens-area"
+        ],
+        "28": [
+         145,
+         42,
+         42,
+         "Left-VentralDC"
+        ],
+        "30": [
+         160,
+         32,
+         240,
+         "Left-vessel"
+        ],
+        "31": [
+         0,
+         200,
+         200,
+         "Left-choroid-plexus"
+        ],
+        "41": [
+         245,
+         245,
+         245,
+         "Right-Cerebral-White-Matter"
+        ],
+        "42": [
+         205,
+         62,
+         78,
+         "Right-Cerebral-Cortex"
+        ],
+        "43": [
+         120,
+         18,
+         134,
+         "Right-Lateral-Ventricle"
+        ],
+        "44": [
+         196,
+         58,
+         250,
+         "Right-Inf-Lat-Vent"
+        ],
+        "46": [
+         220,
+         248,
+         164,
+         "Right-Cerebellum-White-Matter"
+        ],
+        "47": [
+         230,
+         148,
+         34,
+         "Right-Cerebellum-Cortex"
+        ],
+        "49": [
+         0,
+         118,
+         14,
+         "Right-Thalamus"
+        ],
+        "50": [
+         122,
+         186,
+         220,
+         "Right-Caudate"
+        ],
+        "51": [
+         236,
+         13,
+         176,
+         "Right-Putamen"
+        ],
+        "52": [
+         13,
+         48,
+         255,
+         "Right-Pallidum"
+        ],
+        "53": [
+         220,
+         216,
+         20,
+         "Right-Hippocampus"
+        ],
+        "54": [
+         103,
+         255,
+         255,
+         "Right-Amygdala"
+        ],
+        "58": [
+         255,
+         165,
+         0,
+         "Right-Accumbens-area"
+        ],
+        "60": [
+         165,
+         42,
+         42,
+         "Right-VentralDC"
+        ],
+        "62": [
+         160,
+         32,
+         240,
+         "Right-vessel"
+        ],
+        "63": [
+         0,
+         200,
+         221,
+         "Right-choroid-plexus"
+        ],
+        "72": [
+         120,
+         190,
+         150,
+         "5th-Ventricle"
+        ],
+        "77": [
+         200,
+         70,
+         255,
+         "WM-hypointensities"
+        ],
+        "85": [
+         234,
+         169,
+         30,
+         "Optic-Chiasm"
+        ],
+        "251": [
+         0,
+         0,
+         64,
+         "CC_Posterior"
+        ],
+        "252": [
+         0,
+         0,
+         112,
+         "CC_Mid_Posterior"
+        ],
+        "253": [
+         0,
+         0,
+         160,
+         "CC_Central"
+        ],
+        "254": [
+         0,
+         0,
+         208,
+         "CC_Mid_Anterior"
+        ],
+        "255": [
+         0,
+         0,
+         255,
+         "CC_Anterior"
+        ],
+        "256": [
+         0,
+         0,
+         0,
+         "Voxel-Unchanged"
+        ]
+       },
+       "plain": 256
+      }
+     },
+     "own": {
+      "volume": [
+       256.0,
+       256.0
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mri_seg_diff 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 256.0,
+       "b_at": 256.0,
+       "rms": 0.0,
+       "range": 5.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        8,
+        6,
+        94
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `changed.mgz`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_seg_diff 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 256.0,
+       "b_at": 256.0,
+       "rms": 0.0,
+       "range": 5.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        8,
+        6,
+        94
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `changed.mgz`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_seg_diff 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 256.0,
+       "b_at": 256.0,
+       "rms": 0.0,
+       "range": 5.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        8,
+        6,
+        94
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `changed.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 256.0,
+       "b_at": 256.0,
+       "rms": 0.0,
+       "range": 5.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        8,
+        6,
+        94
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `changed.mgz`."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 256.0,
+       "b_at": 256.0,
+       "rms": 0.0,
+       "range": 5.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        8,
+        6,
+        94
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `changed.mgz`."
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "sagittal",
+    "voxel": [
+     80,
+     114,
+     94
+    ],
+    "panels": [
+     "brain",
+     "one",
+     "two",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "one",
+     "b": "clean-fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "sagittal",
+    "slice": 80,
+    "aspect": 1.13816,
+    "panels": {
+     "brain": "29c16b954e5ce148624285ca.webp",
+     "one": "3e99e3002e1f4574d3f024b5.webp",
+     "two": "1a9bc9ba8afae64004de5622.webp",
+     "fs": "404b1b8272a85a8872f37755.webp",
+     "clean-fix": "404b1b8272a85a8872f37755.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "Sagittal slice 81 of 158; the crosshair in the corpus callosum."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B in label numbers (no size, only another label), computed over all 16,777,216 voxels of `changed.mgz`, not only those shown. The record's threshold: every voxel FreeSurfer's with `reproduce`.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: aseg.auto_noCCseg.mgz (sha256 3357730792118157…); aseg.auto.mgz (sha256 f0d25021922e7960…); brain.mgz (sha256 6eb99b60066534ab…)",
+    "Runs: figures cache entry `freesurfer-volumes-compared/segdiff-callosum`, computed 2026-12-28T02:19:57+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "brain",
+     "one",
+     "two",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "3,386 voxels changed, the same ones with the same labels in both files.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "edits-ds000005",
+   "title": "Every edit made by hand, in one volume",
+   "summary": "Where recon-all goes wrong a person rubs voxels out or paints them in, in one of five volumes. The program looks through all five and gathers the edits, each kind with its own number. Nobody edited this head: for this page a ball was rubbed out of the brain mask at the top of the head, another out of the white matter at the front, and one painted into it beside the left hippocampus. An edit is known only by its value, or by a difference between two volumes: voxels that are 1 in `brain.mgz` by themselves, and labels that recon-all's own later steps changed, count too.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain"
+    },
+    {
+     "label": "Call",
+     "text": "not one of recon-all's: run for this page on a recorded head's files"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_compile_edits <subject> edits.mgz`"
+    },
+    {
+     "label": "The edits",
+     "text": "white matter taken out: 186; white matter added: 358; brain taken out: 2,613; brain mask changed: 429; segmentation changed: 132,329 voxels"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_compile_edits took 2.6 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…)"
+    },
+    {
+     "label": "Grid",
+     "text": "256 × 256 × 256 voxels of 1 × 1 × 1 mm; shown: 158 × 173 × 152"
+    }
+   ],
+   "grid": {
+    "shape": [
+     158,
+     173,
+     152
+    ],
+    "spacing": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      208
+     ],
+     [
+      0,
+      0,
+      -1,
+      217
+     ],
+     [
+      0,
+      1,
+      0,
+      24
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      -80.99998
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      -109.000001
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      -90.000033
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     256,
+     256,
+     256
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "view": {
+    "kind": "slices",
+    "voxel": [
+     68,
+     89,
+     141
+    ],
+    "planes": {
+     "axial": {
+      "index": 141,
+      "box": [
+       54,
+       58,
+       52,
+       65
+      ],
+      "offset": 0,
+      "outside_mask": 0
+     },
+     "coronal": {
+      "index": 89,
+      "box": [
+       3,
+       11,
+       151,
+       136
+      ],
+      "offset": 3380,
+      "outside_mask": 0
+     },
+     "sagittal": {
+      "index": 68,
+      "box": [
+       2,
+       7,
+       164,
+       143
+      ],
+      "offset": 23916,
+      "outside_mask": 0
+     }
+    },
+    "per_volume": 47368
+   },
+   "mask": {
+    "blob": "c2c8269b9c68a977b1ab3976.bin",
+    "dtype": "u1",
+    "bytes": 926
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "edits.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 8.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 8.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "brain",
+     "role": "input",
+     "label": "an input: brain.mgz",
+     "sub": "one of the volumes that a person may edit",
+     "arrays": {
+      "all": {
+       "blob": "feffe2f08836e4dedefb6f13.bin",
+       "dtype": "u1",
+       "bytes": 22018
+      }
+     },
+     "window": [
+      0.0,
+      113.0
+     ],
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_compile_edits 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "blob": "1afb9910f9f190bd3ec5f35d.bin",
+       "dtype": "u1",
+       "bytes": 1960
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "1": [
+         0,
+         0,
+         255,
+         "white matter taken out"
+        ],
+        "2": [
+         255,
+         0,
+         0,
+         "white matter added"
+        ],
+        "3": [
+         0,
+         255,
+         255,
+         "brain taken out"
+        ],
+        "5": [
+         0,
+         64,
+         255,
+         "brain mask changed"
+        ],
+        "8": [
+         255,
+         255,
+         128,
+         "segmentation changed"
+        ]
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       8.0
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "1": [
+         0,
+         0,
+         255,
+         "white matter taken out"
+        ],
+        "2": [
+         255,
+         0,
+         0,
+         "white matter added"
+        ],
+        "3": [
+         0,
+         255,
+         255,
+         "brain taken out"
+        ],
+        "5": [
+         0,
+         64,
+         255,
+         "brain mask changed"
+        ],
+        "8": [
+         255,
+         255,
+         128,
+         "segmentation changed"
+        ]
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       8.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "1": [
+         0,
+         0,
+         255,
+         "white matter taken out"
+        ],
+        "2": [
+         255,
+         0,
+         0,
+         "white matter added"
+        ],
+        "3": [
+         0,
+         255,
+         255,
+         "brain taken out"
+        ],
+        "5": [
+         0,
+         64,
+         255,
+         "brain mask changed"
+        ],
+        "8": [
+         255,
+         255,
+         128,
+         "segmentation changed"
+        ]
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       8.0
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "u1"
+      }
+     },
+     "overlay": {
+      "volume": {
+       "on": "brain",
+       "window": [
+        0.0,
+        160.0
+       ],
+       "colors": {
+        "1": [
+         0,
+         0,
+         255,
+         "white matter taken out"
+        ],
+        "2": [
+         255,
+         0,
+         0,
+         "white matter added"
+        ],
+        "3": [
+         0,
+         255,
+         255,
+         "brain taken out"
+        ],
+        "5": [
+         0,
+         64,
+         255,
+         "brain mask changed"
+        ],
+        "8": [
+         255,
+         255,
+         128,
+         "segmentation changed"
+        ]
+       }
+      }
+     },
+     "own": {
+      "volume": [
+       0.0,
+       8.0
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mri_compile_edits 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 8.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        54,
+        58,
+        141
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `edits.mgz`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_compile_edits 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 8.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        54,
+        58,
+        141
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `edits.mgz`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_compile_edits 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 8.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        54,
+        58,
+        141
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `edits.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 8.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        54,
+        58,
+        141
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `edits.mgz`."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 16777216,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 8.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        54,
+        58,
+        141
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `edits.mgz`."
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "sagittal",
+    "voxel": [
+     68,
+     89,
+     141
+    ],
+    "panels": [
+     "brain",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "sagittal",
+    "slice": 68,
+    "aspect": 1.13816,
+    "panels": {
+     "brain": "b730ce793ef9cd59cfca4490.webp",
+     "fs": "67a94f701c99aaf8111daa66.webp",
+     "clean-fix": "67a94f701c99aaf8111daa66.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "Sagittal slice 69 of 158; the crosshair where a piece of the brain mask was rubbed out."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B in label numbers (no size, only another label), computed over all 16,777,216 voxels of `edits.mgz`, not only those shown. The record's threshold: every voxel FreeSurfer's with `reproduce`.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: s/mri/brain.mgz (sha256 6eb99b60066534ab…); s/mri/wm.mgz (sha256 c5d56e64f6b6cb37…); s/mri/brainmask.mgz (sha256 8c944c6116014db9…); s/mri/brainmask.auto.mgz (sha256 8c944c6116014db9…); s/mri/brain.finalsurfs.mgz (sha256 6738b2c9255ba972…); s/mri/aseg.mgz (sha256 55e0fc8ab5532cb5…); s/mri/aseg.auto.mgz (sha256 f0d25021922e7960…)",
+    "Runs: figures cache entry `freesurfer-volumes-compared/edits-by-hand`, computed 2026-12-28T02:20:24+00:00 with larmorx `863a669d932e`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `25471929bf86` (sha256 7c0d004c05eff84e…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "brain",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "The clean room finds the same voxels with the same numbers, and writes the same table of colours.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "tables": [
+    {
+     "id": "edits-says",
+     "title": "What it says, clean room against the original: FreeSurfer mri_compile_edits 8.2.0",
+     "columns": [
+      {
+       "label": "Line"
+      },
+      {
+       "label": "FreeSurfer"
+      },
+      {
+       "label": "clean room, both modes, 1 and 4 threads"
+      }
+     ],
+     "rows": [
+      {
+       "head": "in `brain.mgz`",
+       "cells": [
+        {
+         "text": "`Found 2613 OFF edits in brain.mgz`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "in `wm.mgz`",
+       "cells": [
+        {
+         "text": "`Found 211 OFF edits in wm.mgz`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "in `wm.mgz`",
+       "cells": [
+        {
+         "text": "`Found 358 ON edits in wm.mgz`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "in `brainmask.mgz`",
+       "cells": [
+        {
+         "text": "`Found 942 edits in brainmask.mgz`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "in `aseg.mgz`",
+       "cells": [
+        {
+         "text": "`Found 132329 edits in aseg.mgz`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "all of them",
+       "cells": [
+        {
+         "text": "`136453 mri_compile_edits_found, saving results to edits.mgz`"
+        },
+        {
+         "verdict": "bit-identical",
+         "text": "the same line"
+        }
+       ],
+       "verdict": "bit-identical"
+      }
+     ],
+     "note": "",
+     "judged": true
+    }
+   ],
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, clean rooms against the original: FreeSurfer 8.2.0",
+  "axis": [
+   0.01,
+   10.0
+  ],
+  "ticks": [
+   [
+    0.01,
+    "0.01 s"
+   ],
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "mri_diff: a volume with itself",
+    "input": "a volume with itself",
+    "seconds": {
+     "original|1": 3.61,
+     "original|4": 2.254,
+     "clean-room|1": 0.052,
+     "clean-room|4": 0.02
+    },
+    "speedup": 112.7
+   },
+   {
+    "label": "mri_diff: two volumes, sums and the difference",
+    "input": "two volumes, sums and the difference",
+    "seconds": {
+     "original|1": 3.885,
+     "original|4": 4.189,
+     "clean-room|1": 0.609,
+     "clean-room|4": 0.296
+    },
+    "speedup": 14.152027027027028
+   },
+   {
+    "label": "mri_diff: two morphs",
+    "input": "two morphs",
+    "seconds": {
+     "original|1": 5.467,
+     "original|4": 5.323,
+     "clean-room|1": 0.725,
+     "clean-room|4": 0.452
+    },
+    "speedup": 11.776548672566372
+   },
+   {
+    "label": "mri_seg_diff: two segmentations",
+    "input": "two segmentations",
+    "seconds": {
+     "original|1": 6.998,
+     "original|4": 5.393,
+     "clean-room|1": 0.17,
+     "clean-room|4": 0.149
+    },
+    "speedup": 36.19463087248322
+   },
+   {
+    "label": "mri_compile_edits: a head",
+    "input": "a head",
+    "seconds": {
+     "original|1": 3.025,
+     "original|4": 2.134,
+     "clean-room|1": 0.335,
+     "clean-room|4": 0.219
+    },
+    "speedup": 9.744292237442922
+   }
+  ],
+  "note": "2026-12-28, first times, on a machine busy with other work (32 threads, load 20 to 77); times on a quiet machine replace them. The two programs in turns, the least of 3 runs each; FreeSurfer's one run where it takes more than half a minute.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  }
+ }
+}
