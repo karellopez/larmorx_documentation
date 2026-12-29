@@ -289,7 +289,7 @@ implemented:
     page: /evidence/freesurfer-mris-autodet-gwstats/
     use: ["larmorx freesurfer mris_autodet_gwstats"]
     how: "clean room, `experimental` (2026-12-25: every option, message, exit status and failure case of `specs/mris_autodet_gwstats.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1600 to FS-1603 corrected by default)"
-    validation: "[23 of 23](repo:docs/validation/freesurfer-gwstats.md) cases: the same exit status, output, messages and file with `reproduce`; by default the same, or the defect named; recon-all's two calls on the recorded heads, every byte of the file and every line"
+    validation: "[24 of 24](repo:docs/validation/freesurfer-gwstats.md) cases: the same exit status, output, messages and file with `reproduce`; by default the same, or the defect named; recon-all's two calls on the recorded heads, every byte of the file and every line"
   - eco: freesurfer
     tool: "FreeSurfer's mris_curvature, clean room (how a surface bends at every vertex: its Gaussian and mean curvature)"
     page: /evidence/freesurfer-mris-curvature/
@@ -298,8 +298,9 @@ implemented:
     validation: "[31 of 31](repo:docs/validation/freesurfer-curvature.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; recon-all's four calls on the recorded heads, every byte of the maps and every line"
   - eco: freesurfer
     tool: "FreeSurfer's mris_expand, clean room (a surface moved outwards by a distance or a share of the cortex's thickness: the surface in its middle)"
+    page: /evidence/freesurfer-mris-expand/
     use: ["larmorx freesurfer mris_expand"]
-    how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/mris_expand.md`, but the lines about a vertex of `-v`; `-w`'s log, targets and snapshots are from the specification alone, for FreeSurfer's program is never run with them; the replica in `larmorx-freesurfer`, not released yet; FS-2057 to FS-2068 and FS-2380 corrected by default)"
+    how: "clean room, `experimental` (2026-12-29: every option, message, exit status, file format and failure case of `specs/mris_expand.md`; `-v`'s lines about a vertex and `-w`'s log, targets and snapshots are from the specification alone, for FreeSurfer's program is never run with them; the replica in `larmorx-freesurfer`, not released yet; FS-2057 to FS-2068 and FS-2380 corrected by default)"
     validation: "[14 of 14](repo:docs/validation/freesurfer-expand.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; sMRIPrep's call on recorded heads, every vertex and every line, in both modes"
   - eco: freesurfer
     tool: "FreeSurfer's mri_tessellate, mris_extract_main_component, mris_euler_number and mris_defects_pointset, clean rooms (the cortex's first surface cut out of a volume, its largest part kept, its holes counted, its defects as points)"
@@ -314,8 +315,8 @@ implemented:
   - eco: freesurfer
     tool: "FreeSurfer's mris_topo_fixer, clean room (handles and holes cut open along loops of the surface's own faces)"
     use: ["larmorx freesurfer mris_topo_fixer"]
-    how: "clean room, `experimental` (2026-12-28: every option, message and failure case of `specs/mris_topo_fixer.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1541, FS-1543, FS-1545, FS-1547, FS-1548 corrected by default)"
-    validation: "[10 of 10](repo:docs/validation/freesurfer-topo-fixer.md) cases: on made subjects the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; on three hemispheres of recorded heads the same faces, the vertices within two last digits"
+    how: "clean room, `experimental` (2026-12-29: every option, message and failure case of `specs/mris_topo_fixer.md`; the replica in `larmorx-freesurfer`, not released yet; FS-911, FS-1541, FS-1543, FS-1545, FS-1547, FS-1548 corrected by default)"
+    validation: "[19 of 19](repo:docs/validation/freesurfer-topo-fixer.md) cases: on made subjects the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; on hemispheres of recorded heads, as they are and made uneven, every line and every file"
   - eco: freesurfer
     tool: "FreeSurfer's mris_remove_intersection, clean room (the faces of a surface that cut each other drawn apart)"
     use: ["larmorx freesurfer mris_remove_intersection"]
@@ -353,7 +354,7 @@ implemented:
     page: /evidence/freesurfer-mris-place-surface/
     use: ["larmorx freesurfer mris_place_surface"]
     how: "clean room, `experimental` (2026-12-25: every option, message, exit status and failure case of `specs/mris_place_surface.md`, without FreeSurfer's lines about a single vertex (`--debug-vertex`); recon-all's calls, version 8's stream, a T2 or a FLAIR volume and the longitudinal, lesion and high-myelin options among them; the replica in `larmorx-freesurfer`, not released yet)"
-    validation: "[43 of 43](repo:docs/validation/freesurfer-place.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; recon-all's calls on the recorded heads, every coordinate, value and line"
+    validation: "[46 of 46](repo:docs/validation/freesurfer-place.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; recon-all's calls on the recorded heads, every coordinate, value and line"
   - eco: freesurfer
     tool: "FreeSurfer's mri_edit_wm_with_aseg (the white matter edited by the subcortical labels)"
     page: /evidence/freesurfer-mri-edit-wm-with-aseg/
@@ -364,11 +365,11 @@ implemented:
     tool: "FreeSurfer's mris_calc (arithmetic on volumes and curvature files)"
     use: ["larmorx freesurfer mris_calc", "lx.freesurfer.mris_calc"]
     how: "clean room, `experimental` (2026-12-23: every option, action, message, exit status and failure case of `specs/mris_calc.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1119 to FS-1126 corrected by default)"
-    validation: "[27 of 27](repo:docs/validation/freesurfer-calc.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, the defect named, or the C library's last bit (GLIBC-07); the scripts' calls on 12 recordings"
+    validation: "[28 of 28](repo:docs/validation/freesurfer-calc.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, the defect named, or the C library's last bit (GLIBC-07); the scripts' calls on 12 recordings"
   - eco: freesurfer
     tool: "FreeSurfer's mri_segstats (the volumes of a segmentation's labels, an image's statistics within them)"
     use: ["larmorx freesurfer mri_segstats", "lx.freesurfer.mri_segstats"]
-    how: "clean room, `experimental` (2026-12-23: every option, message, exit status and failure case of `specs/mri_segstats.md` but the brain's volumes without the subject's cache; the replica in `larmorx-freesurfer`, not released yet; FS-1101 to FS-1118, FS-1741 and FS-1849 corrected by default)"
+    how: "clean room, `experimental` (2026-12-23: every option, message, exit status and failure case of `specs/mri_segstats.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1101 to FS-1118, FS-1741 and FS-1849 corrected by default)"
     validation: "[33 of 33](repo:docs/validation/freesurfer-segstats.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; recon-all's `aseg.stats`, `wmparc.stats` and `vsinus.stats` of 12 recordings: every digit"
   - eco: freesurfer
     tool: "FreeSurfer's mri_concat (volumes' frames in one, and what is made of each voxel's frames)"
@@ -394,46 +395,55 @@ implemented:
     validation: "[22 of 22](repo:docs/validation/freesurfer-segment.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; recon-all's `wm.seg.mgz` of 12 recordings: every byte"
   - eco: freesurfer
     tool: "FreeSurfer's mri_segreg (a volume registered by the contrast across the white surface)"
+    page: /evidence/freesurfer-registration/
     use: ["larmorx freesurfer mri_segreg", "lx.freesurfer.mri_segreg"]
     how: "clean room, `experimental` (2026-12-25: every option, message, exit status and failure case of `specs/mri_segreg.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1925 to FS-1939, FS-2024, FS-2050 to FS-2053, FS-2350 and FS-2351 corrected by default)"
     validation: "[14 of 14](repo:docs/validation/freesurfer-segreg.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; `bbregister`'s calls on five real heads: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's bbregister (a volume registered to a subject by its white surface)"
+    page: /evidence/freesurfer-registration/
     use: ["larmorx freesurfer bbregister", "lx.freesurfer.bbregister"]
     how: "clean room, `experimental` (2026-12-25: every option, message, exit status and failure case of `specs/bbregister.md` but the first registrations by `mri_robust_register`, FSL's and SPM's programs; the replica in `larmorx-freesurfer`, not released yet; FS-1274, FS-2023, FS-2054 to FS-2056 and FS-2352, and the defects of the programs it runs)"
     validation: "[14 of 14](repo:docs/validation/freesurfer-bbr.md) cases: the same exit status, output, log and files with `reproduce`; by default the same, or the defect named; fMRIPrep's and sMRIPrep's calls on five real heads: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's mri_fwhm (how smooth a series of volumes is, a volume smoothed by a width or to one)"
+    page: /evidence/freesurfer-smoothness/
     use: ["larmorx freesurfer mri_fwhm", "lx.freesurfer.mri_fwhm"]
     how: "clean room, `experimental` (2026-12-28: every option, message, exit status and failure case of `specs/mri_fwhm.md`; the replica in `larmorx-freesurfer`, not released yet; FS-2074 to FS-2079, FS-2230 to FS-2232, FS-2379, FS-2490 to FS-2492)"
     validation: "[15 of 15](repo:docs/validation/freesurfer-fwhm.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; two functional series measured, smoothed and smoothed to a width, two heads' anatomical volumes smoothed and filtered: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's mri_label2vol (labels, an annotation or a segmentation on a volume's grid)"
+    page: /evidence/freesurfer-image-surface/
     use: ["larmorx freesurfer mri_label2vol", "lx.freesurfer.mri_label2vol"]
     how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/mri_label2vol.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1249 to FS-1273)"
     validation: "[16 of 16](repo:docs/validation/freesurfer-label2vol.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; on three real heads the parcellated segmentation on a functional image's grid, a parcellation along the normals, the ribbon filled and recon-all's own calls: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's mris_preproc (a group's maps on one surface)"
+    page: /evidence/freesurfer-groups/
     use: ["larmorx freesurfer mris_preproc", "lx.freesurfer.mris_preproc"]
     how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/mris_preproc.md`, FS-FAST's sessions too, but for a result as `.gii`; no replica yet; FS-2373 to FS-2375, FS-2394 to FS-2398)"
     validation: "[12 of 12](repo:docs/validation/freesurfer-preproc.md) cases: the same exit status, output, messages, log and files with `reproduce`; by default the same, or the defect named; three real heads on `fsaverage`: thickness as `recon-all -qcache` asks for it, the group's mean smoothed, areas, functional images: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's mri_surfcluster (the clusters of a map on a surface, with their probabilities)"
+    page: /evidence/freesurfer-groups/
     use: ["larmorx freesurfer mri_surfcluster", "lx.freesurfer.mri_surfcluster"]
     how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/mri_surfcluster.md`; no replica yet; FS-2376 to FS-2378, FS-2381 to FS-2393, FS-901, FS-904 to FS-906)"
     validation: "[14 of 14](repo:docs/validation/freesurfer-surfcluster.md) cases: the same exit status, output, messages, table, maps, labels and annotation with `reproduce`; by default the same, or the defect named; on three real heads and `fsaverage` the clusters of the thickness and of the depth of the folds, by simulations and by random fields: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's mri_surf2surf (values of one surface on another's vertices)"
+    page: /evidence/freesurfer-image-surface/
     use: ["larmorx freesurfer mri_surf2surf", "lx.freesurfer.mri_surf2surf"]
     how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/mri_surf2surf.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1911 to FS-1924 and FS-2366 to FS-2372)"
     validation: "[15 of 15](repo:docs/validation/freesurfer-surf2surf.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; on three real heads and `fsaverage` the thickness and the areas mapped, a parcellation, a surface moved, `recon-all -qcache`'s smoothing: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's mri_vol2surf (a volume read at the vertices of a surface)"
+    page: /evidence/freesurfer-image-surface/
     use: ["larmorx freesurfer mri_vol2surf", "lx.freesurfer.mri_vol2surf"]
     how: "clean room, `experimental` (2026-12-25: every option, message, exit status and failure case of `specs/mri_vol2surf.md`, its programs of their own among them; the replica in `larmorx-freesurfer`, not released yet; FS-1978 to FS-1994 and FS-2355 to FS-2365)"
     validation: "[14 of 14](repo:docs/validation/freesurfer-vol2surf.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named; fMRIPrep's calls (a whole functional series among them) and `pctsurfcon`'s on three real heads: every file and line"
   - eco: freesurfer
     tool: "FreeSurfer's tkregister2_cmdl (a registration read, made or turned into another form)"
+    page: /evidence/freesurfer-registration/
     use: ["larmorx freesurfer tkregister2_cmdl", "lx.freesurfer.tkregister2_cmdl"]
     how: "clean room, `experimental` (2026-12-25: every option, message, exit status and failure case of `specs/tkregister2_cmdl.md`; the replica in `larmorx-nc-tkregister2`, for non-commercial use, not released yet; FS-1770 to FS-1789 corrected by default)"
     validation: "[9 of 9](repo:docs/validation/freesurfer-tkreg.md) cases: the same exit status, output, messages and files with `reproduce`; by default the same, or the defect named"
@@ -483,7 +493,7 @@ implemented:
     tool: "FreeSurfer's rca-surfreg (both hemispheres' spheres registered to the folding atlas)"
     use: ["larmorx freesurfer rca-surfreg", "lx.freesurfer.rca_surfreg"]
     how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/rca-surfreg.md` but the registration by a neural network, `--josa`; the replica in `larmorx-freesurfer`, not released yet; FS-2136 to FS-2138, FS-2510 to FS-2513 and FS-1274 corrected by default)"
-    validation: "[28 of 28](repo:docs/validation/freesurfer-rca-surfreg-clean-room.md) cases: the same exit status, output, log, links and files with `reproduce`; by default the same, or the defect named; recon-all's step on the recorded heads: FreeSurfer's spheres bit for bit with `reproduce`, as near as FreeSurfer's own to each other by default"
+    validation: "[29 of 29](repo:docs/validation/freesurfer-rca-surfreg-clean-room.md) cases: the same exit status, output, log, links and files with `reproduce`; by default the same, or the defect named; recon-all's step on the recorded heads: FreeSurfer's spheres bit for bit with `reproduce`, as near as FreeSurfer's own to each other by default"
   - eco: freesurfer
     tool: "FreeSurfer's label-cortex (the label of each hemisphere's cortex)"
     use: ["larmorx freesurfer label-cortex", "lx.freesurfer.label_cortex"]
@@ -575,7 +585,7 @@ implemented:
   - eco: freesurfer
     tool: "FreeSurfer's vertexvol (the cortex's volume at each vertex)"
     use: ["larmorx freesurfer vertexvol", "lx.freesurfer.vertexvol"]
-    how: "clean room, `experimental` (2026-12-28: every option, message, exit status and failure case of `specs/vertexvol.md`; GIFTI's names with `FS_GII` wait for that format's writer; the replica in `larmorx-freesurfer`, not released yet; FS-1976, FS-1977 and FS-1274 corrected by default)"
+    how: "clean room, `experimental` (2026-12-28: every option, message, exit status and failure case of `specs/vertexvol.md`; GIFTI's names with `FS_GII` too; the replica in `larmorx-freesurfer`, not released yet; FS-1976, FS-1977, FS-2464 and FS-1274 corrected by default)"
     validation: "[42 of 42](repo:docs/validation/freesurfer-vertexvol-clean-room.md) cases: the same exit status, output, files and log with `reproduce`; by default the same, or the defect named; recon-all's two files on the recorded heads, every byte"
   - eco: freesurfer
     tool: "FreeSurfer's pctsurfcon (the contrast between white and gray matter)"
@@ -600,8 +610,8 @@ implemented:
   - eco: freesurfer
     tool: "FreeSurfer's seg2cc (the corpus callosum's labels in a segmentation)"
     use: ["larmorx freesurfer seg2cc"]
-    how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/seg2cc.md`; a segmentation that is not conformed is not done yet; the replica in `larmorx-freesurfer`, not released yet; FS-1275, FS-1279, FS-1280 and FS-1274 corrected by default)"
-    validation: "[27 of 27](repo:docs/validation/freesurfer-seg2cc-clean-room.md) cases: the same exit status, output, log and files with `reproduce`; by default the same, or the defect named; recon-all's step on the recorded heads: every voxel, every line of the log"
+    how: "clean room, `experimental` (2026-12-27: every option, message, exit status and failure case of `specs/seg2cc.md`, a segmentation that is not conformed among them (2026-12-29); the replica in `larmorx-freesurfer`, not released yet; FS-1275, FS-1276, FS-1279, FS-1280 and FS-1274 corrected by default)"
+    validation: "[29 of 29](repo:docs/validation/freesurfer-seg2cc-clean-room.md) cases: the same exit status, output, log and files with `reproduce`; by default the same, or the defect named; recon-all's step on the recorded heads: every voxel, every line of the log"
   - eco: freesurfer
     tool: "FreeSurfer's mri_cor2label (a label from the voxels or vertices of a mask)"
     use: ["larmorx freesurfer mri_cor2label", "lx.freesurfer.mri_cor2label"]
@@ -627,8 +637,13 @@ implemented:
   - eco: freesurfer
     tool: "FreeSurfer's mri_watershed (a head without its skull)"
     use: ["larmorx freesurfer mri_watershed"]
-    how: "clean room, `experimental` (2026-12-28: every option, message, exit status and failure case of `specs/mri_watershed.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1650 to FS-1671, FS-1851 and FS-2399 as the page says)"
+    how: "clean room, `experimental` (2026-12-28: every option, message, exit status and failure case of `specs/mri_watershed.md`; the replica in `larmorx-freesurfer`, not released yet; FS-1650 to FS-1671, FS-1851, FS-1853 and FS-2399 as the page says)"
     validation: "[18 of 18](repo:docs/validation/freesurfer-watershed.md) cases: the same exit status, output, messages, volumes and surfaces with `reproduce`; by default the same, or the defect named; recon-all's `brainmask.auto.mgz` of the recorded heads: every byte"
+  - eco: freesurfer
+    tool: "FreeSurfer's recon-all itself (the script that makes a head's whole anatomical analysis)"
+    use: ["larmorx freesurfer recon-all", "lx.freesurfer.recon_all"]
+    how: "clean room, `experimental` (2026-12-29: the classic stream, `-no-v8`, with every flag of its steps, a base and its time points, the second image, the expert options, the records in `scripts/`; larmorx's own programs run in workers, side by side within the call's threads by a table of what each step reads and writes, what is said in FreeSurfer's order; without a FreeSurfer on the computer its files come from larmorx's data cache; FreeSurfer 8's own stream and its neural networks are refused with a message that names the replica; the defects of `specs/recon-all.md`, FS-1805 to FS-1839 and FS-2080 to FS-2086, with FS-2449 and FS-2450, corrected by default); the replica in `larmorx-freesurfer`, not released yet"
+    validation: "[81 of 81](repo:docs/validation/freesurfer-recon-all-clean-room.md) cases: FreeSurfer's script and larmorx's over stand-ins, the same exit status, texts, calls, files and records with `reproduce`; the lists of commands of every recorded classic head line for line"
 # END GENERATED: implemented tools
 
 planned:
