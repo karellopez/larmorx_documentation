@@ -16,14 +16,14 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-nc, licence: "FSL Licence: non-commercial use only", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "c863c7b2a619086c"
+    CHANGELOG.md: "0321803fe058839f"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
+    crates/larmorx-core/src/defects.rs: "b652662579fd59fd"
     crates/larmorx-fsl/src/cli/bet2.rs: "533a6b3eac008baf"
     docs/api/fsl-bet.md: "d31d9c8db88492e7"
-    python/larmorx/fsl/bet.py: "14e2e5d5c68509eb"
-    validation/tools.toml: "90935cdc7f6fab41"
+    python/larmorx/fsl/bet.py: "c14c0ae07f973cb2"
+    validation/tools.toml: "d6de055fae1ee77a"
 ---
 
 ## What it does {#what-it-does}

@@ -15,13 +15,13 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "c863c7b2a619086c"
+    CHANGELOG.md: "0321803fe058839f"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "1a9d7fdc8fa67583"
-    docs/api/sdcflows-fieldmap.md: "f80fef53d3d8b3c6"
+    crates/larmorx-core/src/defects.rs: "b652662579fd59fd"
+    docs/api/sdcflows-fieldmap.md: "01a260d479b73fb2"
     python/larmorx/sdcflows/app.py: "09204dc892fed513"
-    validation/tools.toml: "90935cdc7f6fab41"
+    validation/tools.toml: "d6de055fae1ee77a"
 ---
 
 ## What it does {#what-it-does}
