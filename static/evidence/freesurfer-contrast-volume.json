@@ -1,0 +1,5340 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-contrast-volume",
+ "title": "pctsurfcon and vertexvol",
+ "provenance": {
+  "exporter": "e2b8d4ce8d664d0fbb1df84d1ffe477306e16c43",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-pctsurfcon-clean-room.json",
+    "sha256": "dbb88d2f6244014cb33efc80959eff422f728803462c98fd8d9078993444a06e",
+    "generated": "2026-12-28",
+    "larmorx_commit": "dd5a6d267d95"
+   },
+   {
+    "path": "docs/validation/freesurfer-pctsurfcon-clean-room.md",
+    "sha256": "6576317d2ca018d95d299ffc6a0b3c12793b0fdd4f494aa8c08421019ebfef7b",
+    "generated": "2026-12-28",
+    "larmorx_commit": "dd5a6d267d95"
+   },
+   {
+    "path": "docs/validation/freesurfer-vertexvol-clean-room.json",
+    "sha256": "cd91088d71da8ef0979327a7f4033cd427f2e9be8c9c64edb9021ec1a8ab918a",
+    "generated": "2026-12-29",
+    "larmorx_commit": "67764474e085"
+   },
+   {
+    "path": "docs/validation/freesurfer-vertexvol-clean-room.md",
+    "sha256": "ebb92fba98b1025a712b2239599cfea48d8eb69980535f16e5f3e0ca96a2631d",
+    "generated": "2026-12-29",
+    "larmorx_commit": "67764474e085"
+   }
+  ],
+  "benchmarks": [
+   {
+    "path": "validation/investigations/freesurfer-cleanroom-scripts/page_times.json",
+    "sha256": "b4dd15ad7b848d2c9bfd96db91e83fdd6c01a5951ce7df9dc9e72026097939b0"
+   }
+  ],
+  "cache": [
+   {
+    "entry": "freesurfer-contrast-volume/contrast-ds000005-lh",
+    "description": "recon-all's pctsurfcon call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:31:42+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.19
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.51
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.36
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.43
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.5
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/volume-ds000005-lh",
+    "description": "recon-all's vertexvol call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:31:52+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.04
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.38
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/contrast-ds005003-lh",
+    "description": "recon-all's pctsurfcon call on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:32:16+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.76
+     },
+     {
+      "label": "fs-1",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 3.54
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.84
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.56
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.84
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-volume-ds000005-sub-01",
+    "description": "recon-all's vertexvol call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:32:42+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.04
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-01",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 6.17
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-contrast-ds000005-sub-01",
+    "description": "recon-all's pctsurfcon call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:32:52+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.19
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 6.49
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.81
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-01",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.69
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-volume-ds000228-sub-pixar008",
+    "description": "recon-all's vertexvol call on ds000228-sub-pixar008-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:32:58+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-pixar008",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.68
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-pixar008",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-pixar008",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.07
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-pixar008",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-contrast-ds000228-sub-pixar008",
+    "description": "recon-all's pctsurfcon call on ds000228-sub-pixar008-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:00+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-pixar008",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.54
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-pixar008",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.31
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-pixar008",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.37
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-pixar008",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.38
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-volume-ds002422-sub-02",
+    "description": "recon-all's vertexvol call on ds002422-sub-02-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:02+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-02",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.58
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-02",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-02",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.12
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-02",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.11
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-contrast-ds002422-sub-02",
+    "description": "recon-all's pctsurfcon call on ds002422-sub-02-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:04+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-02",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.99
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-02",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.47
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-02",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.54
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-02",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.74
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-volume-ds004173-sub-603309",
+    "description": "recon-all's vertexvol call on ds004173-sub-603309-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:06+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-603309",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.85
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-603309",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-603309",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-603309",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-contrast-ds004173-sub-603309",
+    "description": "recon-all's pctsurfcon call on ds004173-sub-603309-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:08+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-603309",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.84
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-603309",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.41
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-603309",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.38
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-603309",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.54
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-volume-ds005003-sub-RS001",
+    "description": "recon-all's vertexvol call on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:09+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-RS001",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 1.44
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-RS001",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-RS001",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-RS001",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.17
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-contrast-ds005003-sub-RS001",
+    "description": "recon-all's pctsurfcon call on ds005003-sub-RS001-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:12+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.76
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.51
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.52
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-RS001",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.62
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-volume-ds005454-sub-16",
+    "description": "recon-all's vertexvol call on ds005454-sub-16-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:13+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "vertexvol",
+       "--s",
+       "sub-16",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.81
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-16",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-16",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "vertexvol",
+       "--s",
+       "sub-16",
+       "--lh",
+       "--th3"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   },
+   {
+    "entry": "freesurfer-contrast-volume/heads-contrast-ds005454-sub-16",
+    "description": "recon-all's pctsurfcon call on ds005454-sub-16-classic: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:33:16+00:00",
+    "larmorx_commit": "67764474e08504a7c4850fb56899782aa48f6e2c",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "pctsurfcon",
+       "--s",
+       "sub-16",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2.14
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-16",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.47
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-16",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.49
+     },
+     {
+      "label": "clean-1",
+      "argv": [
+       "<larmorx>/target/release/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "pctsurfcon",
+       "--s",
+       "sub-16",
+       "--lh-only"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1",
+       "FS_OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.57
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-contrast-volume --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "pctsurfcon",
+   "label": "clean room against the original: FreeSurfer pctsurfcon 8.2.0 (standard comparison)",
+   "short": "clean room: pctsurfcon",
+   "record": "docs/validation/freesurfer-pctsurfcon-clean-room.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 37,
+    "verdicts": {
+     "bit-identical": 37
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 3
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 32
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `pctsurfcon` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "pctsurfcon"
+  },
+  {
+   "id": "vertexvol",
+   "label": "clean room against the original: FreeSurfer vertexvol 8.2.0 (standard comparison)",
+   "short": "clean room: vertexvol",
+   "record": "docs/validation/freesurfer-vertexvol-clean-room.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 42,
+    "verdicts": {
+     "bit-identical": 42
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 5
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "messages",
+     "counts": {
+      "bit-identical": 1
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 34
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `vertexvol` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "vertexvol"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "whole volumes and surfaces",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random"
+ },
+ "cases": [
+  {
+   "id": "pctsurfcon/messages",
+   "category": "lines",
+   "description": "39 command lines: the command line: the usage, the version, unknown options, missing values, the checks and their order",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/runs",
+   "category": "lines",
+   "description": "13 command lines: the contrast and its statistics: every option",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/failures",
+   "category": "lines",
+   "description": "7 command lines: what is not there, what cannot be written",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/random-smoke",
+   "category": "random",
+   "description": "8 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/random-standard",
+   "category": "random",
+   "description": "120 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005454-sub-16-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005454-sub-16-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000114-sub-01-classic-tp2-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000114-sub-01-classic-tp2-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000114-sub-01-classic-tp1-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000114-sub-01-classic-tp1-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000114-sub-01-classic-long-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000114-sub-01-classic-long-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000256-sub-CTS203-classic-t2pial-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000256-sub-CTS203, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000256-sub-CTS203-classic-t2pial-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000256-sub-CTS203, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005454-sub-16-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005454-sub-16-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds004173-sub-603309-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds004173-sub-603309-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000228-sub-pixar008-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000228-sub-pixar008-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000228-sub-pixar008-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000228-sub-pixar008-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000005-sub-01-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   },
+   "example": "contrast-ds000005"
+  },
+  {
+   "id": "pctsurfcon/head-ds000005-sub-01-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000005-sub-01-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds000005-sub-01-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds004173-sub-603309-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds004173-sub-603309-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds002422-sub-02-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds002422-sub-02-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds002422-sub-02-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds002422-sub-02-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005003-sub-RS001-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   },
+   "example": "contrast-ds005003"
+  },
+  {
+   "id": "pctsurfcon/head-ds005003-sub-RS001-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005003-sub-RS001-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "pctsurfcon/head-ds005003-sub-RS001-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "pctsurfcon": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/messages",
+   "category": "lines",
+   "description": "28 command lines: the command line: the usage, the version, unknown options, missing values, the checks and their order",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/runs",
+   "category": "lines",
+   "description": "17 command lines: the area and the volume: every option",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/made",
+   "category": "lines",
+   "description": "9 command lines: what is there already",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/gifti",
+   "category": "lines",
+   "description": "6 command lines: GIFTI's files (`FS_GII`)",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/failures",
+   "category": "lines",
+   "description": "11 command lines: what is not there, what cannot be read or written",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/random-smoke",
+   "category": "random",
+   "description": "12 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/random-standard",
+   "category": "random",
+   "description": "150 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/without-freesurfer",
+   "category": "messages",
+   "description": "FreeSurfer's folder not named, or not there",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005454-sub-16-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005454-sub-16-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-tp2-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-tp2-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-tp1-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-tp1-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-base-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-base-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-long-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000114-sub-01-classic-long-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000114-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000256-sub-CTS203-classic-t2pial-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000256-sub-CTS203, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000256-sub-CTS203-classic-t2pial-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000256-sub-CTS203, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005454-sub-16-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005454-sub-16-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005454-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds004173-sub-603309-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds004173-sub-603309-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000228-sub-pixar008-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000228-sub-pixar008-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000228-sub-pixar008-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000228-sub-pixar008-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000228-sub-pixar008, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000005-sub-01-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   },
+   "example": "volume-ds000005"
+  },
+  {
+   "id": "vertexvol/head-ds000005-sub-01-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000005-sub-01-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds000005-sub-01-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds000005-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds004173-sub-603309-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds004173-sub-603309-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds004173-sub-603309, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds002422-sub-02-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds002422-sub-02-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds002422-sub-02-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds002422-sub-02-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds002422-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005003-sub-RS001-classic-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005003-sub-RS001-classic-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005003-sub-RS001-v8-lh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "vertexvol/head-ds005003-sub-RS001-v8-rh",
+   "category": "recon-all",
+   "description": "recon-all's step on a recorded head",
+   "command": "",
+   "results": {
+    "vertexvol": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "3/3",
+     "reason": "FreeSurfer's files, lines and exit status of every call on head-ds005003-sub-RS001, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  }
+ ],
+ "cases_total": 79,
+ "tables": [
+  {
+   "id": "heads",
+   "title": "The left hemisphere of six heads, the clean rooms against the original: FreeSurfer 8.2.0",
+   "columns": [
+    {
+     "label": "Head"
+    },
+    {
+     "label": "Cortex, cm³: FreeSurfer",
+     "num": true
+    },
+    {
+     "label": "clean room",
+     "num": true
+    },
+    {
+     "label": "Average contrast, %: FreeSurfer",
+     "num": true
+    },
+    {
+     "label": "clean room",
+     "num": true
+    },
+    {
+     "label": "Verdict"
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005",
+     "sub": "an adult, 3 T",
+     "cells": [
+      {
+       "v": 206.6017511751242,
+       "fmt": "sig6"
+      },
+      {
+       "v": 206.6017511751242,
+       "fmt": "sig6"
+      },
+      {
+       "v": 33.79132233912885,
+       "fmt": "sig6"
+      },
+      {
+       "v": 33.79132233912885,
+       "fmt": "sig6"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds000228",
+     "sub": "a child of three and a half years",
+     "cells": [
+      {
+       "v": 263.26734502274354,
+       "fmt": "sig6"
+      },
+      {
+       "v": 263.26734502274354,
+       "fmt": "sig6"
+      },
+      {
+       "v": 22.731137985715105,
+       "fmt": "sig6"
+      },
+      {
+       "v": 22.731137985715105,
+       "fmt": "sig6"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422",
+     "sub": "an adult, 1.5 T",
+     "cells": [
+      {
+       "v": 213.34035475553375,
+       "fmt": "sig6"
+      },
+      {
+       "v": 213.34035475553375,
+       "fmt": "sig6"
+      },
+      {
+       "v": 18.474198064635733,
+       "fmt": "sig6"
+      },
+      {
+       "v": 18.474198064635733,
+       "fmt": "sig6"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds004173",
+     "sub": "an adult, still",
+     "cells": [
+      {
+       "v": 206.21374995994606,
+       "fmt": "sig6"
+      },
+      {
+       "v": 206.21374995994606,
+       "fmt": "sig6"
+      },
+      {
+       "v": 21.079819514846207,
+       "fmt": "sig6"
+      },
+      {
+       "v": 21.079819514846207,
+       "fmt": "sig6"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003",
+     "sub": "an adult with a glioma",
+     "cells": [
+      {
+       "v": 309.89144723778776,
+       "fmt": "sig6"
+      },
+      {
+       "v": 309.89144723778776,
+       "fmt": "sig6"
+      },
+      {
+       "v": 22.945116977208734,
+       "fmt": "sig6"
+      },
+      {
+       "v": 22.945116977208734,
+       "fmt": "sig6"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005454",
+     "sub": "an adult, multiband",
+     "cells": [
+      {
+       "v": 163.86358541840875,
+       "fmt": "sig6"
+      },
+      {
+       "v": 163.86358541840875,
+       "fmt": "sig6"
+      },
+      {
+       "v": 39.806673298416406,
+       "fmt": "sig6"
+      },
+      {
+       "v": 39.806673298416406,
+       "fmt": "sig6"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "Computed here from each program's maps: the sum of the volumes, and the average of the contrast inside the cortex's label. The verdict compares every value of both maps.",
+   "judged": true
+  }
+ ],
+ "examples": [
+  {
+   "id": "contrast-ds000005",
+   "title": "The contrast at the border of the cortex",
+   "summary": "At each vertex the script reads the T1-weighted image twice: one millimetre inside the white matter, and at three tenths of the cortex's thickness. The difference, in percent of the two values' average, tells how sharply the border shows. Cortex with much myelin, as in the motor and the visual areas, looks brighter, so the contrast is lower there. Poor images have little contrast everywhere.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 92 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`pctsurfcon --s sub-01 --lh-only`"
+    },
+    {
+     "label": "The map",
+     "text": "18 to 48 % at nine of ten vertices, 34 % in the middle; 0 outside the cortex's label, where nothing is measured"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's pctsurfcon took 2.2 s on 4 threads and 2.5 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "pack": "fan",
+     "parts": {
+      "counts": {
+       "blob": "faa7012b5de17c8ee16ed20c.bin",
+       "dtype": "u1",
+       "bytes": 39438
+      },
+      "starts": {
+       "blob": "5bc49a81c3c44d49206586df.bin",
+       "dtype": "u1",
+       "bytes": 27331
+      },
+      "c": {
+       "blob": "bf70cec31856a9e983c3a089.bin",
+       "dtype": "i4",
+       "bytes": 350954
+      },
+      "b": {
+       "blob": "98f441c4795f10cd5a956e32.bin",
+       "dtype": "i4",
+       "bytes": 135787
+      }
+     }
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "5a7b1f09c8f416262d6c91d7.bin",
+      "dtype": "i2",
+      "bytes": 425964,
+      "pack": "near",
+      "scale": 0.00390625
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "500811e43980f65ac75de2b6.bin",
+      "dtype": "i2",
+      "bytes": 431874,
+      "pack": "near",
+      "scale": 0.00390625
+     }
+    ],
+    "paints": [
+     {
+      "id": "contrast",
+      "label": "Contrast",
+      "range": 51.869361877441406,
+      "palette": "sequential",
+      "unit": "%",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "089a5da65a2b95a4918d50dc.bin",
+      "dtype": "u1",
+      "bytes": 119566,
+      "scale": 0.0008187447692833695,
+      "inter": -0.10438995808362961
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "contrast",
+     "kind": "value",
+     "name": "Contrast",
+     "label": "lh.w-g.pct.mgh: contrast",
+     "unit": "%",
+     "windows": [],
+     "where": "the contrast each program wrote",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer pctsurfcon 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "contrast": {
+       "blob": "ee47ba41ff14cfb322a4bc09.bin",
+       "dtype": "f4",
+       "bytes": 373459
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer pctsurfcon 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer pctsurfcon 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 24.010766983032227,
+       "b_at": 24.010766983032227,
+       "rms": 0.0,
+       "range": 182.45603942871094,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer pctsurfcon 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 24.010766983032227,
+       "b_at": 24.010766983032227,
+       "rms": 0.0,
+       "range": 182.45603942871094,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer pctsurfcon 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 24.010766983032227,
+       "b_at": 24.010766983032227,
+       "rms": 0.0,
+       "range": 182.45603942871094,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 24.010766983032227,
+       "b_at": 24.010766983032227,
+       "rms": 0.0,
+       "range": 182.45603942871094,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 24.010766983032227,
+       "b_at": 24.010766983032227,
+       "rms": 0.0,
+       "range": 182.45603942871094,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer pctsurfcon 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 24.010766983032227,
+       "b_at": 24.010766983032227,
+       "rms": 0.0,
+       "range": 182.45603942871094,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: pctsurfcon does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "contrast",
+    "shape": "inflated",
+    "paint": "contrast",
+    "side": "lateral",
+    "vertex": 37437,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "3c5fd46c31e25362ca5cec09.webp",
+     "fs": "943fb06aa10974743679d89a.webp",
+     "clean-fix": "943fb06aa10974743679d89a.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its outer side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices of the hemisphere, in the files' own numbers. The record's threshold: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.w-g.pct.mgh (sha256 8dc4cbfd8e3247ea…); fs/lh.w-g.pct.stats (sha256 23c6aca98e348ca9…); fs-1/lh.w-g.pct.mgh (sha256 477723323ba3e373…); fs-1/lh.w-g.pct.stats (sha256 7d3cffc928e2f316…); lh.white (sha256 ec891339bcf22057…)",
+    "Runs: figures cache entry `freesurfer-contrast-volume/contrast-ds000005-lh`, computed 2026-12-29T00:31:42+00:00 with larmorx `67764474e085`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Every value of the clean room's map is FreeSurfer's, and every number of its table by region.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "tables": [
+    {
+     "id": "contrast-ds000005-regions",
+     "title": "The contrast by region, the clean room against the original: `lh.w-g.pct.stats`",
+     "columns": [
+      {
+       "label": "Region"
+      },
+      {
+       "label": "Vertices",
+       "num": true
+      },
+      {
+       "label": "FreeSurfer: mean, %",
+       "num": true
+      },
+      {
+       "label": "clean room",
+       "num": true
+      },
+      {
+       "label": "FreeSurfer: signal to noise",
+       "num": true
+      },
+      {
+       "label": "clean room",
+       "num": true
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "insula",
+       "sub": "insula",
+       "cells": [
+        {
+         "v": 3050,
+         "fmt": "count"
+        },
+        {
+         "v": 32.3304,
+         "fmt": "sig"
+        },
+        {
+         "v": 32.3304,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.2555,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.2555,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "superior temporal",
+       "sub": "superiortemporal",
+       "cells": [
+        {
+         "v": 4937,
+         "fmt": "count"
+        },
+        {
+         "v": 37.0748,
+         "fmt": "sig"
+        },
+        {
+         "v": 37.0748,
+         "fmt": "sig"
+        },
+        {
+         "v": 4.7191,
+         "fmt": "sig"
+        },
+        {
+         "v": 4.7191,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "superior frontal",
+       "sub": "superiorfrontal",
+       "cells": [
+        {
+         "v": 10357,
+         "fmt": "count"
+        },
+        {
+         "v": 36.4566,
+         "fmt": "sig"
+        },
+        {
+         "v": 36.4566,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.9361,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.9361,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "precentral: the primary motor cortex",
+       "sub": "precentral",
+       "cells": [
+        {
+         "v": 6910,
+         "fmt": "count"
+        },
+        {
+         "v": 28.3792,
+         "fmt": "sig"
+        },
+        {
+         "v": 28.3792,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.0997,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.0997,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "postcentral: the primary sensory cortex",
+       "sub": "postcentral",
+       "cells": [
+        {
+         "v": 5171,
+         "fmt": "count"
+        },
+        {
+         "v": 29.9236,
+         "fmt": "sig"
+        },
+        {
+         "v": 29.9236,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.8177,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.8177,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "pericalcarine: the primary visual cortex",
+       "sub": "pericalcarine",
+       "cells": [
+        {
+         "v": 2356,
+         "fmt": "count"
+        },
+        {
+         "v": 28.826,
+         "fmt": "sig"
+        },
+        {
+         "v": 28.826,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.6963,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.6963,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      }
+     ],
+     "note": "6 of the 35 rows of the script's table. The others are the same too: every line but those that name the time, the machine and the folder.",
+     "judged": true
+    }
+   ],
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "volume-ds000005",
+   "title": "The cortex's volume at each vertex",
+   "summary": "The cortex lies between two surfaces with the same vertices. Each triangle of the inner surface and its partner on the outer one enclose a small block of tissue. The script gives every vertex its share of the blocks around it, and before that the area of a surface half way between the two.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; the left hemisphere, 123,004 vertices and 246,004 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 78 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`vertexvol --s sub-01 --lh --th3`"
+    },
+    {
+     "label": "The maps",
+     "text": "206.6 cm³ of cortex in this hemisphere, 1.51 mm³ at a vertex in the middle; the area half way between the two surfaces 930 cm²"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's vertexvol took 2.0 s on 4 threads and 1.4 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 123004,
+    "faces": 246004,
+    "mesh": {
+     "pack": "fan",
+     "parts": {
+      "counts": {
+       "blob": "faa7012b5de17c8ee16ed20c.bin",
+       "dtype": "u1",
+       "bytes": 39438
+      },
+      "starts": {
+       "blob": "5bc49a81c3c44d49206586df.bin",
+       "dtype": "u1",
+       "bytes": 27331
+      },
+      "c": {
+       "blob": "bf70cec31856a9e983c3a089.bin",
+       "dtype": "i4",
+       "bytes": 350954
+      },
+      "b": {
+       "blob": "98f441c4795f10cd5a956e32.bin",
+       "dtype": "i4",
+       "bytes": 135787
+      }
+     }
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "5a7b1f09c8f416262d6c91d7.bin",
+      "dtype": "i2",
+      "bytes": 425964,
+      "pack": "near",
+      "scale": 0.00390625
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "500811e43980f65ac75de2b6.bin",
+      "dtype": "i2",
+      "bytes": 431874,
+      "pack": "near",
+      "scale": 0.00390625
+     }
+    ],
+    "paints": [
+     {
+      "id": "volume",
+      "label": "Volume",
+      "range": 4.787758827209473,
+      "palette": "sequential",
+      "unit": "mm³",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "area",
+      "label": "Area half way",
+      "range": 1.7167929410934448,
+      "palette": "sequential",
+      "unit": "mm²",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.10438995808362961,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "089a5da65a2b95a4918d50dc.bin",
+      "dtype": "u1",
+      "bytes": 119566,
+      "scale": 0.0008187447692833695,
+      "inter": -0.10438995808362961
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "kind": "value",
+     "name": "Volume",
+     "label": "lh.volume: volume",
+     "unit": "mm³",
+     "windows": [],
+     "where": "the volume each program wrote",
+     "map_note": "The two values' difference, A − B"
+    },
+    {
+     "id": "area",
+     "kind": "value",
+     "name": "Area half way",
+     "label": "lh.area.mid: area half way",
+     "unit": "mm²",
+     "windows": [],
+     "where": "the area each program wrote",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer vertexvol 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "volume": {
+       "blob": "25a69b7858209a9e6ef4aa4a.bin",
+       "dtype": "f4",
+       "bytes": 381589
+      },
+      "area": {
+       "blob": "998ae49b3ec63d9cdb4a5821.bin",
+       "dtype": "f4",
+       "bytes": 387361
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer vertexvol 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      },
+      "area": {
+       "same": "fs:area",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer vertexvol 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.517467975616455,
+       "b_at": 1.517467975616455,
+       "rms": 0.0,
+       "range": 13.58201789855957,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "area": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.8419380187988281,
+       "b_at": 0.8419380187988281,
+       "rms": 0.0,
+       "range": 3.8414990231394768,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "volume": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "area": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.volume` and in `lh.area.mid`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer vertexvol 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.517467975616455,
+       "b_at": 1.517467975616455,
+       "rms": 0.0,
+       "range": 13.58201789855957,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "area": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.8419380187988281,
+       "b_at": 0.8419380187988281,
+       "rms": 0.0,
+       "range": 3.8414990231394768,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "volume": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "area": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.volume` and in `lh.area.mid`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer vertexvol 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.517467975616455,
+       "b_at": 1.517467975616455,
+       "rms": 0.0,
+       "range": 13.58201789855957,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "area": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.8419380187988281,
+       "b_at": 0.8419380187988281,
+       "rms": 0.0,
+       "range": 3.8414990231394768,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "volume": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "area": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.volume` and in `lh.area.mid`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.517467975616455,
+       "b_at": 1.517467975616455,
+       "rms": 0.0,
+       "range": 13.58201789855957,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "area": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.8419380187988281,
+       "b_at": 0.8419380187988281,
+       "rms": 0.0,
+       "range": 3.8414990231394768,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "volume": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "area": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.volume` and in `lh.area.mid`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.517467975616455,
+       "b_at": 1.517467975616455,
+       "rms": 0.0,
+       "range": 13.58201789855957,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "area": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.8419380187988281,
+       "b_at": 0.8419380187988281,
+       "rms": 0.0,
+       "range": 3.8414990231394768,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "volume": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "area": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.volume` and in `lh.area.mid`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer vertexvol 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 1.517467975616455,
+       "b_at": 1.517467975616455,
+       "rms": 0.0,
+       "range": 13.58201789855957,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      },
+      "area": {
+       "identical": true,
+       "voxels": 123004,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 0.8419380187988281,
+       "b_at": 0.8419380187988281,
+       "rms": 0.0,
+       "range": 3.8414990231394768,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "volume": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      },
+      "area": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: vertexvol does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "shape": "inflated",
+    "paint": "volume",
+    "side": "lateral",
+    "vertex": 46795,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "3c5fd46c31e25362ca5cec09.webp",
+     "fs": "949ad726f21cc04fef3898be.webp",
+     "clean-fix": "949ad726f21cc04fef3898be.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its outer side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 123,004 vertices of the hemisphere, in the files' own numbers. The record's threshold: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/lh.volume (sha256 f15e7348e67ed533…); fs/lh.area.mid (sha256 b67de388a392fdc8…); fs-1/lh.volume (sha256 f15e7348e67ed533…); fs-1/lh.area.mid (sha256 b67de388a392fdc8…); lh.white (sha256 ec891339bcf22057…)",
+    "Runs: figures cache entry `freesurfer-contrast-volume/volume-ds000005-lh`, computed 2026-12-29T00:31:52+00:00 with larmorx `67764474e085`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Both of the clean room's maps are FreeSurfer's files, byte for byte.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "contrast-ds005003",
+   "title": "The contrast around a glioma",
+   "summary": "The tumour lies in the frontal lobe of this hemisphere. White matter that is ill looks darker in such an image, and the border fades: in the caudal middle frontal region the contrast is 14 % on average, on the healthy side 23 %.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds005003, sub-RS001 (CC0-1.0): an adult with a glioma; the left hemisphere, 172,151 vertices and 344,298 faces. A cortical surface shows no face"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 92 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`pctsurfcon --s sub-RS001 --lh-only`"
+    },
+    {
+     "label": "The map",
+     "text": "10 to 34 % at nine of ten vertices, 23 % in the middle; 0 outside the cortex's label, where nothing is measured"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's pctsurfcon took 2.8 s on 4 threads and 3.5 s on 1 thread in recon-all's own runs. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…)"
+    }
+   ],
+   "surface": {
+    "hemisphere": "lh",
+    "vertices": 172151,
+    "faces": 344298,
+    "mesh": {
+     "pack": "fan",
+     "parts": {
+      "counts": {
+       "blob": "b5731817bc9260837bb9886b.bin",
+       "dtype": "u1",
+       "bytes": 55111
+      },
+      "starts": {
+       "blob": "db557fe7aa7cb9363b08e88b.bin",
+       "dtype": "u1",
+       "bytes": 38353
+      },
+      "c": {
+       "blob": "2ba734575717d2e4b7a0b7e3.bin",
+       "dtype": "i4",
+       "bytes": 508824
+      },
+      "b": {
+       "blob": "6f6315b79af45afe18656181.bin",
+       "dtype": "i4",
+       "bytes": 194994
+      }
+     }
+    },
+    "shapes": [
+     {
+      "id": "inflated",
+      "label": "Inflated",
+      "blob": "9374e1763e86f1c8f4d29d6c.bin",
+      "dtype": "i2",
+      "bytes": 590802,
+      "pack": "near",
+      "scale": 0.00390625
+     },
+     {
+      "id": "white",
+      "label": "Folded",
+      "blob": "6163616a50cc430261defde5.bin",
+      "dtype": "i2",
+      "bytes": 605155,
+      "pack": "near",
+      "scale": 0.00390625
+     }
+    ],
+    "paints": [
+     {
+      "id": "contrast",
+      "label": "Contrast",
+      "range": 37.23823928833008,
+      "palette": "sequential",
+      "unit": "%",
+      "note": "as each program wrote it (the input has none: painted with its folds)",
+      "else": "folds",
+      "own": true
+     },
+     {
+      "id": "folds",
+      "label": "Folds",
+      "range": 0.1069827675819397,
+      "palette": "folds",
+      "unit": "mm",
+      "note": "how far each vertex of the folded surface lies below its neighbours, computed here, valleys dark",
+      "blob": "49b4426f95baf5a36abc4c4d.bin",
+      "dtype": "u1",
+      "bytes": 167516,
+      "scale": 0.000839080530054429,
+      "inter": -0.1069827675819397
+     }
+    ]
+   },
+   "outputs": [
+    {
+     "id": "contrast",
+     "kind": "value",
+     "name": "Contrast",
+     "label": "lh.w-g.pct.mgh: contrast",
+     "unit": "%",
+     "windows": [],
+     "where": "the contrast each program wrote",
+     "map_note": "The two values' difference, A − B"
+    }
+   ],
+   "panels": [
+    {
+     "id": "in",
+     "role": "input",
+     "port": "input",
+     "label": "the input: lh.white",
+     "sub": "the hemisphere, inflated",
+     "arrays": {},
+     "shape": "inflated"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer pctsurfcon 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "contrast": {
+       "blob": "059d71bc3f07afead7746b0a.bin",
+       "dtype": "f4",
+       "bytes": 525429
+      }
+     }
+    },
+    {
+     "id": "fs-1",
+     "role": "original",
+     "port": "original",
+     "label": "FreeSurfer pctsurfcon 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    },
+    {
+     "id": "clean-1",
+     "role": "larmorx",
+     "port": "clean-room",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "contrast": {
+       "same": "fs:contrast",
+       "dtype": "f4"
+      }
+     }
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer pctsurfcon 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 13.826555252075195,
+       "b_at": 13.826555252075195,
+       "rms": 0.0,
+       "range": 98.5034408569336,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer pctsurfcon 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 13.826555252075195,
+       "b_at": 13.826555252075195,
+       "rms": 0.0,
+       "range": 98.5034408569336,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-1-fs",
+     "a": "clean-1",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer pctsurfcon 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 13.826555252075195,
+       "b_at": 13.826555252075195,
+       "rms": 0.0,
+       "range": 98.5034408569336,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 13.826555252075195,
+       "b_at": 13.826555252075195,
+       "rms": 0.0,
+       "range": 98.5034408569336,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "clean-1-clean",
+     "a": "clean-1",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 1 thread − 4 threads",
+     "role_label": "the clean room against itself: 1 and 4 threads",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 13.826555252075195,
+       "b_at": 13.826555252075195,
+       "rms": 0.0,
+       "range": 98.5034408569336,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `lh.w-g.pct.mgh`."
+    },
+    {
+     "id": "fs-1-fs",
+     "a": "fs-1",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer pctsurfcon 8.2.0: 1 thread − 4 threads",
+     "role_label": "the original against itself: 1 and 4 threads",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "contrast": {
+       "identical": true,
+       "voxels": 172151,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0
+       ],
+       "a_at": 13.826555252075195,
+       "b_at": 13.826555252075195,
+       "rms": 0.0,
+       "range": 98.5034408569336,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0
+      }
+     },
+     "maps": {
+      "contrast": {
+       "mean": 0.0,
+       "p95": 0.0,
+       "max": 0.0,
+       "at": 0,
+       "scale": 0.0
+      }
+     },
+     "verdict": null,
+     "reason": "The same values on both thread counts: pctsurfcon does not depend on them here."
+    }
+   ],
+   "default": {
+    "output": "contrast",
+    "shape": "inflated",
+    "paint": "contrast",
+    "side": "lateral",
+    "vertex": 64355,
+    "zoom": 1.0,
+    "panels": [
+     "in",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    }
+   },
+   "poster": {
+    "aspect": 1,
+    "panels": {
+     "in": "1cb90fd2f1d66980ad92b5e2.webp",
+     "fs": "3c9a5c2fb7554509e2501b26.webp",
+     "clean-fix": "3c9a5c2fb7554509e2501b26.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "The left hemisphere, inflated, from its outer side."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B over the 172,151 vertices of the hemisphere, in the files' own numbers. The record's threshold: every value FreeSurfer's.",
+   "provenance": [
+    "Data: OpenNeuro ds005003, sub-RS001, CC0-1.0",
+    "Inputs: fs/lh.w-g.pct.mgh (sha256 fcee6eb6962be9ec…); fs/lh.w-g.pct.stats (sha256 58f0e764648856e8…); fs-1/lh.w-g.pct.mgh (sha256 46c82bf8b1126001…); fs-1/lh.w-g.pct.stats (sha256 bd66ef417b37e340…); lh.white (sha256 0fc543284a94383f…)",
+    "Runs: figures cache entry `freesurfer-contrast-volume/contrast-ds005003-lh`, computed 2026-12-29T00:32:16+00:00 with larmorx `67764474e085`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `67764474e085` (sha256 9d87a2b41e247fee…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "in",
+     "fs",
+     "fs-1",
+     "clean-fix",
+     "clean",
+     "clean-1"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-1-fs",
+     "clean-fix-clean",
+     "clean-1-clean",
+     "fs-1-fs"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-1-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-1-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-1-fs"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Every value is FreeSurfer's here too, where the contrast is lost as well.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "tables": [
+    {
+     "id": "contrast-ds005003-regions",
+     "title": "The contrast by region, the clean room against the original: `lh.w-g.pct.stats`",
+     "columns": [
+      {
+       "label": "Region"
+      },
+      {
+       "label": "Vertices",
+       "num": true
+      },
+      {
+       "label": "FreeSurfer: mean, %",
+       "num": true
+      },
+      {
+       "label": "clean room",
+       "num": true
+      },
+      {
+       "label": "FreeSurfer: signal to noise",
+       "num": true
+      },
+      {
+       "label": "clean room",
+       "num": true
+      },
+      {
+       "label": "Verdict"
+      }
+     ],
+     "rows": [
+      {
+       "head": "caudal middle frontal",
+       "sub": "caudalmiddlefrontal",
+       "cells": [
+        {
+         "v": 4622,
+         "fmt": "count"
+        },
+        {
+         "v": 13.9338,
+         "fmt": "sig"
+        },
+        {
+         "v": 13.9338,
+         "fmt": "sig"
+        },
+        {
+         "v": 1.9535,
+         "fmt": "sig"
+        },
+        {
+         "v": 1.9535,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "insula",
+       "sub": "insula",
+       "cells": [
+        {
+         "v": 3710,
+         "fmt": "count"
+        },
+        {
+         "v": 22.662,
+         "fmt": "sig"
+        },
+        {
+         "v": 22.662,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.3047,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.3047,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "superior temporal",
+       "sub": "superiortemporal",
+       "cells": [
+        {
+         "v": 7823,
+         "fmt": "count"
+        },
+        {
+         "v": 25.1121,
+         "fmt": "sig"
+        },
+        {
+         "v": 25.1121,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.8616,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.8616,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "superior frontal",
+       "sub": "superiorfrontal",
+       "cells": [
+        {
+         "v": 15539,
+         "fmt": "count"
+        },
+        {
+         "v": 21.677,
+         "fmt": "sig"
+        },
+        {
+         "v": 21.677,
+         "fmt": "sig"
+        },
+        {
+         "v": 2.5837,
+         "fmt": "sig"
+        },
+        {
+         "v": 2.5837,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "precentral: the primary motor cortex",
+       "sub": "precentral",
+       "cells": [
+        {
+         "v": 10837,
+         "fmt": "count"
+        },
+        {
+         "v": 20.0164,
+         "fmt": "sig"
+        },
+        {
+         "v": 20.0164,
+         "fmt": "sig"
+        },
+        {
+         "v": 2.4565,
+         "fmt": "sig"
+        },
+        {
+         "v": 2.4565,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "postcentral: the primary sensory cortex",
+       "sub": "postcentral",
+       "cells": [
+        {
+         "v": 8717,
+         "fmt": "count"
+        },
+        {
+         "v": 20.5712,
+         "fmt": "sig"
+        },
+        {
+         "v": 20.5712,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.2907,
+         "fmt": "sig"
+        },
+        {
+         "v": 3.2907,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      },
+      {
+       "head": "pericalcarine: the primary visual cortex",
+       "sub": "pericalcarine",
+       "cells": [
+        {
+         "v": 1903,
+         "fmt": "count"
+        },
+        {
+         "v": 17.308,
+         "fmt": "sig"
+        },
+        {
+         "v": 17.308,
+         "fmt": "sig"
+        },
+        {
+         "v": 2.8452,
+         "fmt": "sig"
+        },
+        {
+         "v": 2.8452,
+         "fmt": "sig"
+        },
+        {
+         "verdict": "bit-identical"
+        }
+       ],
+       "verdict": "bit-identical"
+      }
+     ],
+     "note": "7 of the 35 rows of the script's table. The others are the same too: every line but those that name the time, the machine and the folder.",
+     "judged": true
+    }
+   ],
+   "credits": [
+    "openneuro-ds005003"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, clean rooms against the original: FreeSurfer 8.2.0",
+  "axis": [
+   0.01,
+   10.0
+  ],
+  "ticks": [
+   [
+    0.01,
+    "0.01 s"
+   ],
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|4",
+    "label": "clean room, 4 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "pctsurfcon: a hemisphere",
+    "input": "a hemisphere",
+    "seconds": {
+     "original|1": 3.614,
+     "original|4": 3.166,
+     "clean-room|1": 0.474,
+     "clean-room|4": 0.422
+    },
+    "speedup": 7.502369668246446
+   },
+   {
+    "label": "vertexvol: a hemisphere",
+    "input": "a hemisphere",
+    "seconds": {
+     "original|1": 1.973,
+     "original|4": 1.891,
+     "clean-room|1": 0.087,
+     "clean-room|4": 0.122
+    },
+    "speedup": 15.5
+   }
+  ],
+  "note": "2026-12-29, first times, on a machine busy with other work (32 threads, load 28 to 48); times on a quiet machine replace them. The two programs in turns, the least of 2 runs each; FreeSurfer's one run where it takes more than half a minute.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds005003",
+  "openneuro-ds000228",
+  "openneuro-ds002422",
+  "openneuro-ds004173",
+  "openneuro-ds005454",
+  "openneuro-ds000256"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds000256": {
+   "id": "openneuro-ds000256",
+   "title": "Behavioral interventions for reducing head motion in children",
+   "source": "OpenNeuro ds000256",
+   "version": "00002",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000256/versions/00002",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Greene DJ, Koller JM, Hampton JM, Wesevich V, Van AN, Nguyen AL, Hoyt CR, McIntyre L, Earl EA, Klein RL, Shimony JS, Petersen SE, Schlaggar BL, Fair DA, Dosenbach NUF (2018). Behavioral interventions for reducing head motion during MRI scans in children. NeuroImage 171:234-245, https://www.sciencedirect.com/science/article/pii/S1053811918300235. Dataset: OpenNeuro ds000256 v00002",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Behavioral interventions for reducing head motion in children (OpenNeuro ds000256, version 00002), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}
