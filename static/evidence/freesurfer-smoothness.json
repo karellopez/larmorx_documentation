@@ -1,0 +1,2645 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-smoothness",
+ "title": "mri_fwhm",
+ "provenance": {
+  "exporter": "c1fc276e972030183bb87e9a0b026ea75f052f70-dirty",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-fwhm.json",
+    "sha256": "b734bbb7fb94e71db2a1b940f5df77d7ce8f746bb0e3546705f25bd6dbcc3045",
+    "generated": "2026-12-28",
+    "larmorx_commit": "4719fc24fe8b"
+   },
+   {
+    "path": "docs/validation/freesurfer-fwhm.md",
+    "sha256": "1e711c9f3e5bdc528c056f42c5001946b0062d866b0f56a271a44279ccd120a6",
+    "generated": "2026-12-28",
+    "larmorx_commit": "4719fc24fe8b"
+   }
+  ],
+  "benchmarks": [
+   {
+    "path": "validation/investigations/freesurfer-cleanroom-cortex/page_times.json",
+    "sha256": "c3bd60900c3338ff35af7c148ca9c1df5807e83e8e855536b4132eaba0932ca2"
+   }
+  ],
+  "cache": [
+   {
+    "entry": "freesurfer-smoothness/smoothed-ds000005",
+    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:09:56+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.09
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.02
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.04
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/mask-ds000005",
+    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:09:57+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.08
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.02
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.02
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/series-ds000005-sub-01",
+    "description": "mri_fwhm on ds000005-sub-01's functional series: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:10:05+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.57
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.52
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.49
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.54
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/series-ds002422-sub-02",
+    "description": "mri_fwhm on ds002422-sub-02's functional series: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:10:09+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 2.51
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.29
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.32
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.23
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/series-ds005003-sub-RS001",
+    "description": "mri_fwhm on ds005003-sub-RS001's functional series: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:10:12+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 1.19
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.18
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.18
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "series.nii.gz",
+       "--mask",
+       "mask.nii.gz",
+       "--detrend",
+       "2",
+       "--sum",
+       "report.txt",
+       "--fwhmdat",
+       "axes.txt"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.12
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/ones-own",
+    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:09:58+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.1
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.02
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/ones-1mm",
+    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T00:09:59+00:00",
+    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.12
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.02
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.05
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.03
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-smoothness --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "mri-fwhm",
+   "label": "clean room against the original: FreeSurfer mri_fwhm 8.2.0 (standard comparison)",
+   "short": "clean room: mri_fwhm",
+   "record": "docs/validation/freesurfer-fwhm.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 15,
+    "verdicts": {
+     "bit-identical": 15
+    }
+   },
+   "agreement": [
+    {
+     "category": "lines",
+     "counts": {
+      "bit-identical": 9
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 2
+     }
+    },
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 4
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_fwhm` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room",
+   "program": "mri_fwhm"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "whole volumes and surfaces",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random"
+ },
+ "cases": [
+  {
+   "id": "mri-fwhm/messages",
+   "category": "lines",
+   "description": "111 command lines: the command line: the usage, versions, unknown options, missing values, what is checked at once and at the end",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/input",
+   "category": "lines",
+   "description": "39 command lines: the input: every kind of volume, few frames and few voxels, values that are no numbers",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/mask",
+   "category": "lines",
+   "description": "47 command lines: the mask: every kind, thresholds, automatic, turned round, eroded, written, what cannot be used",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/trend",
+   "category": "lines",
+   "description": "18 command lines: the trend: orders, regressors, what has no inverse, what is saved",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/smooth",
+   "category": "lines",
+   "description": "58 command lines: the smoothings before a measurement: widths, single axes, mixtures, over the frames, squares, within the mask or everyw…",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/alone",
+   "category": "lines",
+   "description": "103 command lines: --smooth-only: every smoothing alone and together, the median, the motion blurs, the values brought to one scale",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/to",
+   "category": "lines",
+   "description": "36 command lines: --to-fwhm: tolerances, counts of trials, what cannot be reached, the file, with smoothings before it",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/outputs",
+   "category": "lines",
+   "description": "56 command lines: the measurements' files, every one alone, further distances, what cannot be written",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/soap",
+   "category": "lines",
+   "description": "15 command lines: --soap: the values between control points, what cannot be read",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/random-smoke",
+   "category": "random",
+   "description": "40 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/random-standard",
+   "category": "random",
+   "description": "600 command lines drawn with volumes made for them",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/series-sub-01",
+   "category": "recon-all",
+   "description": "fMRIPrep's functional series measured and smoothed",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on series-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/series-sub-02",
+   "category": "recon-all",
+   "description": "fMRIPrep's functional series measured and smoothed",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on series-sub-02, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/volumes-sub-01",
+   "category": "recon-all",
+   "description": "a head's volumes smoothed and filtered",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on volumes-sub-01, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  },
+  {
+   "id": "mri-fwhm/volumes-sub-16",
+   "category": "recon-all",
+   "description": "a head's volumes smoothed and filtered",
+   "command": "",
+   "results": {
+    "mri-fwhm": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's files, lines and exit status of every call on volumes-sub-16, in `reproduce`; in `fix` the same but for what the page names"
+    }
+   }
+  }
+ ],
+ "cases_total": 15,
+ "tables": [
+  {
+   "id": "measured",
+   "title": "How smooth a functional series is, in mm, clean room against the original: FreeSurfer `mri_fwhm` 8.2.0",
+   "columns": [
+    {
+     "label": "Series"
+    },
+    {
+     "label": "Voxels"
+    },
+    {
+     "label": "Along the columns"
+    },
+    {
+     "label": "Along the rows"
+    },
+    {
+     "label": "Across the slices"
+    },
+    {
+     "label": "Together"
+    },
+    {
+     "label": "Independent pieces (resels)"
+    },
+    {
+     "label": "clean room, both modes, 1 and 4 threads"
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "an adult, 3 T",
+     "cells": [
+      {
+       "text": "3.125 x 3.125 x 4 mm"
+      },
+      {
+       "text": "2.6833"
+      },
+      {
+       "text": "2.3399"
+      },
+      {
+       "text": "2.7901"
+      },
+      {
+       "text": "2.6115"
+      },
+      {
+       "text": "71,508"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same numbers"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "an adult, 1.5 T",
+     "cells": [
+      {
+       "text": "3 x 3 x 3.3 mm"
+      },
+      {
+       "text": "2.8496"
+      },
+      {
+       "text": "2.9138"
+      },
+      {
+       "text": "2.3056"
+      },
+      {
+       "text": "2.7035"
+      },
+      {
+       "text": "58,334"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same numbers"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "an adult with a glioma",
+     "cells": [
+      {
+       "text": "3.906 x 3.906 x 4 mm"
+      },
+      {
+       "text": "4.2534"
+      },
+      {
+       "text": "4.2955"
+      },
+      {
+       "text": "2.9500"
+      },
+      {
+       "text": "3.8835"
+      },
+      {
+       "text": "34,244"
+      },
+      {
+       "verdict": "bit-identical",
+       "text": "the same numbers"
+      }
+     ],
+     "verdict": "bit-identical"
+    }
+   ],
+   "note": "`mri_fwhm --i <series> --mask <brain> --detrend 2`: each voxel's slow drift is taken out, then the likeness of neighbouring voxels says how wide the image is smoothed (the width of a Gaussian at half its height). Shown to four places; compared: every digit of the program's report.",
+   "judged": true
+  },
+  {
+   "id": "ones",
+   "title": "How an old result can be tested: a volume of ones smoothed within the same mask. Clean room against the original: FreeSurfer `mri_fwhm` 8.2.0",
+   "columns": [
+    {
+     "label": "Mask"
+    },
+    {
+     "label": "FreeSurfer: the image's mean"
+    },
+    {
+     "label": "FreeSurfer: a volume of ones"
+    },
+    {
+     "label": "clean room (`fix`): the image's mean"
+    },
+    {
+     "label": "clean room (`fix`): a volume of ones"
+    },
+    {
+     "label": "Verdict"
+    }
+   ],
+   "rows": [
+    {
+     "head": "The mask's file says the image's own voxel size",
+     "cells": [
+      {
+       "text": "517.9"
+      },
+      {
+       "text": "1.00 to 1.00"
+      },
+      {
+       "text": "517.9"
+      },
+      {
+       "text": "1.00 to 1.00"
+      },
+      {
+       "verdict": "bit-identical"
+      }
+     ],
+     "verdict": "bit-identical"
+    },
+    {
+     "head": "The mask's file says a voxel size of 1 mm",
+     "cells": [
+      {
+       "text": "611.9"
+      },
+      {
+       "text": "0.96 to 2.29"
+      },
+      {
+       "text": "517.9"
+      },
+      {
+       "text": "1.00 to 1.00"
+      },
+      {
+       "verdict": "d13"
+      }
+     ],
+     "verdict": "d13"
+    }
+   ],
+   "note": "Inside the mask a smoothed volume of ones holds nothing but ones. With `reproduce` the clean room writes FreeSurfer's numbers in every row.",
+   "judged": true
+  },
+  {
+   "id": "times",
+   "title": "Seconds on 1, 4 and 8 threads, clean rooms against the original: FreeSurfer 8.2.0",
+   "columns": [
+    {
+     "label": "Call"
+    },
+    {
+     "label": "FreeSurfer, 1"
+    },
+    {
+     "label": "FreeSurfer, 4"
+    },
+    {
+     "label": "FreeSurfer, 8"
+    },
+    {
+     "label": "clean room, 1"
+    },
+    {
+     "label": "clean room, 4"
+    },
+    {
+     "label": "clean room, 8"
+    },
+    {
+     "label": "Times faster on 1 · 4 · 8 threads"
+    }
+   ],
+   "rows": [
+    {
+     "head": "`mri_fwhm`",
+     "sub": "240 volumes smoothed by 6 mm",
+     "cells": [
+      {
+       "text": "9.61"
+      },
+      {
+       "text": "4.58"
+      },
+      {
+       "text": "3.77"
+      },
+      {
+       "text": "0.585"
+      },
+      {
+       "text": "0.338"
+      },
+      {
+       "text": "0.226"
+      },
+      {
+       "text": "16 · 14 · 17"
+      }
+     ]
+    },
+    {
+     "head": "`mri_fwhm`",
+     "sub": "240 volumes measured",
+     "cells": [
+      {
+       "text": "1.64"
+      },
+      {
+       "text": "1.5"
+      },
+      {
+       "text": "1.46"
+      },
+      {
+       "text": "0.401"
+      },
+      {
+       "text": "0.178"
+      },
+      {
+       "text": "0.095"
+      },
+      {
+       "text": "4 · 8 · 15"
+      }
+     ]
+    }
+   ],
+   "note": "2026-12-29, first times, on a machine busy with other work (32 threads, load 36); times on a quiet machine replace them. The two programs in turns, the least of 2 runs each; FreeSurfer's one run where it takes more than half a minute."
+  }
+ ],
+ "examples": [
+  {
+   "id": "smoothed-ds000005",
+   "title": "A functional image smoothed within the brain",
+   "summary": "A Gaussian of 6 mm along each axis. Only voxels of the brain count: what lies outside the mask is left out, and the values at the edge are divided by how much of the Gaussian lay inside, so that the brain's edge does not darken.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain"
+    },
+    {
+     "label": "Call",
+     "text": "made for this page, on fMRIPrep's image and brain mask of the recorded run"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_fwhm --i image.mgz --mask mask.mgz --fwhm 6 --smooth-only --o smoothed.mgz`"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_fwhm took 0.1 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    },
+    {
+     "label": "Grid",
+     "text": "64 × 64 × 34 voxels of 3.12 × 3.12 × 4 mm; shown: 51 × 53 × 34"
+    }
+   ],
+   "grid": {
+    "shape": [
+     51,
+     53,
+     34
+    ],
+    "spacing": [
+     3.125,
+     3.125,
+     4.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      56
+     ],
+     [
+      0,
+      1,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      3.125,
+      0.0,
+      0.0,
+      -74.0
+     ],
+     [
+      0.0,
+      3.125,
+      0.0,
+      -62.625
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -99.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     64,
+     64,
+     34
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "442d1a784e12f4984b4ba857.bin",
+    "dtype": "u1",
+    "bytes": 1805
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "smoothed.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 198.02976287841798,
+       "hi": 677.9952624511718
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 74.0293960571289,
+       "hi": 712.654296875
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "image",
+     "role": "input",
+     "label": "The input",
+     "sub": "fMRIPrep 25.2.6's reference image of the series",
+     "arrays": {
+      "all": {
+       "blob": "7b9f06436bb1b616e1464e9e.bin",
+       "dtype": "f4",
+       "bytes": 109656
+      }
+     },
+     "window": [
+      0.0,
+      756.7230432128906
+     ],
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_fwhm 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "blob": "03ab99283f2a902f0294989e.bin",
+       "dtype": "f4",
+       "bytes": 106270
+      }
+     },
+     "own": {
+      "volume": [
+       198.02976287841798,
+       677.9952624511718
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       198.02976287841798,
+       677.9952624511718
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       198.02976287841798,
+       677.9952624511718
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       198.02976287841798,
+       677.9952624511718
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mri_fwhm 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 712.654296875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_fwhm 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 712.654296875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_fwhm 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 712.654296875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 712.654296875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 712.654296875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "axial",
+    "voxel": [
+     25,
+     26,
+     15
+    ],
+    "panels": [
+     "image",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "axial",
+    "slice": 15,
+    "aspect": 0.96226,
+    "panels": {
+     "image": "4a811e187aea185a8dc623cb.webp",
+     "fs": "2ead02b6ed20624f798e1e6e.webp",
+     "clean-fix": "2ead02b6ed20624f798e1e6e.webp"
+    },
+    "diffs": {},
+    "ranges": {},
+    "caption": "Axial slice 16 of 34; Shown inside the brain mask."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B in the units of the file, computed over all 139,264 voxels of `smoothed.mgz`, not only those shown. The record's threshold: every voxel FreeSurfer's with `reproduce`.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: reference.nii.gz (sha256 cc7bbcb9a9741789…); brain.nii.gz (sha256 2d14d04fc2cbeca6…)",
+    "Runs: figures cache entry `freesurfer-smoothness/smoothed-ds000005`, computed 2026-12-29T00:09:56+00:00 with larmorx `cdfc7264065d`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "image",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "Every voxel gets FreeSurfer's number.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "mask-ds000005",
+   "title": "A mask saved with another voxel size",
+   "summary": "Many tools save a mask and lose its voxel size. Smoothing within a mask divides by the smoothed mask, and FreeSurfer smooths that one by the size that the mask's file says: the two no longer belong together, and every value is wrong. Nothing says so.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain"
+    },
+    {
+     "label": "Call",
+     "text": "made for this page, on fMRIPrep's image and brain mask of the recorded run"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_fwhm --i image.mgz --mask mask.mgz --fwhm 6 --smooth-only --o smoothed.mgz`"
+    },
+    {
+     "label": "The mask",
+     "text": "fMRIPrep's brain mask, its voxels unchanged, in a file whose header says 1 x 1 x 1 mm (the image's are 3.1 x 3.1 x 4)"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_fwhm took 0.1 s on 1 thread here, on a machine busy with other work. Both programs in turns: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+    },
+    {
+     "label": "Grid",
+     "text": "64 × 64 × 34 voxels of 3.12 × 3.12 × 4 mm; shown: 51 × 53 × 34"
+    }
+   ],
+   "grid": {
+    "shape": [
+     51,
+     53,
+     34
+    ],
+    "spacing": [
+     3.125,
+     3.125,
+     4.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      56
+     ],
+     [
+      0,
+      1,
+      0,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      3.125,
+      0.0,
+      0.0,
+      -74.0
+     ],
+     [
+      0.0,
+      3.125,
+      0.0,
+      -62.625
+     ],
+     [
+      0.0,
+      0.0,
+      4.0,
+      -99.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     64,
+     64,
+     34
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "442d1a784e12f4984b4ba857.bin",
+    "dtype": "u1",
+    "bytes": 1805
+   },
+   "outputs": [
+    {
+     "id": "volume",
+     "label": "smoothed.mgz",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 262.61464050292966,
+       "hi": 940.5690881347655
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 80.9100570678711,
+       "hi": 1130.524169921875
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "image",
+     "role": "input",
+     "label": "The input",
+     "sub": "fMRIPrep 25.2.6's reference image of the series",
+     "arrays": {
+      "all": {
+       "blob": "7b9f06436bb1b616e1464e9e.bin",
+       "dtype": "f4",
+       "bytes": 109656
+      }
+     },
+     "window": [
+      0.0,
+      756.7230432128906
+     ],
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_fwhm 8.2.0",
+     "sub": "the official build, 1 thread",
+     "arrays": {
+      "volume": {
+       "blob": "75d1020acd0e93b51d7417fb.bin",
+       "dtype": "f4",
+       "bytes": 106584
+      }
+     },
+     "own": {
+      "volume": [
+       262.61464050292966,
+       940.5690881347655
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 1 thread",
+     "arrays": {
+      "volume": {
+       "blob": "e2f780be93dc9f616d8bd18a.bin",
+       "dtype": "f4",
+       "xor": "fs:volume",
+       "zero": false,
+       "bytes": 105341
+      }
+     },
+     "own": {
+      "volume": [
+       198.02976287841798,
+       677.9952624511718
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 1 thread",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       262.61464050292966,
+       940.5690881347655
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean-4",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "volume": {
+       "same": "fs:volume",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "volume": [
+       262.61464050292966,
+       940.5690881347655
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 1 thread) − FreeSurfer mri_fwhm 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": false,
+       "voxels": 139264,
+       "differ": 32069,
+       "share": 0.23027487362132354,
+       "max_abs": 562.8035278320312,
+       "at": [
+        29,
+        17,
+        1
+       ],
+       "a_at": 537.8571166992188,
+       "b_at": 1100.66064453125,
+       "rms": 63.554102431299256,
+       "range": 1130.524169921875,
+       "max_rel_range": 0.49782529450115504,
+       "one_minus_ncc": 0.016111450850613468,
+       "at_display": [
+        27,
+        14,
+        1
+       ]
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 562.8035278320312,
+       "at": [
+        27,
+        14,
+        1
+       ],
+       "a": 537.8571166992188,
+       "b": 1100.66064453125,
+       "differ": 32069
+      }
+     },
+     "verdict": "d13",
+     "reason": "FS-2492: FreeSurfer smooths the mask by the voxel size that the mask's own file says. The clean room takes the image's: every one of its values is the one that FreeSurfer's program gives with the mask saved rightly (32,069 voxels, none differs)."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 1 thread) − FreeSurfer mri_fwhm 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1130.524169921875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    },
+    {
+     "id": "clean-4-fs",
+     "a": "clean-4",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_fwhm 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1130.524169921875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": false,
+       "voxels": 139264,
+       "differ": 32069,
+       "share": 0.23027487362132354,
+       "max_abs": 562.8035278320312,
+       "at": [
+        29,
+        17,
+        1
+       ],
+       "a_at": 537.8571166992188,
+       "b_at": 1100.66064453125,
+       "rms": 63.554102431299256,
+       "range": 1130.524169921875,
+       "max_rel_range": 0.49782529450115504,
+       "one_minus_ncc": 0.016111450850613468,
+       "at_display": [
+        27,
+        14,
+        1
+       ]
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 562.8035278320312,
+       "at": [
+        27,
+        14,
+        1
+       ],
+       "a": 537.8571166992188,
+       "b": 1100.66064453125,
+       "differ": 32069
+      }
+     },
+     "verdict": "d13",
+     "reason": "FS-2492: FreeSurfer smooths the mask by the voxel size that the mask's own file says. The clean room takes the image's: every one of its values is the one that FreeSurfer's program gives with the mask saved rightly (32,069 voxels, none differs)."
+    },
+    {
+     "id": "clean-4-clean",
+     "a": "clean-4",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: 4 threads − 1 thread",
+     "role_label": "the clean room against itself: 4 and 1 thread",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "volume": {
+       "identical": true,
+       "voxels": 139264,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 1130.524169921875,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "volume": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same values, every one, in `smoothed.mgz`."
+    }
+   ],
+   "default": {
+    "output": "volume",
+    "plane": "axial",
+    "voxel": [
+     25,
+     26,
+     15
+    ],
+    "panels": [
+     "image",
+     "fs",
+     "clean-fix"
+    ],
+    "diffs": [
+     "clean-fix-fs"
+    ],
+    "compare": {
+     "a": "fs",
+     "b": "clean-fix"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "axial",
+    "slice": 15,
+    "aspect": 0.96226,
+    "panels": {
+     "image": "4a811e187aea185a8dc623cb.webp",
+     "fs": "3d23b1d973b9df520fa3f694.webp",
+     "clean-fix": "6e303e5876de89c824a67222.webp"
+    },
+    "diffs": {
+     "clean-fix-fs": "ad0195018b80782e26ccbb56.webp"
+    },
+    "ranges": {
+     "clean-fix-fs": 562.8035278320312
+    },
+    "caption": "Axial slice 16 of 34; Shown inside the brain mask."
+   },
+   "chain": null,
+   "metrics_note": "Δ is A − B in the units of the file, computed over all 139,264 voxels of `smoothed.mgz`, not only those shown. The record's threshold: every voxel FreeSurfer's with `reproduce`.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: reference.nii.gz (sha256 cc7bbcb9a9741789…); brain.nii.gz (sha256 2d14d04fc2cbeca6…)",
+    "Runs: figures cache entry `freesurfer-smoothness/mask-ds000005`, computed 2026-12-29T00:09:57+00:00 with larmorx `cdfc7264065d`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "image",
+     "fs",
+     "clean-fix",
+     "clean",
+     "clean-4"
+    ],
+    "diffs": [
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-4-fs",
+     "clean-fix-clean",
+     "clean-4-clean"
+    ],
+    "groups": [
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs",
+       "clean-4-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean",
+       "clean-4-clean"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "FreeSurfer's values are 18 % too high on average, by up to 563 at the brain's edge. The clean room gives by default what FreeSurfer gives with a rightly saved mask, and says that it does.",
+    "verdicts": [
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "d13"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, clean rooms against the original: FreeSurfer 8.2.0",
+  "axis": [
+   0.01,
+   10.0
+  ],
+  "ticks": [
+   [
+    0.01,
+    "0.01 s"
+   ],
+   [
+    0.1,
+    "0.1 s"
+   ],
+   [
+    1.0,
+    "1 s"
+   ],
+   [
+    10.0,
+    "10 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|8",
+    "label": "FreeSurfer 8.2.0, 8 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "clean-room|1",
+    "label": "clean room, 1 thread",
+    "mark": "clean-room",
+    "port": "clean-room"
+   },
+   {
+    "id": "clean-room|8",
+    "label": "clean room, 8 threads",
+    "mark": "clean-room-open",
+    "port": "clean-room"
+   }
+  ],
+  "rows": [
+   {
+    "label": "mri_fwhm: 240 volumes smoothed by 6 mm",
+    "input": "240 volumes smoothed by 6 mm",
+    "seconds": {
+     "original|1": 9.612,
+     "clean-room|1": 0.585,
+     "original|8": 3.77,
+     "clean-room|8": 0.226
+    },
+    "speedup": 16.68141592920354
+   },
+   {
+    "label": "mri_fwhm: 240 volumes measured",
+    "input": "240 volumes measured",
+    "seconds": {
+     "original|1": 1.642,
+     "clean-room|1": 0.401,
+     "original|8": 1.464,
+     "clean-room|8": 0.095
+    },
+    "speedup": 15.410526315789474
+   }
+  ],
+  "note": "2026-12-29, first times, on a machine busy with other work (32 threads, load 36); times on a quiet machine replace them. The two programs in turns, the least of 2 runs each; FreeSurfer's one run where it takes more than half a minute.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on eight threads."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds002422",
+  "openneuro-ds005003"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  }
+ }
+}
