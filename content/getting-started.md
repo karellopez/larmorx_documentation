@@ -124,6 +124,25 @@ larmorx: upstream defect ANTS-40 (N4BiasFieldCorrection) corrected: 6208 of the 
 
 It is not an error (the command still ends with exit status 0). It says that a known defect of the original program (here ANTs' N4) would have changed this result, and that LARMORX computed the corrected result, as it does by default. The code (`ANTS-40`) is the defect's entry in the repository's [register](repo:docs/findings/upstream-defects.md); the [upstream defects](repo:docs/api/upstream-defects.md) page explains the rules. To get the original program's result, bit for bit, set `LARMORX_UPSTREAM_DEFECTS=reproduce`, as the notice says (`upstream_defects="reproduce"` in Python); the notice then says `reproduced`. The replica programs' notices start with `larmorx-nc:` or `larmorx-gpl:`, and AFNI's programs print theirs as AFNI's warnings (`*+ WARNING: upstream defect AFNI-99 (3dvolreg) corrected: ...`).
 
+## The files from outside {#fetch}
+
+*From the next release on; version 0.1.0rc1 does not have it yet.*
+
+Some programs read files that LARMORX does not hold: FreeSurfer's atlases, FSL's standard images, the templates that larmorprepx registers to. They stay with their owners. **You need not prepare anything:** a program fetches the files it needs the first time it runs, once, and says in one line what it fetches, how large it is, whose it is and under which licence.
+
+To have everything before a journey, or for a computer without a network:
+
+```bash
+larmorx fetch
+larmorx fetch all
+```
+
+The first command lists the files, their sizes, owners and licences, and what is there already. The second brings all of them: 1,082 MB travel, 600 MB stay, and it takes some minutes (seven here), because FreeSurfer's server wants ten seconds between two requests. `larmorx fetch freesurfer` (or `fsl`, `sdcflows`, `surface`, `templateflow`) brings one family's. A download that was stopped goes on where it ended when you give the command again.
+
+The files lie in `~/.cache/larmorx` on Linux, `~/Library/Caches/larmorx` on macOS and `%LOCALAPPDATA%\larmorx\cache` on Windows. For a computer without a network, copy that folder there and name it with `LARMORX_DATA_DIR`. With `LARMORX_OFFLINE=1` nothing is ever downloaded. If FreeSurfer or FSL is installed (`$FREESURFER_HOME`, `$FSLDIR`), its own files are used.
+
+The owners' terms bind the use of their files; FSL's images, for example, are for non-commercial use only. [Every set with its owner and licence](https://github.com/karellopez/larmorx/blob/main/docs/api/fetch.md).
+
 ## The three packages and their licences {#packages}
 
 LARMORX is published as three packages, one for each family of licences, so that each licence stays with the code it covers ([in full on Concepts](/concepts/#packages)):

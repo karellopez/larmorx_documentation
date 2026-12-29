@@ -3,7 +3,7 @@
  "tool": "freesurfer-smoothness",
  "title": "mri_fwhm",
  "provenance": {
-  "exporter": "c1fc276e972030183bb87e9a0b026ea75f052f70-dirty",
+  "exporter": "7b283f0f1c7b32f4a3408b846f865acf23219bc3",
   "records": [
    {
     "path": "docs/validation/freesurfer-fwhm.json",
@@ -28,124 +28,8 @@
    {
     "entry": "freesurfer-smoothness/smoothed-ds000005",
     "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:09:56+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
-    "commands": [
-     {
-      "label": "fs",
-      "argv": [
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.09
-     },
-     {
-      "label": "clean-fix",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "1",
-       "--upstream-defects",
-       "fix",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.02
-     },
-     {
-      "label": "clean",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "1",
-       "--upstream-defects",
-       "reproduce",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.03
-     },
-     {
-      "label": "clean-4",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "4",
-       "--upstream-defects",
-       "reproduce",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "4"
-      },
-      "exit": 0,
-      "seconds": 0.04
-     }
-    ],
-    "versions": {
-     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
-    }
-   },
-   {
-    "entry": "freesurfer-smoothness/mask-ds000005",
-    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:09:57+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "computed": "2026-12-29T13:36:33+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
     "commands": [
      {
       "label": "fs",
@@ -170,7 +54,7 @@
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -193,12 +77,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.02
+      "seconds": 0.01
      },
      {
       "label": "clean",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -221,12 +105,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.02
+      "seconds": 0.01
      },
      {
       "label": "clean-4",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -249,19 +133,135 @@
        "OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 0.03
+      "seconds": 0.01
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/mask-ds000005",
+    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T13:36:34+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     }
    },
    {
     "entry": "freesurfer-smoothness/series-ds000005-sub-01",
     "description": "mri_fwhm on ds000005-sub-01's functional series: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:10:05+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "computed": "2026-12-29T13:36:40+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
     "commands": [
      {
       "label": "fs",
@@ -282,12 +282,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 2.57
+      "seconds": 1.13
      },
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -311,12 +311,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.52
+      "seconds": 0.35
      },
      {
       "label": "clean",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -340,12 +340,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.49
+      "seconds": 0.46
      },
      {
       "label": "clean-4",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -369,19 +369,19 @@
        "OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 0.54
+      "seconds": 0.2
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     }
    },
    {
     "entry": "freesurfer-smoothness/series-ds002422-sub-02",
     "description": "mri_fwhm on ds002422-sub-02's functional series: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:10:09+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "computed": "2026-12-29T13:36:42+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
     "commands": [
      {
       "label": "fs",
@@ -402,12 +402,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 2.51
+      "seconds": 0.91
      },
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -431,12 +431,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.29
+      "seconds": 0.21
      },
      {
       "label": "clean",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -460,12 +460,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.32
+      "seconds": 0.21
      },
      {
       "label": "clean-4",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -489,19 +489,19 @@
        "OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 0.23
+      "seconds": 0.08
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     }
    },
    {
     "entry": "freesurfer-smoothness/series-ds005003-sub-RS001",
     "description": "mri_fwhm on ds005003-sub-RS001's functional series: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:10:12+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "computed": "2026-12-29T13:36:43+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
     "commands": [
      {
       "label": "fs",
@@ -522,12 +522,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 1.19
+      "seconds": 0.4
      },
      {
       "label": "clean-fix",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -551,12 +551,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.18
+      "seconds": 0.12
      },
      {
       "label": "clean",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "1",
        "--upstream-defects",
@@ -580,12 +580,12 @@
        "OMP_NUM_THREADS": "1"
       },
       "exit": 0,
-      "seconds": 0.18
+      "seconds": 0.12
      },
      {
       "label": "clean-4",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -609,195 +609,23 @@
        "OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 0.12
+      "seconds": 0.05
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     }
    },
    {
     "entry": "freesurfer-smoothness/ones-own",
     "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:09:58+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
+    "computed": "2026-12-29T13:36:35+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
     "commands": [
      {
       "label": "fs",
       "argv": [
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.1
-     },
-     {
-      "label": "clean-fix",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "1",
-       "--upstream-defects",
-       "fix",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.02
-     },
-     {
-      "label": "clean",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "1",
-       "--upstream-defects",
-       "reproduce",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.03
-     },
-     {
-      "label": "clean-4",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "4",
-       "--upstream-defects",
-       "reproduce",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "4"
-      },
-      "exit": 0,
-      "seconds": 0.03
-     }
-    ],
-    "versions": {
-     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
-    }
-   },
-   {
-    "entry": "freesurfer-smoothness/ones-1mm",
-    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
-    "computed": "2026-12-29T00:09:59+00:00",
-    "larmorx_commit": "cdfc7264065d46839bb185ef631c2ef5a4cb74cc-dirty",
-    "commands": [
-     {
-      "label": "fs",
-      "argv": [
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.12
-     },
-     {
-      "label": "clean-fix",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "1",
-       "--upstream-defects",
-       "fix",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
-       "mri_fwhm",
-       "--i",
-       "image.mgz",
-       "--mask",
-       "mask.mgz",
-       "--fwhm",
-       "6",
-       "--smooth-only",
-       "--o",
-       "smoothed.mgz"
-      ],
-      "env": {
-       "OMP_NUM_THREADS": "1"
-      },
-      "exit": 0,
-      "seconds": 0.02
-     },
-     {
-      "label": "clean",
-      "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
-       "--n-threads",
-       "1",
-       "--upstream-defects",
-       "reproduce",
-       "--implementation",
-       "clean-room",
-       "freesurfer",
        "mri_fwhm",
        "--i",
        "image.mgz",
@@ -816,9 +644,65 @@
       "seconds": 0.05
      },
      {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
       "label": "clean-4",
       "argv": [
-       "<scratch>/fs-cleanroom-6/bin/trial/larmorx",
+       "<scratch>/merge-fs-b182/bin/larmorx",
        "--n-threads",
        "4",
        "--upstream-defects",
@@ -841,12 +725,128 @@
        "OMP_NUM_THREADS": "4"
       },
       "exit": 0,
-      "seconds": 0.03
+      "seconds": 0.01
      }
     ],
     "versions": {
      "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
-     "clean-room": "the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
+    }
+   },
+   {
+    "entry": "freesurfer-smoothness/ones-1mm",
+    "description": "mri_fwhm --smooth-only on ds000005-sub-01's functional image: FreeSurfer 8.2.0's program and LARMORX's clean room",
+    "computed": "2026-12-29T13:36:35+00:00",
+    "larmorx_commit": "582ef2061a3addebd3c08ab4f3ac784d3382084b",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.06
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "1",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "1"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     },
+     {
+      "label": "clean-4",
+      "argv": [
+       "<scratch>/merge-fs-b182/bin/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_fwhm",
+       "--i",
+       "image.mgz",
+       "--mask",
+       "mask.mgz",
+       "--fwhm",
+       "6",
+       "--smooth-only",
+       "--o",
+       "smoothed.mgz"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.01
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "clean-room": "the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     }
    }
   ],
@@ -1414,7 +1414,7 @@
     },
     {
      "label": "Programs",
-     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     },
     {
      "label": "Grid",
@@ -1892,7 +1892,7 @@
    "provenance": [
     "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
     "Inputs: reference.nii.gz (sha256 cc7bbcb9a9741789…); brain.nii.gz (sha256 2d14d04fc2cbeca6…)",
-    "Runs: figures cache entry `freesurfer-smoothness/smoothed-ds000005`, computed 2026-12-29T00:09:56+00:00 with larmorx `cdfc7264065d`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+    "Runs: figures cache entry `freesurfer-smoothness/smoothed-ds000005`, computed 2026-12-29T13:36:33+00:00 with larmorx `582ef2061a3a`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
    ],
    "order": {
     "panels": [
@@ -1968,7 +1968,7 @@
     },
     {
      "label": "Programs",
-     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…)"
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…)"
     },
     {
      "label": "Grid",
@@ -2461,7 +2461,7 @@
    "provenance": [
     "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
     "Inputs: reference.nii.gz (sha256 cc7bbcb9a9741789…); brain.nii.gz (sha256 2d14d04fc2cbeca6…)",
-    "Runs: figures cache entry `freesurfer-smoothness/mask-ds000005`, computed 2026-12-29T00:09:57+00:00 with larmorx `cdfc7264065d`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `cdfc7264065d` (sha256 c925ac050763a5d3…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+    "Runs: figures cache entry `freesurfer-smoothness/mask-ds000005`, computed 2026-12-29T13:36:34+00:00 with larmorx `582ef2061a3a`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the clean room: larmorx built from commit `a3d6dd1cf6e6` (sha256 5120c251d42c8616…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
    ],
    "order": {
     "panels": [
