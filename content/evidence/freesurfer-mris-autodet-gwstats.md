@@ -86,10 +86,11 @@ Both ports correct FreeSurfer's defects by default (`fix`) and say so on standar
 ## Known limits {#limits}
 
 - Both ports are experimental: long random testing and more heads come in the final validation phase.
-- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
+- The times in the chart are first estimates, taken on a machine busy with other work; those in the table under it are both programs' on a quiet one.
 
 ## History {#history}
 
 - **2026-12-22**: the replica, every option; its first record.
 - **2026-12-25**: the clean room, every option.
 - **2026-12-27**: this page, with the replica's record made again on every recorded head, a longitudinal series included.
+- **2026-12-29**: both programs' times on a quiet machine, on the same numbers of threads.

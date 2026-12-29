@@ -3,7 +3,7 @@
  "tool": "freesurfer-mris-autodet-gwstats",
  "title": "mris_autodet_gwstats",
  "provenance": {
-  "exporter": "c6853474a960e74918615340f6c5eed4a9877da7",
+  "exporter": "f5b88cd2afd5ec37ac9efebd50567a72faf7be85",
   "records": [
    {
     "path": "docs/validation/freesurfer-mris-autodet-gwstats.json",
@@ -19,15 +19,15 @@
    },
    {
     "path": "docs/validation/freesurfer-gwstats.json",
-    "sha256": "cd9f2aa9e4544e48a16557532dcb5c795f4c17f0a747021ddbd4dbffe63e147d",
-    "generated": "2026-12-25",
-    "larmorx_commit": "12cfb3e521c9"
+    "sha256": "30b06f10dd02227d5bc7ba31e052a6e48cee55acdb1a545f6c0f722e30ade874",
+    "generated": "2026-12-29",
+    "larmorx_commit": "b14ccfe395eb"
    },
    {
     "path": "docs/validation/freesurfer-gwstats.md",
-    "sha256": "c8a6e071a9416df6753dd4e945cf5329284787a78e43e5ae9c86aa2ed2829775",
-    "generated": "2026-12-25",
-    "larmorx_commit": "12cfb3e521c9"
+    "sha256": "5f98603bcf70410926888d9f2304755b25d702e33320b844808110e91acd2d2d",
+    "generated": "2026-12-29",
+    "larmorx_commit": "b14ccfe395eb"
    }
   ],
   "benchmarks": [],
@@ -1419,16 +1419,16 @@
    "record": "docs/validation/freesurfer-gwstats.md",
    "status": "experimental",
    "summary": {
-    "cases": 19,
+    "cases": 24,
     "verdicts": {
-     "bit-identical": 19
+     "bit-identical": 24
     }
    },
    "agreement": [
     {
      "category": "lines",
      "counts": {
-      "bit-identical": 4
+      "bit-identical": 6
      }
     },
     {
@@ -1440,7 +1440,7 @@
     {
      "category": "recon-all",
      "counts": {
-      "bit-identical": 13
+      "bit-identical": 16
      }
     }
    ],
@@ -2746,9 +2746,37 @@
    }
   },
   {
+   "id": "formats",
+   "category": "lines",
+   "description": "8 command lines: volumes in other formats",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
    "id": "limits",
    "category": "lines",
    "description": "7 command lines: limits given, sensible or not",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's exit status, lines and files, every one, in `reproduce`; in `fix` the same but for the corrections it names"
+    }
+   }
+  },
+  {
+   "id": "endless",
+   "category": "lines",
+   "description": "68 command lines: limits without end, or that are no numbers",
    "command": "",
    "results": {
     "clean-room": {
@@ -2826,6 +2854,48 @@
      "verdict": "bit-identical",
      "checks": "4/4",
      "reason": "FreeSurfer's two files of ds000005-sub-01, every byte, and every line of the log, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000114-sub-01-classic-base",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's two files of ds000114-sub-01, every byte, and every line of the log, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000114-sub-01-classic-tp1",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's two files of ds000114-sub-01, every byte, and every line of the log, in both modes"
+    }
+   }
+  },
+  {
+   "id": "calls-ds000114-sub-01-classic-tp2",
+   "category": "recon-all",
+   "description": "recon-all's calls on a recorded head",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's two files of ds000114-sub-01, every byte, and every line of the log, in both modes"
     }
    }
   },
@@ -2984,7 +3054,7 @@
    }
   }
  ],
- "cases_total": 109,
+ "cases_total": 114,
  "tables": [
   {
    "id": "limits",
@@ -3253,7 +3323,7 @@
        "text": "2 of 2"
       },
       {
-       "text": "not in its record yet"
+       "text": "every call, both modes"
       }
      ],
      "verdict": "bit-identical"
@@ -3293,7 +3363,7 @@
        "text": "2 of 2"
       },
       {
-       "text": "not in its record yet"
+       "text": "every call, both modes"
       }
      ],
      "verdict": "bit-identical"
@@ -3313,7 +3383,7 @@
        "text": "2 of 2"
       },
       {
-       "text": "not in its record yet"
+       "text": "every call, both modes"
       }
      ],
      "verdict": "bit-identical"
@@ -3540,7 +3610,7 @@
     }
    ],
    "note": "Two calls a run, one for each hemisphere, in both streams. A call counts when the file it writes is FreeSurfer's, byte for byte, and the exit status is the same.",
-   "fold": "**34 calls in 17 runs of recon-all**: FreeSurfer's numbers, every one, from both ports; the clean room's record does not hold 4 of the runs yet."
+   "fold": "**34 calls in 17 runs of recon-all**: FreeSurfer's numbers, every one, from both ports; the clean room's record does not hold 1 of the runs yet."
   },
   {
    "id": "quiet",
@@ -3558,6 +3628,10 @@
      "num": true
     },
     {
+     "label": "8 threads",
+     "num": true
+    },
+    {
      "label": "clean room, 1 thread",
      "num": true
     },
@@ -3570,7 +3644,11 @@
      "num": true
     },
     {
-     "label": "faster, on 4",
+     "label": "faster, on 1",
+     "num": true
+    },
+    {
+     "label": "on 8",
      "num": true
     }
    ],
@@ -3580,22 +3658,28 @@
      "sub": "step 44",
      "cells": [
       {
-       "text": "2.18"
+       "text": "1.8"
       },
       {
-       "text": "2.00"
+       "text": "1.6"
       },
       {
-       "text": "0.80"
+       "text": "1.6"
       },
       {
-       "text": "0.78"
+       "text": "0.8"
       },
       {
-       "text": "0.76"
+       "text": "0.8"
       },
       {
-       "text": "3 times"
+       "text": "0.8"
+      },
+      {
+       "text": "2 times"
+      },
+      {
+       "text": "2 times"
       }
      ]
     },
@@ -3604,27 +3688,33 @@
      "sub": "step 45",
      "cells": [
       {
-       "text": "2.32"
+       "text": "1.8"
       },
       {
-       "text": "3.07"
+       "text": "1.6"
       },
       {
-       "text": "0.79"
+       "text": "1.6"
       },
       {
-       "text": "0.77"
+       "text": "0.8"
       },
       {
-       "text": "0.76"
+       "text": "0.8"
       },
       {
-       "text": "4 times"
+       "text": "0.8"
+      },
+      {
+       "text": "2 times"
+      },
+      {
+       "text": "2 times"
       }
      ]
     }
    ],
-   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX). The clean room: nothing else running, the better of two runs, 2026-12-26. FreeSurfer: its own runs of recon-all on one thread and on four, which had other runs beside them, so by itself it would be somewhat faster."
+   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX) with nothing else to do, 2026-12-28: every step once, by FreeSurfer's program and by the clean room (its default mode) from the same files, on 1, 4 and 8 threads. The times are taken to a tenth of a second, so no factor is given where the clean room needs less than half of one."
   }
  ],
  "examples": [],

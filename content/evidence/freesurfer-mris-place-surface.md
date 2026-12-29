@@ -82,7 +82,7 @@ A case of the clean room's record is a group of command lines, up to 150, and co
 
 ## Speed {#speed}
 
-This is where recon-all spends much of its time: 12 to 20 minutes a head for these calls, and more than two hours with a T2. Most of it goes into one question, asked for every vertex at every step: would this move make the surface pass through itself? The clean room knows from the triangles' boxes which of them could meet before anything moves, reads the image along each vertex's line once, and moves many vertices side by side.
+This is where recon-all spends much of its time: 9 to 14 minutes a head for these calls on a quiet machine, and more than two hours with a T2. Most of it goes into one question, asked for every vertex at every step: would this move make the surface pass through itself? The clean room knows from the triangles' boxes which of them could meet before anything moves, works out what becomes of a vertex from those that move before it, on any thread, and reads the image along each vertex's line once. The six placements of a head take it 34 seconds on one thread and 7 on eight.
 
 {{ ev.speed('freesurfer-mris-place-surface') }}
 
@@ -100,11 +100,12 @@ Both ports correct FreeSurfer's defects by default (`fix`) and say so on standar
 ## Known limits {#limits}
 
 - Both ports are experimental: long random testing and more heads come in the final validation phase.
-- The replica has every option. The clean room still refuses a few that recon-all does not use, each by its name, among them `--mm-refine`, `--cover-seg`, `--shrink` and the target points (`--tps`); the API page lists them.
-- The times in the chart are first estimates, taken on a machine busy with other work; the clean room's in the table under it are from a quiet one.
+- Both ports have every option. `--debug-vertex`, which prints what happens at one vertex, was never compared with FreeSurfer's program: with it, that program can print its licence file. The clean room takes the option and prints nothing about the vertex.
+- The times in the chart are first estimates, taken on a machine busy with other work; those in the table under it are both programs' on a quiet one.
 
 ## History {#history}
 
 - **2026-12-24**: the replica, every option; its first record.
 - **2026-12-25**: the clean room.
 - **2026-12-27**: this page, with the replica's record made again on every recorded head, a longitudinal series included.
+- **2026-12-29**: both programs' times on a quiet machine, on the same numbers of threads; the clean room's last options and file formats.
