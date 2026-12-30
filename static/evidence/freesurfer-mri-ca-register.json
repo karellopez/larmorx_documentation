@@ -1,0 +1,6583 @@
+{
+ "schema": 1,
+ "tool": "freesurfer-mri-ca-register",
+ "title": "mri_ca_register",
+ "provenance": {
+  "exporter": "606f647c07f0ed9174cfae51d6e28703f0ebf6a8",
+  "records": [
+   {
+    "path": "docs/validation/freesurfer-mri-ca-register.json",
+    "sha256": "d5a69c4e68ce144d2a816c97524e579ed53842db04056b1d7f92ce8ee5739d36",
+    "generated": "2026-12-22",
+    "larmorx_commit": "759a19749f46"
+   },
+   {
+    "path": "docs/validation/freesurfer-mri-ca-register.md",
+    "sha256": "5d599426fcd6f4b3c82cce33f64d1a4118655f0dbf86fc443819b8262b61c826",
+    "generated": "2026-12-22",
+    "larmorx_commit": "759a19749f46"
+   },
+   {
+    "path": "docs/validation/freesurfer-mri-ca-register-clean-room.json",
+    "sha256": "a1d378831628a5a6ad77a29f48961d1f4cf3c2b41b9fe52354983c66967a0b8d",
+    "generated": "2026-12-30",
+    "larmorx_commit": "8ac941573e7d"
+   },
+   {
+    "path": "docs/validation/freesurfer-mri-ca-register-clean-room.md",
+    "sha256": "2e52efd9386de084c2ce6d09915f406dd048604f5ed9846e8d957574b961b800",
+    "generated": "2026-12-30",
+    "larmorx_commit": "8ac941573e7d"
+   }
+  ],
+  "benchmarks": [],
+  "cache": [
+   {
+    "entry": "freesurfer-mri-ca-register/morph-ds000005-sub-01-classic",
+    "description": "recon-all's mri_ca_register call on ds000005-sub-01-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-30T12:31:08+00:00",
+    "larmorx_commit": "93509f6131e3b28cd7a4cfea67c423fb31eaa84b-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 3659.68
+     },
+     {
+      "label": "fs-moved",
+      "argv": [
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/fs-cleanroom-2/r51/ev/larmorx-freesurfer",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 3162.36
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-2/r51/ev/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 50.62
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-2/r51/ev/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 118.91
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `b670a8377` (sha256 53b864a9113adb81…)",
+     "clean-room": "the clean room: larmorx built from commit `ec53813f5` (sha256 98b99a688ee82982…)"
+    }
+   },
+   {
+    "entry": "freesurfer-mri-ca-register/morph-ds002422-sub-02-classic",
+    "description": "recon-all's mri_ca_register call on ds002422-sub-02-classic: FreeSurfer 8.2.0's program and LARMORX's ports",
+    "computed": "2026-12-30T13:11:25+00:00",
+    "larmorx_commit": "93509f6131e3b28cd7a4cfea67c423fb31eaa84b-dirty",
+    "commands": [
+     {
+      "label": "fs",
+      "argv": [
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 3586.74
+     },
+     {
+      "label": "fs-moved",
+      "argv": [
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 0.0
+     },
+     {
+      "label": "replica",
+      "argv": [
+       "<scratch>/fs-cleanroom-2/r51/ev/larmorx-freesurfer",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "freesurfer",
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 2298.41
+     },
+     {
+      "label": "clean-fix",
+      "argv": [
+       "<scratch>/fs-cleanroom-2/r51/ev/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "fix",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 31.12
+     },
+     {
+      "label": "clean",
+      "argv": [
+       "<scratch>/fs-cleanroom-2/r51/ev/larmorx",
+       "--n-threads",
+       "4",
+       "--upstream-defects",
+       "reproduce",
+       "--implementation",
+       "clean-room",
+       "freesurfer",
+       "mri_ca_register",
+       "-nobigventricles",
+       "-T",
+       "transforms/talairach.lta",
+       "-align-after",
+       "-mask",
+       "brainmask.mgz",
+       "norm.mgz",
+       "<workspace>/oracles/freesurfer-8.2.0/root/usr/local/freesurfer/8.2.0/average/RB_all_2020-01-02.gca",
+       "transforms/talairach.m3z"
+      ],
+      "env": {
+       "OMP_NUM_THREADS": "4",
+       "FS_OMP_NUM_THREADS": "4"
+      },
+      "exit": 0,
+      "seconds": 70.79
+     }
+    ],
+    "versions": {
+     "original": "FreeSurfer 8.2.0 (its official build for Linux x86-64)",
+     "replica": "the replica: larmorx-freesurfer built from commit `b670a8377` (sha256 53b864a9113adb81…)",
+     "clean-room": "the clean room: larmorx built from commit `ec53813f5` (sha256 98b99a688ee82982…)"
+    }
+   }
+  ],
+  "command": "python -m larmorx_validation evidence freesurfer-mri-ca-register --site <site>"
+ },
+ "implementations": [
+  {
+   "id": "replica",
+   "label": "replica against the original: FreeSurfer mri_ca_register 8.2.0 (standard comparison)",
+   "short": "replica",
+   "record": "docs/validation/freesurfer-mri-ca-register.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 6,
+    "verdicts": {
+     "bit-identical": 6
+    }
+   },
+   "agreement": [
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 6
+     }
+    }
+   ],
+   "title": "Agreement, replica against the original: FreeSurfer `mri_ca_register` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "replica"
+  },
+  {
+   "id": "clean-room",
+   "label": "clean room against the original: FreeSurfer mri_ca_register 8.2.0 (standard comparison)",
+   "short": "clean room",
+   "record": "docs/validation/freesurfer-mri-ca-register-clean-room.md",
+   "status": "experimental",
+   "summary": {
+    "cases": 195,
+    "verdicts": {
+     "within-variability": 15,
+     "bit-identical": 127,
+     "d13": 52,
+     "both-reject": 1
+    }
+   },
+   "agreement": [
+    {
+     "category": "recon-all",
+     "counts": {
+      "bit-identical": 11,
+      "within-variability": 15
+     }
+    },
+    {
+     "category": "options",
+     "counts": {
+      "bit-identical": 108,
+      "d13": 48
+     }
+    },
+    {
+     "category": "random",
+     "counts": {
+      "bit-identical": 8,
+      "d13": 4,
+      "both-reject": 1
+     }
+    }
+   ],
+   "title": "Agreement, clean room against the original: FreeSurfer `mri_ca_register` 8.2.0",
+   "comparison": "standard comparison",
+   "port": "clean-room"
+  }
+ ],
+ "category_labels": {
+  "recon-all": "recon-all's recorded calls",
+  "options": "options, volumes and failures",
+  "lines": "chosen command lines, in groups",
+  "random": "command lines drawn at random",
+  "recorded": "recon-all's recorded calls"
+ },
+ "cases": [
+  {
+   "id": "ds000005-sub-01-classic-1thread/0015-mri_ca_register",
+   "category": "recon-all",
+   "description": "recon-all's call: ds000005-sub-01-classic-1thread",
+   "command": "",
+   "results": {
+    "replica": {
+     "outcome": "reproduced",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, every node, in `reproduce` and `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds000228-sub-pixar008-classic-1thread/0015-mri_ca_register",
+   "category": "recon-all",
+   "description": "recon-all's call: ds000228-sub-pixar008-classic-1thread",
+   "command": "",
+   "results": {
+    "replica": {
+     "outcome": "reproduced",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, every node, in `reproduce` and `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds002422-sub-02-classic-1thread/0015-mri_ca_register",
+   "category": "recon-all",
+   "description": "recon-all's call: ds002422-sub-02-classic-1thread",
+   "command": "",
+   "results": {
+    "replica": {
+     "outcome": "reproduced",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, every node, in `reproduce` and `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds004173-sub-603309-classic-1thread/0015-mri_ca_register",
+   "category": "recon-all",
+   "description": "recon-all's call: ds004173-sub-603309-classic-1thread",
+   "command": "",
+   "results": {
+    "replica": {
+     "outcome": "reproduced",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, every node, in `reproduce` and `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005003-sub-RS001-classic-1thread/0015-mri_ca_register",
+   "category": "recon-all",
+   "description": "recon-all's call: ds005003-sub-RS001-classic-1thread",
+   "command": "",
+   "results": {
+    "replica": {
+     "outcome": "reproduced",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, every node, in `reproduce` and `fix`"
+    }
+   }
+  },
+  {
+   "id": "ds005454-sub-16-classic-1thread/0015-mri_ca_register",
+   "category": "recon-all",
+   "description": "recon-all's call: ds005454-sub-16-classic-1thread",
+   "command": "",
+   "results": {
+    "replica": {
+     "outcome": "reproduced",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, every node, in `reproduce` and `fix`"
+    }
+   }
+  },
+  {
+   "id": "trial-ds000005-sub-01",
+   "category": "recon-all",
+   "description": "recon-all's call on seven inputs, the labels made from its morphs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "9/9",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   },
+   "example": "morph-ds000005"
+  },
+  {
+   "id": "trial-ds000228-sub-pixar008",
+   "category": "recon-all",
+   "description": "recon-all's call on seven inputs, the labels made from its morphs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "9/9",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "trial-ds002422-sub-02",
+   "category": "recon-all",
+   "description": "recon-all's call on seven inputs, the labels made from its morphs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "9/9",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   },
+   "example": "morph-ds002422"
+  },
+  {
+   "id": "trial-ds004173-sub-603309",
+   "category": "recon-all",
+   "description": "recon-all's call on seven inputs, the labels made from its morphs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "9/9",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "trial-ds005003-sub-RS001",
+   "category": "recon-all",
+   "description": "recon-all's call on seven inputs, the labels made from its morphs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "9/9",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "trial-ds005454-sub-16",
+   "category": "recon-all",
+   "description": "recon-all's call on seven inputs, the labels made from its morphs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "9/9",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "trial-whole",
+   "category": "recon-all",
+   "description": "the rule over the six heads (specs/freesurfer-mri-ca-register.md §6.3)",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "trial-labels",
+   "category": "recon-all",
+   "description": "the labels of the trial's runs: which program made them, and the two compared",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "program-ds000005-sub-01",
+   "category": "recon-all",
+   "description": "recon-all's call through larmorx: the trial's morph",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "3/3",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "steps-ds000005-sub-01",
+   "category": "recon-all",
+   "description": "one step per registration, recon-all's other settings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "steps-ds000228-sub-pixar008",
+   "category": "recon-all",
+   "description": "one step per registration, recon-all's other settings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "steps-ds002422-sub-02",
+   "category": "recon-all",
+   "description": "one step per registration, recon-all's other settings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "steps-ds004173-sub-603309",
+   "category": "recon-all",
+   "description": "one step per registration, recon-all's other settings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "steps-ds005003-sub-RS001",
+   "category": "recon-all",
+   "description": "one step per registration, recon-all's other settings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "steps-ds005454-sub-16",
+   "category": "recon-all",
+   "description": "one step per registration, recon-all's other settings",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "within-variability",
+     "checks": "7/7",
+     "reason": "inside FreeSurfer's own spread, the messages' forms and the file's fixed fields FreeSurfer's"
+    }
+   }
+  },
+  {
+   "id": "path-schedule",
+   "category": "recon-all",
+   "description": "the whole schedule in fixed steps: four registrations, six levels, two blurs, the renormalised atlas",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-label-momentum",
+   "category": "recon-all",
+   "description": "twelve momentum steps with the label term, twelve without",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-large-steps",
+   "category": "recon-all",
+   "description": "steps twenty times larger on two levels",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-unfolding",
+   "category": "recon-all",
+   "description": "folds allowed, five of them removed",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-searched",
+   "category": "recon-all",
+   "description": "five searched steps in each of the four registrations",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-directions-ds000005-sub-01",
+   "category": "recon-all",
+   "description": "one unsmoothed step: every node's direction, the label term's 731 among them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-directions-ds000228-sub-pixar008",
+   "category": "recon-all",
+   "description": "one unsmoothed step: every node's direction, the label term's 731 among them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-directions-ds002422-sub-02",
+   "category": "recon-all",
+   "description": "one unsmoothed step: every node's direction, the label term's 731 among them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-directions-ds004173-sub-603309",
+   "category": "recon-all",
+   "description": "one unsmoothed step: every node's direction, the label term's 731 among them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-directions-ds005003-sub-RS001",
+   "category": "recon-all",
+   "description": "one unsmoothed step: every node's direction, the label term's 731 among them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "path-directions-ds005454-sub-16",
+   "category": "recon-all",
+   "description": "one unsmoothed step: every node's direction, the label term's 731 among them",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "11/11",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "no-arguments",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: no-arguments",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "help-letter",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: help-letter",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "usage-letter",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: usage-letter",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "question",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: question",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "double-dash-help",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: double-dash-help",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "unknown",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: unknown",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "version",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: version",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "letter-of-unknown",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: letter-of-unknown",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "dt-missing",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: dt-missing",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/2",
+     "reason": "FS-271: an option without its number ends the program with a message; FreeSurfer crashes"
+    }
+   }
+  },
+  {
+   "id": "mask-missing",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: mask-missing",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-271: an option without its file ends the program with a message; FreeSurfer goes on with (null)"
+    }
+   }
+  },
+  {
+   "id": "t-missing",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: t-missing",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/2",
+     "reason": "FS-271: an option without its file ends the program with a message; FreeSurfer crashes"
+    }
+   }
+  },
+  {
+   "id": "l-one-argument",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: l-one-argument",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-271: an option without its second file ends the program with a message; FreeSurfer goes on with (null)"
+    }
+   }
+  },
+  {
+   "id": "t-unreadable",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: t-unreadable",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "t-ras2ras",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: t-ras2ras",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "input-missing",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: input-missing",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "mask-unreadable",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: mask-unreadable",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "atlas-missing",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: atlas-missing",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "two-inputs",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: two-inputs",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "insert-21",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: insert-21",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-01: no NUL byte after an error's text"
+    }
+   }
+  },
+  {
+   "id": "ri-101",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: ri-101",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "2/2",
+     "reason": "FS-273: more than 100 -ri files end the program with a message; FreeSurfer writes past its table"
+    }
+   }
+  },
+  {
+   "id": "invert-missing",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: invert-missing",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "options-only",
+   "category": "options",
+   "description": "specs/freesurfer-mri-ca-register.md §6.6: options-only",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-plain",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-without-transform",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-float-input",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta f.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-short-input",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta s.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-small-input",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta small.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-another-head",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta g.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-mask",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -mask m.mgh -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-blur",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -B 1 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-t2-mask",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T2MASK h2.mgh 100 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-615: the exterior's voxels are removed; FreeSurfer crashes where a voxel is left"
+    }
+   }
+  },
+  {
+   "id": "small-aseg-mask",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -AMASK k.mgh h2.mgh 100 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-t2-mask-missing",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T2MASK none.mgh 100 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2320: a missing T2 volume is named; FreeSurfer says (null)"
+    }
+   }
+  },
+  {
+   "id": "small-ras-transform",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T ras.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-missing-atlas",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh none.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-earlier-morph",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -X h.m3z h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-longitudinal",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-longitudinal-moved",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -L h.m3z h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-longitudinal-ras",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -L h.m3z ras.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-longitudinal-aligned",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -levels 2 -align-after -L h.m3z h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-longitudinal-missing",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -L none.m3z h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-longitudinal-missing-transform",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -L h.m3z none.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-white-matter-first",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -WM -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-temporal-lobe",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -TL a.gca -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-temporal-lobe-earlier",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -TL a.gca -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2323: the earlier morph is kept; FreeSurfer starts from the temporal lobe's"
+    }
+   }
+  },
+  {
+   "id": "small-temporal-lobe-map",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -MAP .5 -TL a.gca -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-temporal-lobe-earlier-map",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -MAP .5 -TL a.gca -L h.m3z h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2323: the earlier morph is kept; FreeSurfer starts from the temporal lobe's"
+    }
+   }
+  },
+  {
+   "id": "small-temporal-lobe-earlier-two",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -TL two.gca -X h.m3z h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2323: the earlier morph is kept; FreeSurfer starts from the temporal lobe's"
+    }
+   }
+  },
+  {
+   "id": "small-temporal-lobe-barrier",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -LL 0 -LABEL 0 -TL a.gca -X h.m3z h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2323: the earlier morph is kept; FreeSurfer starts from the temporal lobe's"
+    }
+   }
+  },
+  {
+   "id": "small-smooth-atlas",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -GSMOOTH 4 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-left-smooth",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -LH -NOCEREBELLUM -GSMOOTH 3 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-right",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -RH -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-right-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -RH -INSERT 17 100 20 30 30 2 -X h.m3z h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-own-variances",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -USEVAR -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-regular",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -REGULARIZE .3 -REGULARIZE_MEAN .4 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-intensities",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -RENORM r.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-example",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -EXAMPLE h.mgh seg.mgh -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-flash-parameters",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -FLASH_PARMS fp.txt -TR 20 -TE 3 -ALPHA 30 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-flash",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -FLASH -T h.lta t.mgh pd.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-insert",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -INSERT 17 100 20 30 30 2 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-subjects-histograms",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -histo-norm -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-1354, FS-1355: a label the list has not keeps its means, the first subject counts"
+    }
+   }
+  },
+  {
+   "id": "small-subjects-histograms-dark",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -histo-norm -mask m.mgh -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-1354, FS-1355: a label the list has not keeps its means, the first subject counts"
+    }
+   }
+  },
+  {
+   "id": "small-scales",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -ri i.txt -ri j.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-sequence",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -cross-sequence -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-1352: every label of the atlas is looked at; FreeSurfer crashes without a label above 100"
+    }
+   }
+  },
+  {
+   "id": "small-sequence-new",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -cross-sequence-new -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-sequence-new-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -cross-sequence-new -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2321: the voxels are sorted by the earlier morph; FreeSurfer finds none and scales by 1"
+    }
+   }
+  },
+  {
+   "id": "small-map-means",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -RENORM_MAP -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-1352: every label of the atlas is looked at; FreeSurfer crashes without a label above 100"
+    }
+   }
+  },
+  {
+   "id": "small-map-means-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -RENORM_MAP -align-after -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-no-bright",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -NOBRIGHT -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2324: the option ends the program with a message; FreeSurfer always crashes in it"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-after",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align-after -write_gca q.gca -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -no-re-init -write_gca q.gca -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-float",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -no-re-init -T h.lta f.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-twice",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -no-re-init -secondpassrenorm -write_gca q.gca -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -secondpassrenorm -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-missing-array",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -no-re-init -read_lta -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-ends",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -align -secondpassrenorm -no-re-init -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-after-ends",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -align-after -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-start",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -T h.lta g.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2460: the nodes are drawn to where their structures were found; FreeSurfer loses those places after one step"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-start-float",
+   "category": "options",
+   "description": "-levels 2 -N 1 -FIXED -A 16 -VF v.txt -align -T h.lta f.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2460: the nodes are drawn to where their structures were found; FreeSurfer loses those places after one step"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-start-loose",
+   "category": "options",
+   "description": "-levels 2 -N 1 -FIXED -tol 1 -align -write_gca q.gca -T h.lta g.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2460: the nodes are drawn to where their structures were found; FreeSurfer loses those places after one step"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-start-terms",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -DIST 1 -area 1 -T h.lta g.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2460: the nodes are drawn to where their structures were found; FreeSurfer loses those places after one step"
+    }
+   }
+  },
+  {
+   "id": "small-aligned-asked-again",
+   "category": "options",
+   "description": "-levels 1 -N 1 -FIXED -no-re-init -align -T h.lta g.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2460: the nodes are drawn to where their structures were found; FreeSurfer loses those places after one step"
+    }
+   }
+  },
+  {
+   "id": "small-uncompress",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -uncompress -X q.m3z h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-uncompress-searched",
+   "category": "options",
+   "description": "-levels 2 -N 40 -uncompress -VF v.txt -X q.m3z h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-uncompress-nothing",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -uncompress -rthresh .7 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles w.mgh w.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-20: the voxels of whole numbers count, so that the ventricles grow; FreeSurfer's histograms stay empty"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-first-level",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles -MIN_AVGS 16384 wf.mgh w.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-then-all",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -bigventricles -MIN_AVGS 16384 wf.mgh w.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-none",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-20: the voxels of whole numbers count, so that the ventricles grow; FreeSurfer's histograms stay empty"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-placed",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles -MIN_AVGS 4096 -T h.lta w.mgh p.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-20: the voxels of whole numbers count, so that the ventricles grow; FreeSurfer's histograms stay empty"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-placed-float",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles -MIN_AVGS 4096 -T h.lta wf.mgh p.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-given",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles -MIN_AVGS 4096 -L h.m3z h.lta w.mgh p.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-20: the voxels of whole numbers count, so that the ventricles grow; FreeSurfer's histograms stay empty"
+    }
+   }
+  },
+  {
+   "id": "small-ventricles-likelihood",
+   "category": "options",
+   "description": "-levels 1 -N 0 -VF v.txt -bigventricles -MIN_AVGS 16384 -LIKELIHOOD .5 wf.mgh w.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-map",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -MAP .5 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-distance",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -DIST 1 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-area",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -area 1 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-area-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -area 1 -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-distance-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -DIST 1 -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-terms-together",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -MAP .5 -DIST 1 -area 1 -LIKELIHOOD .2 -L h.m3z identity.nofile h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2327: near the image's faces the slope at the node itself; FreeSurfer takes another place's, or none"
+    }
+   }
+  },
+  {
+   "id": "small-three-levels",
+   "category": "options",
+   "description": "-levels 3 -N 5 -FIXED -VF v.txt -T h.lta g.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-likelihood",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -LIKELIHOOD .5 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2327: near the image's faces the slope at the node itself; FreeSurfer takes another place's, or none"
+    }
+   }
+  },
+  {
+   "id": "small-likelihood-alone",
+   "category": "options",
+   "description": "-levels 2 -N 2 -FIXED -VF v.txt -LL 0 -LIKELIHOOD .5 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2327: near the image's faces the slope at the node itself; FreeSurfer takes another place's, or none"
+    }
+   }
+  },
+  {
+   "id": "small-two-likelihoods",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -LIKELIHOOD .5 -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-likelihoods-control-points",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -LIKELIHOOD .5 -TWM points.dat -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-control-points",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -TWM points.dat -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-control-points-blurred",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -B 1 -TWM points.dat -T h.lta dim.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-control-points-tissue",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -FLASH_PARMS fp.txt -TR 20 -TE 3 -ALPHA 30 -TWM points.dat -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-relabelled",
+   "category": "options",
+   "description": "-levels 2 -N 2 -FIXED -RELABEL 1 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-relabelled-later",
+   "category": "options",
+   "description": "-levels 2 -N 2 -FIXED -RELABEL_AVGS 64 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-reset",
+   "category": "options",
+   "description": "-levels 2 -N 1 -FIXED -RESET -RESET_AVGS 64 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-passes",
+   "category": "options",
+   "description": "-levels 2 -N 1 -FIXED -scale_smoothness 1 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-passes-ended",
+   "category": "options",
+   "description": "-levels 2 -N 1 -FIXED -scale_smoothness 1 -MIN_AVGS 100 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-levels-ended",
+   "category": "options",
+   "description": "-levels 4 -N 1 -FIXED -MIN_AVGS 16 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-unscaled",
+   "category": "options",
+   "description": "-levels 2 -N 1 -FIXED -scale_smoothness 0 -VF v.txt -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-folds-allowed",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -NEG 1 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-folds-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -NEG 1 -X turned.m3z h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2465: the border of an earlier morph's grid stays; FreeSurfer draws it inwards when it undoes folds"
+    }
+   }
+  },
+  {
+   "id": "small-zero-nodes",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -Z 0 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-no-blur",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -S 0 -T h.lta h.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-three",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta h.mgh h2.mgh h3.mgh three.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-own-variances",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -USEVAR -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-float",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta h.mgh h2f.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-map",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -MAP .5 -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-relabelled",
+   "category": "options",
+   "description": "-levels 2 -N 2 -FIXED -RELABEL 1 -VF v.txt -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-aligned",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align-after -write_gca q.gca -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-279: every input's means are fitted by their own histograms; FS-341: the second input's structures are found in images of bytes too"
+    }
+   }
+  },
+  {
+   "id": "small-two-aligned-before",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -align -secondpassrenorm -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-279: every input's means are fitted by their own histograms; FS-341: the second input's structures are found in images of bytes too"
+    }
+   }
+  },
+  {
+   "id": "small-two-sequence-new",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -cross-sequence-new -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-derivative",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta h.mgh x.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2328: an atlas of derivatives is refused; FreeSurfer goes on with the first image alone, or crashes"
+    }
+   }
+  },
+  {
+   "id": "small-derivatives",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -T h.lta h.mgh xyz.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2328: an atlas of derivatives is refused; FreeSurfer goes on with the first image alone, or crashes"
+    }
+   }
+  },
+  {
+   "id": "small-derivative-aligned",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -align-after -T h.lta h.mgh x.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2328: an atlas of derivatives is refused; FreeSurfer goes on with the first image alone, or crashes"
+    }
+   }
+  },
+  {
+   "id": "small-derivatives-of-two",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh h2.mgh pairs.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2328: an atlas of derivatives is refused; FreeSurfer goes on with the first image alone, or crashes"
+    }
+   }
+  },
+  {
+   "id": "small-two-flash",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -VF v.txt -FLASH -T h.lta t.mgh t.mgh pd.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-for-one",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh h2.mgh a.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-two-inserted",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -INSERT 17 100 20 30 30 2 -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2325: the structure's inputs vary by themselves; FreeSurfer's covariance has no inverse"
+    }
+   }
+  },
+  {
+   "id": "small-two-inserted-aligned",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -align -INSERT 17 100 20 30 30 2 -write_gca q.gca -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2325: the structure's inputs vary by themselves; FreeSurfer's covariance has no inverse"
+    }
+   }
+  },
+  {
+   "id": "small-two-intensities",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -RENORM r.txt -T h.lta h.mgh h2.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-one-of-two",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh two.gca o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-plain-file",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh a.gca o.m3d",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-volume-mgz",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh a.gca o.mgz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-volume-nifti",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh a.gca o.nii.gz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-volume-given",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -L h.m3z identity.nofile h.mgh a.gca o.mgz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-another-ending",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh a.gca o.xyz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2326: a name that is no morph's is refused at once; FreeSurfer registers, writes nothing and ends with status 0"
+    }
+   }
+  },
+  {
+   "id": "small-no-folder",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh a.gca none/o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-no-folder-volume",
+   "category": "options",
+   "description": "-levels 1 -N 2 -FIXED -T h.lta h.mgh a.gca none/o.mgz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-856: a volume that cannot be written gives its status; FreeSurfer's is 0"
+    }
+   }
+  },
+  {
+   "id": "small-inverse",
+   "category": "options",
+   "description": "-invert-and-save h.m3z o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-volume",
+   "category": "options",
+   "description": "-invert-and-save h.m3z o.mgz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-nifti",
+   "category": "options",
+   "description": "-invert-and-save h.m3z o.nii.gz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-another-ending",
+   "category": "options",
+   "description": "-invert-and-save h.m3z o.xyz",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "3/3",
+     "reason": "FS-2326: a name that is no morph's is refused at once; FreeSurfer registers, writes nothing and ends with status 0"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-of-a-volume",
+   "category": "options",
+   "description": "-invert-and-save h.mgh o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-of-a-transform",
+   "category": "options",
+   "description": "-invert-and-save h.lta o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-missing",
+   "category": "options",
+   "description": "-invert-and-save none.m3z o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "small-inverse-no-folder",
+   "category": "options",
+   "description": "-invert-and-save h.m3z none/o.m3z",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "2/2",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "inverse",
+   "category": "options",
+   "description": "a morph of 32³ nodes on 64³ voxels",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "inverse-past-the-faces",
+   "category": "options",
+   "description": "the same spread out: a third of its nodes past the volume's faces",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "inverse-compressed",
+   "category": "options",
+   "description": "the same, written compressed",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "4/4",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "threads",
+   "category": "options",
+   "description": "1, 2, 3 and 8 threads; the Python function",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "6/6",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/inserted-two-aligned",
+   "category": "random",
+   "description": "-INSERT with two images: the first image's mean and variance alone; -align's context judged on the first image",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "corrected: FS-2325, FS-2460, FS-279, FS-341"
+    }
+   }
+  },
+  {
+   "id": "difftest/likelihoods-and-points",
+   "category": "random",
+   "description": "-LIKELIHOOD of two images ends the program after -TWM's points are written",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "both-error",
+     "verdict": "both-reject",
+     "checks": "1/1",
+     "reason": "exit 253: error: vector-based likelihood not written yet"
+    }
+   }
+  },
+  {
+   "id": "difftest/lobe-barrier-earlier-morph",
+   "category": "random",
+   "description": "-TL with an earlier morph: the grid's border has no volumes in either registration",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "corrected: FS-2323"
+    }
+   }
+  },
+  {
+   "id": "difftest/lobe-map-earlier-morph",
+   "category": "random",
+   "description": "-TL with an earlier morph: the whole brain keeps -MAP's densities",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "corrected: FS-2323"
+    }
+   }
+  },
+  {
+   "id": "difftest/map-at-label-nodes",
+   "category": "random",
+   "description": "-MAP's energy leaves the label nodes out, so the steps end where FreeSurfer's do",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/points-before-the-tissue-file",
+   "category": "random",
+   "description": "-TWM's voxels are set from the atlas before -FLASH_PARMS",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/points-blurred",
+   "category": "random",
+   "description": "-B blurs the voxels that -TWM sets",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/relief-taken-back",
+   "category": "random",
+   "description": "-uncompress: a step whose relief took its last round back is tried again",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/right-every-size",
+   "category": "random",
+   "description": "-RH: the energy along a step has two minima, every size is tried",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/right-with-a-morph",
+   "category": "random",
+   "description": "-RH's line with an earlier morph: after the morph is read, through its inverse",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/subjects-no-resemblance",
+   "category": "random",
+   "description": "-histo-norm on an image whose values no subject has: a likeness of 0, not a NaN",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "corrected",
+     "verdict": "d13",
+     "checks": "1/1",
+     "reason": "corrected: FS-1354, FS-1355"
+    }
+   }
+  },
+  {
+   "id": "difftest/tissue-means",
+   "category": "random",
+   "description": "-cross-sequence-new: the scale between two tissues in double precision",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  },
+  {
+   "id": "difftest/ventricles-likelihood",
+   "category": "random",
+   "description": "-LIKELIHOOD counts in the ventricles' registration too, and its search tries every size",
+   "command": "",
+   "results": {
+    "clean-room": {
+     "outcome": "pass",
+     "verdict": "bit-identical",
+     "checks": "1/1",
+     "reason": "FreeSurfer's morph, files and lines, every one, in `reproduce`"
+    }
+   }
+  }
+ ],
+ "cases_total": 201,
+ "tables": [
+  {
+   "id": "trial",
+   "title": "Seven registrations of each of six heads, the clean room against the original: FreeSurfer mri_ca_register 8.2.0",
+   "columns": [
+    {
+     "label": "Head"
+    },
+    {
+     "label": "fix: from FreeSurfer's morph, mean in the brain",
+     "num": true
+    },
+    {
+     "label": "limit",
+     "num": true
+    },
+    {
+     "label": "95 % of the nodes within",
+     "num": true
+    },
+    {
+     "label": "limit",
+     "num": true
+    },
+    {
+     "label": "voxels with the same label after it",
+     "num": true
+    },
+    {
+     "label": "reproduce: FreeSurfer's morph, every bit",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "ds000005-sub-01",
+     "sub": "an adult, 3 T",
+     "cells": [
+      {
+       "text": "0.43 mm"
+      },
+      {
+       "text": "0.63 mm"
+      },
+      {
+       "text": "1.20 mm"
+      },
+      {
+       "text": "1.67 mm"
+      },
+      {
+       "text": "99.8 %"
+      },
+      {
+       "text": "7 of 7"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "ds000228-sub-pixar008",
+     "sub": "a child of three and a half years",
+     "cells": [
+      {
+       "text": "0.41 mm"
+      },
+      {
+       "text": "0.58 mm"
+      },
+      {
+       "text": "1.53 mm"
+      },
+      {
+       "text": "2.12 mm"
+      },
+      {
+       "text": "99.8 %"
+      },
+      {
+       "text": "7 of 7"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "ds002422-sub-02",
+     "sub": "an adult, 1.5 T",
+     "cells": [
+      {
+       "text": "0.47 mm"
+      },
+      {
+       "text": "0.75 mm"
+      },
+      {
+       "text": "1.61 mm"
+      },
+      {
+       "text": "2.63 mm"
+      },
+      {
+       "text": "99.6 %"
+      },
+      {
+       "text": "7 of 7"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "ds004173-sub-603309",
+     "sub": "an adult, still",
+     "cells": [
+      {
+       "text": "0.45 mm"
+      },
+      {
+       "text": "0.82 mm"
+      },
+      {
+       "text": "1.22 mm"
+      },
+      {
+       "text": "2.31 mm"
+      },
+      {
+       "text": "99.6 %"
+      },
+      {
+       "text": "5 of 7"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "ds005003-sub-RS001",
+     "sub": "an adult with a glioma",
+     "cells": [
+      {
+       "text": "0.55 mm"
+      },
+      {
+       "text": "0.87 mm"
+      },
+      {
+       "text": "1.70 mm"
+      },
+      {
+       "text": "2.69 mm"
+      },
+      {
+       "text": "99.6 %"
+      },
+      {
+       "text": "7 of 7"
+      }
+     ],
+     "verdict": "within-variability"
+    },
+    {
+     "head": "ds005454-sub-16",
+     "sub": "an adult, multiband",
+     "cells": [
+      {
+       "text": "0.32 mm"
+      },
+      {
+       "text": "0.43 mm"
+      },
+      {
+       "text": "0.86 mm"
+      },
+      {
+       "text": "1.19 mm"
+      },
+      {
+       "text": "99.8 %"
+      },
+      {
+       "text": "7 of 7"
+      }
+     ],
+     "verdict": "within-variability"
+    }
+   ],
+   "note": "recon-all's call on each head as recorded and on six copies with a quarter of the voxels one unit brighter or darker, each run against FreeSurfer's on the same input; the averages of the seven. The limits were set before the first trial: FreeSurfer's own runs of this kind, the average distance of two of them and a 95 % margin. The labels are `mri_ca_label`'s, from both morphs."
+  },
+  {
+   "id": "quiet",
+   "title": "Seconds on a quiet machine, the clean room beside the original: FreeSurfer `mri_ca_register` 8.2.0",
+   "columns": [
+    {
+     "label": "recon-all's call on ds000005"
+    },
+    {
+     "label": "FreeSurfer, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "8 threads",
+     "num": true
+    },
+    {
+     "label": "clean room, 1 thread",
+     "num": true
+    },
+    {
+     "label": "4 threads",
+     "num": true
+    },
+    {
+     "label": "8 threads",
+     "num": true
+    },
+    {
+     "label": "faster, on 1",
+     "num": true
+    },
+    {
+     "label": "on 8",
+     "num": true
+    }
+   ],
+   "rows": [
+    {
+     "head": "Mri_ca_register",
+     "sub": "step 15",
+     "cells": [
+      {
+       "text": "3862"
+      },
+      {
+       "text": "1750"
+      },
+      {
+       "text": "1449"
+      },
+      {
+       "text": "110"
+      },
+      {
+       "text": "37.0"
+      },
+      {
+       "text": "27.6"
+      },
+      {
+       "text": "35 times"
+      },
+      {
+       "text": "52 times"
+      }
+     ]
+    }
+   ],
+   "note": "Seconds for the whole program on one machine (16 cores, AMD Ryzen 9 7945HX) with nothing else to do, 2026-12-28: every step once, by FreeSurfer's program and by the clean room (its default mode) from the same files, on 1, 4 and 8 threads. The times are taken to a tenth of a second, so no factor is given where the clean room needs less than half of one."
+  }
+ ],
+ "examples": [
+  {
+   "id": "morph-ds000005",
+   "title": "recon-all's call on ds000005: the hippocampus",
+   "summary": "The atlas knows how bright each structure is and where it usually lies. The linear transform lays the head on it as a whole; the morph then moves every node of the atlas by itself, 4.4 mm on average here, but never so that two change places.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds000005, sub-01 (PDDL-1.0): an adult, 3 T; shown inside the brain mask"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 15 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_ca_register -nobigventricles -T transforms/talairach.lta -align-after -mask brainmask.mgz norm.mgz RB_all_2020-01-02.gca transforms/talairach.m3z`"
+    },
+    {
+     "label": "The answer",
+     "text": "`talairach.m3z`: for each of 128 × 128 × 128 nodes of the atlas, 2 mm apart, a place in the head. The panels show the head's brightness at those places, to a whole number, and how far each lies from where the linear transform alone puts the node, to a twentieth of a millimetre"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_ca_register took 3659.7 s on 4 threads in recon-all's own run. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `b670a8377` (sha256 53b864a9113adb81…); the clean room: larmorx built from commit `ec53813f5` (sha256 98b99a688ee82982…)"
+    },
+    {
+     "label": "Grid",
+     "text": "the atlas's nodes, 2 mm apart, those around the brain"
+    }
+   ],
+   "grid": {
+    "shape": [
+     83,
+     99,
+     90
+    ],
+    "spacing": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      105
+     ],
+     [
+      0,
+      0,
+      -1,
+      109
+     ],
+     [
+      0,
+      1,
+      0,
+      7
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      2.0,
+      0.0,
+      0.0,
+      -82.0
+     ],
+     [
+      0.0,
+      2.0,
+      0.0,
+      -114.0
+     ],
+     [
+      0.0,
+      0.0,
+      2.0,
+      -90.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     128,
+     128,
+     128
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "mask": {
+    "blob": "de8084b1ef88ef4be328558b.bin",
+    "dtype": "u1",
+    "bytes": 10823
+   },
+   "outputs": [
+    {
+     "id": "head",
+     "label": "the head on the atlas's grid",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 111.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 161.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    },
+    {
+     "id": "way",
+     "label": "how far the node moved from its linear place",
+     "unit": "mm",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.6499999761581421,
+       "hi": 11.699999809265137
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.10000000149011612,
+       "hi": 17.350000381469727
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "linear",
+     "role": "input",
+     "label": "the start: the linear transform alone",
+     "sub": "norm.mgz carried onto the atlas's grid by talairach.lta",
+     "arrays": {
+      "head": {
+       "blob": "44484e11a601f07701c2bc74.bin",
+       "dtype": "u1",
+       "bytes": 228297
+      },
+      "way": {
+       "blob": "e410fbcab76e6d2f086b9691.bin",
+       "dtype": "f4",
+       "bytes": 2889
+      }
+     },
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_ca_register 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "head": {
+       "blob": "5cbc0152b1e8a2f26f679542.bin",
+       "dtype": "u1",
+       "bytes": 230550
+      },
+      "way": {
+       "blob": "ed73071b8c11bb5c0c53d755.bin",
+       "dtype": "f4",
+       "bytes": 508503
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       111.0
+      ],
+      "way": [
+       0.6499999761581421,
+       11.699999809265137
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "fs-moved",
+     "role": "original",
+     "label": "FreeSurfer mri_ca_register 8.2.0",
+     "sub": "the same head, a quarter of its voxels one unit brighter or darker",
+     "arrays": {
+      "head": {
+       "blob": "f2273416e6166081a6154fbe.bin",
+       "dtype": "u1",
+       "xor": "fs:head",
+       "zero": false,
+       "bytes": 160692
+      },
+      "way": {
+       "blob": "538edc1eda2ee340fe63ff7f.bin",
+       "dtype": "f4",
+       "bytes": 505863
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       111.0
+      ],
+      "way": [
+       0.699999988079071,
+       10.899999618530273
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "head": {
+       "same": "fs:head",
+       "dtype": "u1"
+      },
+      "way": {
+       "same": "fs:way",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       111.0
+      ],
+      "way": [
+       0.6499999761581421,
+       11.699999809265137
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "head": {
+       "blob": "c58a0f909741ba9e7cbfe4f1.bin",
+       "dtype": "u1",
+       "xor": "fs-moved:head",
+       "zero": false,
+       "bytes": 110909
+      },
+      "way": {
+       "blob": "3ff376755cce0687468b34f3.bin",
+       "dtype": "f4",
+       "xor": "fs-moved:way",
+       "zero": false,
+       "bytes": 484086
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       111.0
+      ],
+      "way": [
+       0.699999988079071,
+       11.050000190734863
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "head": {
+       "same": "fs:head",
+       "dtype": "u1"
+      },
+      "way": {
+       "same": "fs:way",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       111.0
+      ],
+      "way": [
+       0.6499999761581421,
+       11.699999809265137
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mri_ca_register 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 161.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      },
+      "way": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 17.350000381469727,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      },
+      "way": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same place for every one of the 2,097,152 nodes, to the last bit."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mri_ca_register 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 184637,
+       "share": 0.08804178237915039,
+       "max_abs": 111.0,
+       "at": [
+        58,
+        82,
+        62
+       ],
+       "a_at": 24.0,
+       "b_at": 135.0,
+       "rms": 1.4456582145652006,
+       "range": 161.0,
+       "max_rel_range": 0.6894409937888198,
+       "one_minus_ncc": 0.0018628137657499119,
+       "at_display": [
+        47,
+        55,
+        27
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 252375,
+       "share": 0.12034177780151367,
+       "max_abs": 6.549999713897705,
+       "at": [
+        48,
+        45,
+        29
+       ],
+       "a_at": 11.149999618530273,
+       "b_at": 4.599999904632568,
+       "rms": 0.17488179637125112,
+       "range": 17.350000381469727,
+       "max_rel_range": 0.3775215890423428,
+       "one_minus_ncc": 0.004993804357040542,
+       "at_display": [
+        57,
+        22,
+        64
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 111.0,
+       "at": [
+        47,
+        55,
+        27
+       ],
+       "a": 24.0,
+       "b": 135.0,
+       "differ": 184065
+      },
+      "way": {
+       "max_abs": 6.549999713897705,
+       "at": [
+        57,
+        22,
+        64
+       ],
+       "a": 11.149999618530273,
+       "b": 4.599999904632568,
+       "differ": 252375
+      }
+     },
+     "verdict": "within-variability",
+     "reason": "0.57 mm apart on average in the brain, no farther than FreeSurfer's own runs from each other when the head's voxels change by one unit (0.22 to 0.62 mm). A registration makes some 500 steps, and the size of each hangs on the last digits of sums over two million nodes."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_ca_register 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 161.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      },
+      "way": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 17.350000381469727,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      },
+      "way": {
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same place for every one of the 2,097,152 nodes, to the last bit."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 184637,
+       "share": 0.08804178237915039,
+       "max_abs": 111.0,
+       "at": [
+        58,
+        82,
+        62
+       ],
+       "a_at": 24.0,
+       "b_at": 135.0,
+       "rms": 1.4456582145652006,
+       "range": 161.0,
+       "max_rel_range": 0.6894409937888198,
+       "one_minus_ncc": 0.0018628137657499119,
+       "at_display": [
+        47,
+        55,
+        27
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 252375,
+       "share": 0.12034177780151367,
+       "max_abs": 6.549999713897705,
+       "at": [
+        48,
+        45,
+        29
+       ],
+       "a_at": 11.149999618530273,
+       "b_at": 4.599999904632568,
+       "rms": 0.17488179637125112,
+       "range": 17.350000381469727,
+       "max_rel_range": 0.3775215890423428,
+       "one_minus_ncc": 0.004993804357040542,
+       "at_display": [
+        57,
+        22,
+        64
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 111.0,
+       "at": [
+        47,
+        55,
+        27
+       ],
+       "a": 24.0,
+       "b": 135.0,
+       "differ": 184065
+      },
+      "way": {
+       "max_abs": 6.549999713897705,
+       "at": [
+        57,
+        22,
+        64
+       ],
+       "a": 11.149999618530273,
+       "b": 4.599999904632568,
+       "differ": 252375
+      }
+     },
+     "verdict": "within-variability",
+     "reason": "0.57 mm apart on average in the brain, no farther than FreeSurfer's own runs from each other when the head's voxels change by one unit (0.22 to 0.62 mm). A registration makes some 500 steps, and the size of each hangs on the last digits of sums over two million nodes."
+    },
+    {
+     "id": "fs-moved-fs",
+     "a": "fs-moved",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mri_ca_register 8.2.0: a head changed by one unit − the head",
+     "role_label": "the original against itself: the yardstick",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 192427,
+       "share": 0.09175634384155273,
+       "max_abs": 122.0,
+       "at": [
+        59,
+        84,
+        62
+       ],
+       "a_at": 134.0,
+       "b_at": 12.0,
+       "rms": 1.5416728698330737,
+       "range": 161.0,
+       "max_rel_range": 0.7577639751552795,
+       "one_minus_ncc": 0.002119526921454655,
+       "at_display": [
+        46,
+        55,
+        25
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 254971,
+       "share": 0.12157964706420898,
+       "max_abs": 7.450000166893005,
+       "at": [
+        57,
+        81,
+        63
+       ],
+       "a_at": 8.800000190734863,
+       "b_at": 1.350000023841858,
+       "rms": 0.19203612726308303,
+       "range": 17.350000381469727,
+       "max_rel_range": 0.4293948128583218,
+       "one_minus_ncc": 0.005813181974734107,
+       "at_display": [
+        48,
+        56,
+        28
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 122.0,
+       "at": [
+        46,
+        55,
+        25
+       ],
+       "a": 134.0,
+       "b": 12.0,
+       "differ": 191795
+      },
+      "way": {
+       "max_abs": 7.450000166893005,
+       "at": [
+        48,
+        56,
+        28
+       ],
+       "a": 8.800000190734863,
+       "b": 1.350000023841858,
+       "differ": 254971
+      }
+     },
+     "verdict": null,
+     "reason": "0.61 mm apart on average in the brain. A quarter of the head's voxels are one unit brighter or darker, less than a scanner's noise; every two of FreeSurfer's seven runs of this kind lie 0.22 to 0.62 mm apart."
+    },
+    {
+     "id": "fs-linear",
+     "a": "fs",
+     "b": "linear",
+     "kind": "effect",
+     "label": "FreeSurfer mri_ca_register 8.2.0 − its start",
+     "port": "original",
+     "links": [],
+     "verdict": null,
+     "role_label": "the original against its start: what the morph changed",
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 264999,
+       "share": 0.12636137008666992,
+       "max_abs": 135.0,
+       "at": [
+        73,
+        78,
+        86
+       ],
+       "a_at": 142.0,
+       "b_at": 7.0,
+       "rms": 8.061546446722918,
+       "range": 160.0,
+       "max_rel_range": 0.84375,
+       "one_minus_ncc": 0.059210665176105036,
+       "at_display": [
+        32,
+        79,
+        31
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 276070,
+       "share": 0.13164043426513672,
+       "max_abs": 17.350000381469727,
+       "at": [
+        82,
+        47,
+        70
+       ],
+       "a_at": 17.350000381469727,
+       "b_at": 0.0,
+       "rms": 1.7846292633452314,
+       "range": 0.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 1.0,
+       "at_display": [
+        23,
+        63,
+        62
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 135.0,
+       "at": [
+        32,
+        79,
+        31
+       ],
+       "a": 142.0,
+       "b": 7.0,
+       "differ": 259440
+      },
+      "way": {
+       "max_abs": 17.350000381469727,
+       "at": [
+        23,
+        63,
+        62
+       ],
+       "a": 17.350000381469727,
+       "b": 0.0,
+       "differ": 276070
+      }
+     },
+     "reason": "What the program does: the linear transform lays the whole head on the atlas, the morph then moves each node on its own, some millimetres, to where the head's brightness fits the structure the atlas has there.",
+     "range": {
+      "head": 58.0,
+      "way": 9.899999618530273
+     }
+    }
+   ],
+   "default": {
+    "output": "head",
+    "plane": "coronal",
+    "voxel": [
+     30,
+     50,
+     34
+    ],
+    "panels": [
+     "linear",
+     "fs",
+     "replica",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-linear",
+     "fs-moved-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "replica-fs"
+    ],
+    "compare": {
+     "a": "linear",
+     "b": "fs"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "coronal",
+    "slice": 50,
+    "aspect": 0.92222,
+    "panels": {
+     "linear": "7971cb28e16d4c4cc7163cda.webp",
+     "fs": "20ce6dc3e6b3902a31eb1ac6.webp",
+     "replica": "20ce6dc3e6b3902a31eb1ac6.webp",
+     "clean-fix": "1523a35b71c5c75f144b1b72.webp"
+    },
+    "diffs": {
+     "fs-linear": "7bb6227a5c98e3901dcd0b11.webp",
+     "fs-moved-fs": "39fd376e4df3cb4de9dbf2c0.webp",
+     "clean-fix-fs": "37d57b9262a9d2d29dd720fe.webp"
+    },
+    "ranges": {
+     "fs-linear": 122.0,
+     "fs-moved-fs": 122.0,
+     "clean-fix-fs": 122.0
+    },
+    "caption": "Coronal slice 51 of 99; the crosshair in the structure named above."
+   },
+   "chain": null,
+   "tables": [
+    {
+     "id": "morph-ds000005-structures",
+     "title": "How far the nodes of each structure move, and how far apart the morphs put them: FreeSurfer mri_ca_register 8.2.0",
+     "columns": [
+      {
+       "label": "Structure of the atlas"
+      },
+      {
+       "label": "the morph's way from the linear place",
+       "num": true
+      },
+      {
+       "label": "FreeSurfer: a head changed by one unit",
+       "num": true
+      },
+      {
+       "label": "clean room, fix, from FreeSurfer",
+       "num": true
+      },
+      {
+       "label": "clean room, reproduce",
+       "num": true
+      }
+     ],
+     "rows": [
+      {
+       "head": "Hippocampus",
+       "sub": "1,096 nodes",
+       "cells": [
+        {
+         "text": "3.11 mm"
+        },
+        {
+         "text": "0.65 mm"
+        },
+        {
+         "text": "0.59 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Amygdala",
+       "sub": "434 nodes",
+       "cells": [
+        {
+         "text": "1.96 mm"
+        },
+        {
+         "text": "0.42 mm"
+        },
+        {
+         "text": "0.37 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Thalamus",
+       "sub": "2,634 nodes",
+       "cells": [
+        {
+         "text": "2.72 mm"
+        },
+        {
+         "text": "0.28 mm"
+        },
+        {
+         "text": "0.23 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Caudate",
+       "sub": "1,008 nodes",
+       "cells": [
+        {
+         "text": "3.71 mm"
+        },
+        {
+         "text": "0.39 mm"
+        },
+        {
+         "text": "0.34 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Putamen",
+       "sub": "1,629 nodes",
+       "cells": [
+        {
+         "text": "3.12 mm"
+        },
+        {
+         "text": "0.39 mm"
+        },
+        {
+         "text": "0.31 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Pallidum",
+       "sub": "703 nodes",
+       "cells": [
+        {
+         "text": "3.05 mm"
+        },
+        {
+         "text": "0.39 mm"
+        },
+        {
+         "text": "0.34 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Lateral ventricles",
+       "sub": "2,192 nodes",
+       "cells": [
+        {
+         "text": "3.86 mm"
+        },
+        {
+         "text": "0.41 mm"
+        },
+        {
+         "text": "0.36 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "White matter of the cerebrum",
+       "sub": "79,708 nodes",
+       "cells": [
+        {
+         "text": "5.03 mm"
+        },
+        {
+         "text": "0.63 mm"
+        },
+        {
+         "text": "0.59 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Cortex of the cerebrum",
+       "sub": "75,776 nodes",
+       "cells": [
+        {
+         "text": "4.87 mm"
+        },
+        {
+         "text": "0.68 mm"
+        },
+        {
+         "text": "0.67 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Cerebellum",
+       "sub": "25,578 nodes",
+       "cells": [
+        {
+         "text": "3.59 mm"
+        },
+        {
+         "text": "0.50 mm"
+        },
+        {
+         "text": "0.42 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Brain stem",
+       "sub": "3,475 nodes",
+       "cells": [
+        {
+         "text": "1.94 mm"
+        },
+        {
+         "text": "0.69 mm"
+        },
+        {
+         "text": "0.34 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      }
+     ],
+     "note": "Averages over the nodes that the atlas gives the structure's label. The third column is the yardstick: FreeSurfer's program on the same head with a quarter of its voxels one unit brighter or darker, against its own run on the head itself."
+    }
+   ],
+   "metrics_note": "Δ is A − B on the atlas's grid, over all its 2,097,152 nodes, not only those shown. The verdicts are decided by the nodes' places themselves, as the files hold them, not by the brightness found there.",
+   "provenance": [
+    "Data: OpenNeuro ds000005, sub-01, PDDL-1.0",
+    "Inputs: fs/talairach.m3z (sha256 be5c7199408386cb…); fs-moved/talairach.m3z (sha256 cce006ad605e1ead…); norm.mgz (sha256 8ec0b36e966e138a…); brainmask.mgz (sha256 8c944c6116014db9…); talairach.lta (sha256 ccd655c7f5ed9bc0…)",
+    "Runs: figures cache entry `freesurfer-mri-ca-register/morph-ds000005-sub-01-classic`, computed 2026-12-30T12:31:08+00:00 with larmorx `93509f6131e3`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `b670a8377` (sha256 53b864a9113adb81…); the clean room: larmorx built from commit `ec53813f5` (sha256 98b99a688ee82982…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "linear",
+     "fs",
+     "fs-moved",
+     "replica",
+     "clean-fix",
+     "clean"
+    ],
+    "diffs": [
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-fix-clean",
+     "fs-moved-fs",
+     "fs-linear"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-moved-fs"
+      ]
+     ],
+     [
+      "The original against its start: what the morph changed",
+      [
+       "fs-linear"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "With `reproduce` both ports put every node where FreeSurfer puts it. By default the clean room goes a quicker way, and its morph lies 0.57 mm from FreeSurfer's on average in the brain. That is as near as FreeSurfer's program comes to itself: when a quarter of the head's voxels change by one unit, its own morphs lie 0.22 to 0.62 mm apart.",
+    "verdicts": [
+     {
+      "diff": "replica-fs",
+      "port": "replica",
+      "verdict": "bit-identical",
+      "mode": "reproduce"
+     },
+     {
+      "diff": "clean-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical",
+      "mode": "reproduce"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "within-variability",
+      "mode": "fix"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds000005"
+   ]
+  },
+  {
+   "id": "morph-ds002422",
+   "title": "A head with large ventricles",
+   "summary": "The atlas's ventricles are those of an average head; this head's hold 154 mL, several times as much. The nodes around them have a long way to go, 6.8 mm on average over the brain.",
+   "facts": [
+    {
+     "label": "Data",
+     "text": "OpenNeuro ds002422, sub-02 (CC0-1.0): an adult, 1.5 T; shown inside the brain mask"
+    },
+    {
+     "label": "Step",
+     "text": "recon-all's step 15 on this head (classic stream), its folder rebuilt as it was before the step"
+    },
+    {
+     "label": "Command",
+     "text": "`mri_ca_register -nobigventricles -T transforms/talairach.lta -align-after -mask brainmask.mgz norm.mgz RB_all_2020-01-02.gca transforms/talairach.m3z`"
+    },
+    {
+     "label": "The answer",
+     "text": "`talairach.m3z`: for each of 128 × 128 × 128 nodes of the atlas, 2 mm apart, a place in the head. The panels show the head's brightness at those places, to a whole number, and how far each lies from where the linear transform alone puts the node, to a twentieth of a millimetre"
+    },
+    {
+     "label": "Seconds",
+     "text": "FreeSurfer's mri_ca_register took 3586.7 s on 4 threads in recon-all's own run. The ports beside it, the programs in turns on one machine: [speed](#speed)"
+    },
+    {
+     "label": "Programs",
+     "text": "FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `b670a8377` (sha256 53b864a9113adb81…); the clean room: larmorx built from commit `ec53813f5` (sha256 98b99a688ee82982…)"
+    },
+    {
+     "label": "Grid",
+     "text": "the atlas's nodes, 2 mm apart, those around the brain"
+    }
+   ],
+   "grid": {
+    "shape": [
+     80,
+     97,
+     86
+    ],
+    "spacing": [
+     2.0,
+     2.0,
+     2.0
+    ],
+    "to_file": [
+     [
+      -1,
+      0,
+      0,
+      103
+     ],
+     [
+      0,
+      0,
+      -1,
+      103
+     ],
+     [
+      0,
+      1,
+      0,
+      8
+     ],
+     [
+      0,
+      0,
+      0,
+      1
+     ]
+    ],
+    "affine": [
+     [
+      2.0,
+      0.0,
+      0.0,
+      -78.0
+     ],
+     [
+      0.0,
+      2.0,
+      0.0,
+      -112.0
+     ],
+     [
+      0.0,
+      0.0,
+      2.0,
+      -78.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "file_shape": [
+     128,
+     128,
+     128
+    ],
+    "orientation": "RAS (shown in neurological convention: the subject's left on the left)"
+   },
+   "view": {
+    "kind": "slices",
+    "voxel": [
+     38,
+     53,
+     49
+    ],
+    "planes": {
+     "axial": {
+      "index": 49,
+      "box": [
+       3,
+       5,
+       73,
+       88
+      ],
+      "offset": 0,
+      "outside_mask": 0
+     },
+     "coronal": {
+      "index": 53,
+      "box": [
+       2,
+       12,
+       74,
+       70
+      ],
+      "offset": 6424,
+      "outside_mask": 0
+     },
+     "sagittal": {
+      "index": 38,
+      "box": [
+       2,
+       2,
+       93,
+       81
+      ],
+      "offset": 11604,
+      "outside_mask": 0
+     }
+    },
+    "per_volume": 19137
+   },
+   "mask": {
+    "blob": "ffd3157e3fb23d0b10e45e4b.bin",
+    "dtype": "u1",
+    "bytes": 548
+   },
+   "outputs": [
+    {
+     "id": "head",
+     "label": "the head on the atlas's grid",
+     "unit": "",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 0.0,
+       "hi": 109.0
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.0,
+       "hi": 187.0
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    },
+    {
+     "id": "way",
+     "label": "how far the node moved from its linear place",
+     "unit": "mm",
+     "windows": [
+      {
+       "id": "brain",
+       "label": "brain, 0.5–99.5 %",
+       "lo": 1.0499999523162842,
+       "hi": 17.100000381469727
+      },
+      {
+       "id": "full",
+       "label": "full range",
+       "lo": 0.10000000149011612,
+       "hi": 24.100000381469727
+      },
+      {
+       "id": "own",
+       "label": "each image's own 0.5–99.5 %",
+       "lo": 0,
+       "hi": 1
+      }
+     ]
+    }
+   ],
+   "panels": [
+    {
+     "id": "linear",
+     "role": "input",
+     "label": "the start: the linear transform alone",
+     "sub": "norm.mgz carried onto the atlas's grid by talairach.lta",
+     "arrays": {
+      "head": {
+       "blob": "b6a8505b3fdf0f2fb64b44fb.bin",
+       "dtype": "u1",
+       "bytes": 10696
+      },
+      "way": {
+       "blob": "d929acaa4df96dd55da8795f.bin",
+       "dtype": "f4",
+       "bytes": 97
+      }
+     },
+     "port": "input"
+    },
+    {
+     "id": "fs",
+     "role": "original",
+     "label": "FreeSurfer mri_ca_register 8.2.0",
+     "sub": "the official build, 4 threads",
+     "arrays": {
+      "head": {
+       "blob": "8febdd48ac30d1b161ac32a7.bin",
+       "dtype": "u1",
+       "bytes": 11311
+      },
+      "way": {
+       "blob": "9f198f0e8b02c3407fb03831.bin",
+       "dtype": "f4",
+       "bytes": 28181
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       109.0
+      ],
+      "way": [
+       1.0499999523162842,
+       17.100000381469727
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "fs-moved",
+     "role": "original",
+     "label": "FreeSurfer mri_ca_register 8.2.0",
+     "sub": "the same head, a quarter of its voxels one unit brighter or darker",
+     "arrays": {
+      "head": {
+       "blob": "1e3121bdef1373303b3a5009.bin",
+       "dtype": "u1",
+       "xor": "fs:head",
+       "zero": false,
+       "bytes": 8054
+      },
+      "way": {
+       "blob": "ea5b513c00d077e543a715d6.bin",
+       "dtype": "f4",
+       "bytes": 28187
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       109.0
+      ],
+      "way": [
+       1.0499999523162842,
+       17.399999618530273
+      ]
+     },
+     "port": "original"
+    },
+    {
+     "id": "replica",
+     "role": "larmorx",
+     "label": "replica",
+     "sub": "larmorx-freesurfer, FreeSurfer's licence · reproduce · 4 threads",
+     "arrays": {
+      "head": {
+       "same": "fs:head",
+       "dtype": "u1"
+      },
+      "way": {
+       "same": "fs:way",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       109.0
+      ],
+      "way": [
+       1.0499999523162842,
+       17.100000381469727
+      ]
+     },
+     "port": "replica"
+    },
+    {
+     "id": "clean-fix",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · fix (the default) · 4 threads",
+     "arrays": {
+      "head": {
+       "blob": "f1ff5ee9f869586f3bb67d73.bin",
+       "dtype": "u1",
+       "xor": "fs:head",
+       "zero": false,
+       "bytes": 5934
+      },
+      "way": {
+       "blob": "198ec00febe199de0b934adf.bin",
+       "dtype": "f4",
+       "xor": "fs:way",
+       "zero": false,
+       "bytes": 24430
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       109.0
+      ],
+      "way": [
+       1.0,
+       17.149999618530273
+      ]
+     },
+     "port": "clean-room"
+    },
+    {
+     "id": "clean",
+     "role": "larmorx",
+     "label": "clean room",
+     "sub": "larmorx, Apache-2.0 · reproduce · 4 threads",
+     "arrays": {
+      "head": {
+       "same": "fs:head",
+       "dtype": "u1"
+      },
+      "way": {
+       "same": "fs:way",
+       "dtype": "f4"
+      }
+     },
+     "own": {
+      "head": [
+       0.0,
+       109.0
+      ],
+      "way": [
+       1.0499999523162842,
+       17.100000381469727
+      ]
+     },
+     "port": "clean-room"
+    }
+   ],
+   "diffs": [
+    {
+     "id": "replica-fs",
+     "a": "replica",
+     "b": "fs",
+     "kind": "main",
+     "label": "replica (reproduce, 4 threads) − FreeSurfer mri_ca_register 8.2.0",
+     "role_label": "the replica against the original",
+     "port": "replica",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 187.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      },
+      "way": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 24.100000381469727,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        5,
+        49
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      },
+      "way": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        5,
+        49
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same place for every one of the 2,097,152 nodes, to the last bit."
+    },
+    {
+     "id": "clean-fix-fs",
+     "a": "clean-fix",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (fix, 4 threads) − FreeSurfer mri_ca_register 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 119016,
+       "share": 0.056751251220703125,
+       "max_abs": 68.0,
+       "at": [
+        69,
+        58,
+        47
+       ],
+       "a_at": 26.0,
+       "b_at": 94.0,
+       "rms": 0.7996091126114006,
+       "range": 187.0,
+       "max_rel_range": 0.36363636363636365,
+       "one_minus_ncc": 0.0004715128647356549,
+       "at_display": [
+        34,
+        39,
+        45
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 194988,
+       "share": 0.09297752380371094,
+       "max_abs": 5.950000286102295,
+       "at": [
+        70,
+        57,
+        47
+       ],
+       "a_at": 7.099999904632568,
+       "b_at": 13.050000190734863,
+       "rms": 0.09102182031789159,
+       "range": 24.100000381469727,
+       "max_rel_range": 0.24688797476854799,
+       "one_minus_ncc": 0.000651855432284679,
+       "at_display": [
+        33,
+        39,
+        46
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 58.0,
+       "at": [
+        73,
+        44,
+        49
+       ],
+       "a": 64.0,
+       "b": 122.0,
+       "differ": 6650,
+       "plane": "axial"
+      },
+      "way": {
+       "max_abs": 2.6999988555908203,
+       "at": [
+        49,
+        38,
+        49
+       ],
+       "a": 24.649999618530273,
+       "b": 21.950000762939453,
+       "differ": 10596,
+       "plane": "axial"
+      }
+     },
+     "verdict": "within-variability",
+     "reason": "0.24 mm apart on average in the brain, no farther than FreeSurfer's own runs from each other when the head's voxels change by one unit (0.25 to 0.89 mm). A registration makes some 500 steps, and the size of each hangs on the last digits of sums over two million nodes."
+    },
+    {
+     "id": "clean-fs",
+     "a": "clean",
+     "b": "fs",
+     "kind": "main",
+     "label": "clean room (reproduce, 4 threads) − FreeSurfer mri_ca_register 8.2.0",
+     "role_label": "the clean room against the original",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 187.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      },
+      "way": {
+       "identical": true,
+       "voxels": 2097152,
+       "differ": 0,
+       "share": 0.0,
+       "max_abs": 0.0,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "a_at": 0.0,
+       "b_at": 0.0,
+       "rms": 0.0,
+       "range": 24.100000381469727,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 0.0,
+       "at_display": null
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        5,
+        49
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      },
+      "way": {
+       "max_abs": 0.0,
+       "at": [
+        3,
+        5,
+        49
+       ],
+       "a": 0.0,
+       "b": 0.0,
+       "differ": 0,
+       "plane": "axial"
+      }
+     },
+     "verdict": "bit-identical",
+     "reason": "The same place for every one of the 2,097,152 nodes, to the last bit."
+    },
+    {
+     "id": "clean-fix-clean",
+     "a": "clean-fix",
+     "b": "clean",
+     "kind": "check",
+     "label": "clean room: fix − reproduce",
+     "role_label": "the clean room against itself: fix and reproduce",
+     "port": "clean-room",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 119016,
+       "share": 0.056751251220703125,
+       "max_abs": 68.0,
+       "at": [
+        69,
+        58,
+        47
+       ],
+       "a_at": 26.0,
+       "b_at": 94.0,
+       "rms": 0.7996091126114006,
+       "range": 187.0,
+       "max_rel_range": 0.36363636363636365,
+       "one_minus_ncc": 0.0004715128647356549,
+       "at_display": [
+        34,
+        39,
+        45
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 194988,
+       "share": 0.09297752380371094,
+       "max_abs": 5.950000286102295,
+       "at": [
+        70,
+        57,
+        47
+       ],
+       "a_at": 7.099999904632568,
+       "b_at": 13.050000190734863,
+       "rms": 0.09102182031789159,
+       "range": 24.100000381469727,
+       "max_rel_range": 0.24688797476854799,
+       "one_minus_ncc": 0.000651855432284679,
+       "at_display": [
+        33,
+        39,
+        46
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 58.0,
+       "at": [
+        73,
+        44,
+        49
+       ],
+       "a": 64.0,
+       "b": 122.0,
+       "differ": 6650,
+       "plane": "axial"
+      },
+      "way": {
+       "max_abs": 2.6999988555908203,
+       "at": [
+        49,
+        38,
+        49
+       ],
+       "a": 24.649999618530273,
+       "b": 21.950000762939453,
+       "differ": 10596,
+       "plane": "axial"
+      }
+     },
+     "verdict": "within-variability",
+     "reason": "0.24 mm apart on average in the brain, no farther than FreeSurfer's own runs from each other when the head's voxels change by one unit (0.25 to 0.89 mm). A registration makes some 500 steps, and the size of each hangs on the last digits of sums over two million nodes."
+    },
+    {
+     "id": "fs-moved-fs",
+     "a": "fs-moved",
+     "b": "fs",
+     "kind": "variability",
+     "label": "FreeSurfer mri_ca_register 8.2.0: a head changed by one unit − the head",
+     "role_label": "the original against itself: the yardstick",
+     "port": "original",
+     "links": [],
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 184040,
+       "share": 0.08775711059570312,
+       "max_abs": 118.0,
+       "at": [
+        97,
+        54,
+        71
+       ],
+       "a_at": 2.0,
+       "b_at": 120.0,
+       "rms": 1.5089214773003277,
+       "range": 187.0,
+       "max_rel_range": 0.6310160427807486,
+       "one_minus_ncc": 0.001679985703791853,
+       "at_display": [
+        6,
+        63,
+        49
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 241825,
+       "share": 0.1153111457824707,
+       "max_abs": 6.850000381469727,
+       "at": [
+        69,
+        57,
+        48
+       ],
+       "a_at": 4.5,
+       "b_at": 11.350000381469727,
+       "rms": 0.18478581496277344,
+       "range": 24.100000381469727,
+       "max_rel_range": 0.28423237647484145,
+       "one_minus_ncc": 0.0026459438258161286,
+       "at_display": [
+        34,
+        40,
+        46
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 118.0,
+       "at": [
+        6,
+        63,
+        49
+       ],
+       "a": 2.0,
+       "b": 120.0,
+       "differ": 9591,
+       "plane": "axial"
+      },
+      "way": {
+       "max_abs": 3.1500000953674316,
+       "at": [
+        38,
+        82,
+        60
+       ],
+       "a": 2.5,
+       "b": 5.650000095367432,
+       "differ": 12634,
+       "plane": "sagittal"
+      }
+     },
+     "verdict": null,
+     "reason": "0.66 mm apart on average in the brain. A quarter of the head's voxels are one unit brighter or darker, less than a scanner's noise; every two of FreeSurfer's seven runs of this kind lie 0.25 to 0.89 mm apart."
+    },
+    {
+     "id": "fs-linear",
+     "a": "fs",
+     "b": "linear",
+     "kind": "effect",
+     "label": "FreeSurfer mri_ca_register 8.2.0 − its start",
+     "port": "original",
+     "links": [],
+     "verdict": null,
+     "role_label": "the original against its start: what the morph changed",
+     "metrics": {
+      "head": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 249451,
+       "share": 0.11894750595092773,
+       "max_abs": 184.0,
+       "at": [
+        52,
+        81,
+        82
+       ],
+       "a_at": 184.0,
+       "b_at": 0.0,
+       "rms": 11.609665960719216,
+       "range": 188.0,
+       "max_rel_range": 0.9787234042553191,
+       "one_minus_ncc": 0.10123700804452301,
+       "at_display": [
+        51,
+        74,
+        22
+       ]
+      },
+      "way": {
+       "identical": false,
+       "voxels": 2097152,
+       "differ": 263591,
+       "share": 0.12568998336791992,
+       "max_abs": 24.100000381469727,
+       "at": [
+        55,
+        54,
+        44
+       ],
+       "a_at": 24.100000381469727,
+       "b_at": 0.0,
+       "rms": 2.653321850914451,
+       "range": 0.0,
+       "max_rel_range": 0.0,
+       "one_minus_ncc": 1.0,
+       "at_display": [
+        48,
+        36,
+        49
+       ]
+      }
+     },
+     "display": {
+      "head": {
+       "max_abs": 107.0,
+       "at": [
+        4,
+        57,
+        49
+       ],
+       "a": 107.0,
+       "b": 0.0,
+       "differ": 13138,
+       "plane": "axial"
+      },
+      "way": {
+       "max_abs": 24.100000381469727,
+       "at": [
+        48,
+        36,
+        49
+       ],
+       "a": 24.100000381469727,
+       "b": 0.0,
+       "differ": 13824,
+       "plane": "axial"
+      }
+     },
+     "reason": "What the program does: the linear transform lays the whole head on the atlas, the morph then moves each node on its own, some millimetres, to where the head's brightness fits the structure the atlas has there.",
+     "range": {
+      "head": 81.0,
+      "way": 14.75
+     }
+    }
+   ],
+   "default": {
+    "output": "head",
+    "plane": "axial",
+    "voxel": [
+     38,
+     53,
+     49
+    ],
+    "panels": [
+     "linear",
+     "fs",
+     "replica",
+     "clean-fix"
+    ],
+    "diffs": [
+     "fs-linear",
+     "fs-moved-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "replica-fs"
+    ],
+    "compare": {
+     "a": "linear",
+     "b": "fs"
+    },
+    "scale": "linear"
+   },
+   "poster": {
+    "plane": "axial",
+    "slice": 49,
+    "aspect": 0.82474,
+    "panels": {
+     "linear": "78a84d238e7ec8cbd545a9c9.webp",
+     "fs": "f9d7e7227e8a157de9ffe71e.webp",
+     "replica": "f9d7e7227e8a157de9ffe71e.webp",
+     "clean-fix": "66066e628605e6737f6f3a66.webp"
+    },
+    "diffs": {
+     "fs-linear": "46ed37fac5d12c0fa78092ed.webp",
+     "fs-moved-fs": "dde1cb27b7bd1a2c68a1eef0.webp",
+     "clean-fix-fs": "5e83b0ba4db683c467160a2f.webp"
+    },
+    "ranges": {
+     "fs-linear": 118.0,
+     "fs-moved-fs": 118.0,
+     "clean-fix-fs": 118.0
+    },
+    "caption": "Axial slice 50 of 86; the crosshair in the structure named above."
+   },
+   "chain": null,
+   "tables": [
+    {
+     "id": "morph-ds002422-structures",
+     "title": "How far the nodes of each structure move, and how far apart the morphs put them: FreeSurfer mri_ca_register 8.2.0",
+     "columns": [
+      {
+       "label": "Structure of the atlas"
+      },
+      {
+       "label": "the morph's way from the linear place",
+       "num": true
+      },
+      {
+       "label": "FreeSurfer: a head changed by one unit",
+       "num": true
+      },
+      {
+       "label": "clean room, fix, from FreeSurfer",
+       "num": true
+      },
+      {
+       "label": "clean room, reproduce",
+       "num": true
+      }
+     ],
+     "rows": [
+      {
+       "head": "Hippocampus",
+       "sub": "1,096 nodes",
+       "cells": [
+        {
+         "text": "5.85 mm"
+        },
+        {
+         "text": "0.96 mm"
+        },
+        {
+         "text": "0.59 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Amygdala",
+       "sub": "434 nodes",
+       "cells": [
+        {
+         "text": "4.32 mm"
+        },
+        {
+         "text": "0.89 mm"
+        },
+        {
+         "text": "0.43 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Thalamus",
+       "sub": "2,634 nodes",
+       "cells": [
+        {
+         "text": "9.78 mm"
+        },
+        {
+         "text": "0.77 mm"
+        },
+        {
+         "text": "0.56 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Caudate",
+       "sub": "1,008 nodes",
+       "cells": [
+        {
+         "text": "11.52 mm"
+        },
+        {
+         "text": "0.36 mm"
+        },
+        {
+         "text": "0.28 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Putamen",
+       "sub": "1,629 nodes",
+       "cells": [
+        {
+         "text": "4.46 mm"
+        },
+        {
+         "text": "0.38 mm"
+        },
+        {
+         "text": "0.09 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Pallidum",
+       "sub": "703 nodes",
+       "cells": [
+        {
+         "text": "4.08 mm"
+        },
+        {
+         "text": "0.39 mm"
+        },
+        {
+         "text": "0.09 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Lateral ventricles",
+       "sub": "2,192 nodes",
+       "cells": [
+        {
+         "text": "11.23 mm"
+        },
+        {
+         "text": "0.72 mm"
+        },
+        {
+         "text": "0.48 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "White matter of the cerebrum",
+       "sub": "79,708 nodes",
+       "cells": [
+        {
+         "text": "7.49 mm"
+        },
+        {
+         "text": "0.65 mm"
+        },
+        {
+         "text": "0.30 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Cortex of the cerebrum",
+       "sub": "75,782 nodes",
+       "cells": [
+        {
+         "text": "6.88 mm"
+        },
+        {
+         "text": "0.73 mm"
+        },
+        {
+         "text": "0.23 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Cerebellum",
+       "sub": "25,578 nodes",
+       "cells": [
+        {
+         "text": "5.35 mm"
+        },
+        {
+         "text": "0.49 mm"
+        },
+        {
+         "text": "0.14 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      },
+      {
+       "head": "Brain stem",
+       "sub": "3,475 nodes",
+       "cells": [
+        {
+         "text": "3.91 mm"
+        },
+        {
+         "text": "0.23 mm"
+        },
+        {
+         "text": "0.09 mm"
+        },
+        {
+         "text": "0"
+        }
+       ]
+      }
+     ],
+     "note": "Averages over the nodes that the atlas gives the structure's label. The third column is the yardstick: FreeSurfer's program on the same head with a quarter of its voxels one unit brighter or darker, against its own run on the head itself."
+    }
+   ],
+   "metrics_note": "Δ is A − B on the atlas's grid, over all its 2,097,152 nodes, not only those shown. The verdicts are decided by the nodes' places themselves, as the files hold them, not by the brightness found there.",
+   "provenance": [
+    "Data: OpenNeuro ds002422, sub-02, CC0-1.0",
+    "Inputs: fs/talairach.m3z (sha256 b81ddedae0615595…); fs-moved/talairach.m3z (sha256 bf4b5210b218750c…); norm.mgz (sha256 a31fb7c5e7fbdc3e…); brainmask.mgz (sha256 95618f145dceaf8e…); talairach.lta (sha256 45910bd09c9a6422…)",
+    "Runs: figures cache entry `freesurfer-mri-ca-register/morph-ds002422-sub-02-classic`, computed 2026-12-30T13:11:25+00:00 with larmorx `93509f6131e3`; FreeSurfer 8.2.0 (its official build for Linux x86-64); the replica: larmorx-freesurfer built from commit `b670a8377` (sha256 53b864a9113adb81…); the clean room: larmorx built from commit `ec53813f5` (sha256 98b99a688ee82982…); every command, its environment, threads and exit status are in its `RUN_INFO.json`"
+   ],
+   "order": {
+    "panels": [
+     "linear",
+     "fs",
+     "fs-moved",
+     "replica",
+     "clean-fix",
+     "clean"
+    ],
+    "diffs": [
+     "replica-fs",
+     "clean-fix-fs",
+     "clean-fs",
+     "clean-fix-clean",
+     "fs-moved-fs",
+     "fs-linear"
+    ],
+    "groups": [
+     [
+      "The replica against the original",
+      [
+       "replica-fs"
+      ]
+     ],
+     [
+      "The clean room against the original",
+      [
+       "clean-fix-fs",
+       "clean-fs"
+      ]
+     ],
+     [
+      "The clean room against itself: fix and reproduce, thread counts",
+      [
+       "clean-fix-clean"
+      ]
+     ],
+     [
+      "The original against itself: the yardstick",
+      [
+       "fs-moved-fs"
+      ]
+     ],
+     [
+      "The original against its start: what the morph changed",
+      [
+       "fs-linear"
+      ]
+     ]
+    ]
+   },
+   "shows": {
+    "text": "With `reproduce` every node is FreeSurfer's. By default the clean room's morph lies 0.24 mm from it on average, FreeSurfer's own seven lie 0.25 to 0.89 mm from each other.",
+    "verdicts": [
+     {
+      "diff": "replica-fs",
+      "port": "replica",
+      "verdict": "bit-identical",
+      "mode": "reproduce"
+     },
+     {
+      "diff": "clean-fs",
+      "port": "clean-room",
+      "verdict": "bit-identical",
+      "mode": "reproduce"
+     },
+     {
+      "diff": "clean-fix-fs",
+      "port": "clean-room",
+      "verdict": "within-variability",
+      "mode": "fix"
+     }
+    ]
+   },
+   "credits": [
+    "openneuro-ds002422"
+   ]
+  }
+ ],
+ "speed": {
+  "title": "Speed, both ports against the original: FreeSurfer `mri_ca_register` 8.2.0",
+  "axis": [
+   100.0,
+   10000.0
+  ],
+  "ticks": [
+   [
+    100.0,
+    "100 s"
+   ],
+   [
+    1000.0,
+    "1000 s"
+   ],
+   [
+    10000.0,
+    "10000 s"
+   ]
+  ],
+  "series": [
+   {
+    "id": "original|1",
+    "label": "FreeSurfer mri_ca_register 8.2.0, 1 thread",
+    "mark": "original",
+    "port": "original"
+   },
+   {
+    "id": "original|4",
+    "label": "FreeSurfer mri_ca_register 8.2.0, 4 threads",
+    "mark": "original-open",
+    "port": "original"
+   },
+   {
+    "id": "replica|1",
+    "label": "replica, 1 thread",
+    "mark": "replica",
+    "port": "replica"
+   },
+   {
+    "id": "replica|4",
+    "label": "replica, 4 threads",
+    "mark": "replica-open",
+    "port": "replica"
+   }
+  ],
+  "rows": [
+   {
+    "label": "recon-all's call, ds000005",
+    "input": "recon-all's call, ds000005",
+    "seconds": {
+     "original|1": 4751.8,
+     "original|4": 1978.9,
+     "replica|1": 3035.0,
+     "replica|4": 1313.7
+    },
+    "speedup": 1.5063560934764406
+   },
+   {
+    "label": "with -bigventricles, one step a registration",
+    "input": "with -bigventricles, one step a registration",
+    "seconds": {
+     "original|1": 3544.3,
+     "original|4": 1789.9,
+     "replica|1": 2420.2,
+     "replica|4": 1140.5
+    },
+    "speedup": 1.569399386234108
+   },
+   {
+    "label": "with -align, one step a registration",
+    "input": "with -align, one step a registration",
+    "seconds": {
+     "original|1": 483.4,
+     "original|4": 445.4,
+     "replica|1": 191.7,
+     "replica|4": 166.1
+    },
+    "speedup": 2.6815171583383504
+   }
+  ],
+  "note": "The original and the replica in turns, on a machine busy with other work: first estimates. The clean room's times are in the table below.",
+  "caption": "Seconds for the whole program (starting, reading, computing, writing), the median of the runs, on a log scale. The factor is how many times faster the clean room is than FreeSurfer, both on four threads; without a clean room's time, the replica."
+ },
+ "presentation": "writing-guide",
+ "fold_same": true,
+ "lines": {
+  "ventricles": {
+   "title": "-bigventricles: how far apart two runs lie, clean room and original: FreeSurfer mri_ca_register 8.2.0",
+   "x_label": "distance of the two morphs, average over the nodes (mm)",
+   "x": [
+    0.0,
+    0.0145,
+    0.029,
+    0.0434,
+    0.0579,
+    0.0724,
+    0.0869,
+    0.1014,
+    0.1159,
+    0.1303,
+    0.1448,
+    0.1593,
+    0.1738,
+    0.1883,
+    0.2028,
+    0.2172,
+    0.2317,
+    0.2462,
+    0.2607,
+    0.2752,
+    0.2896,
+    0.3041,
+    0.3186,
+    0.3331,
+    0.3476,
+    0.3621,
+    0.3765,
+    0.391,
+    0.4055,
+    0.42,
+    0.4345,
+    0.449,
+    0.4634,
+    0.4779,
+    0.4924,
+    0.5069,
+    0.5214,
+    0.5359,
+    0.5503,
+    0.5648,
+    0.5793,
+    0.5938,
+    0.6083,
+    0.6227,
+    0.6372,
+    0.6517,
+    0.6662,
+    0.6807,
+    0.6952,
+    0.7096,
+    0.7241,
+    0.7386,
+    0.7531,
+    0.7676,
+    0.7821,
+    0.7965,
+    0.811,
+    0.8255,
+    0.84,
+    0.8545,
+    0.8689
+   ],
+   "key": [
+    {
+     "label": "two runs of FreeSurfer's",
+     "mark": "original"
+    },
+    {
+     "label": "two of the clean room's",
+     "mark": "clean-room"
+    },
+    {
+     "label": "one of each",
+     "mark": "input"
+    }
+   ],
+   "panels": [
+    {
+     "label": "% of the pairs, ds002422, ventricles of 154 mL",
+     "series": [
+      {
+       "label": "two runs of FreeSurfer's",
+       "mark": "original",
+       "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        33.33,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+       ]
+      },
+      {
+       "label": "two of the clean room's",
+       "mark": "clean-room",
+       "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.57,
+        7.14,
+        10.71,
+        10.71,
+        17.86,
+        21.43,
+        39.29,
+        42.86,
+        50.0,
+        50.0,
+        53.57,
+        57.14,
+        57.14,
+        57.14,
+        60.71,
+        67.86,
+        71.43,
+        71.43,
+        71.43,
+        71.43,
+        75.0,
+        78.57,
+        78.57,
+        82.14,
+        82.14,
+        82.14,
+        82.14,
+        82.14,
+        85.71,
+        85.71,
+        85.71,
+        85.71,
+        85.71,
+        85.71,
+        89.29,
+        92.86,
+        96.43,
+        96.43,
+        96.43,
+        96.43,
+        96.43,
+        100.0,
+        100.0,
+        100.0
+       ]
+      },
+      {
+       "label": "one of each",
+       "mark": "input",
+       "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.17,
+        4.17,
+        4.17,
+        4.17,
+        4.17,
+        12.5,
+        12.5,
+        12.5,
+        16.67,
+        16.67,
+        16.67,
+        20.83,
+        29.17,
+        29.17,
+        37.5,
+        45.83,
+        54.17,
+        58.33,
+        58.33,
+        62.5,
+        62.5,
+        75.0,
+        83.33,
+        83.33,
+        83.33,
+        83.33,
+        83.33,
+        83.33,
+        83.33,
+        87.5,
+        91.67,
+        91.67,
+        95.83,
+        95.83,
+        95.83,
+        95.83,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+       ]
+      }
+     ]
+    },
+    {
+     "label": "% of the pairs, ds004173 with noise added",
+     "series": [
+      {
+       "label": "two runs of FreeSurfer's",
+       "mark": "original",
+       "y": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        66.67,
+        66.67,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+       ]
+      },
+      {
+       "label": "two of the clean room's",
+       "mark": "clean-room",
+       "y": [
+        0.0,
+        0.0,
+        0.0,
+        7.14,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        10.71,
+        17.86,
+        21.43,
+        25.0,
+        32.14,
+        35.71,
+        35.71,
+        42.86,
+        53.57,
+        64.29,
+        64.29,
+        64.29,
+        64.29,
+        64.29,
+        64.29,
+        71.43,
+        75.0,
+        85.71,
+        85.71,
+        85.71,
+        89.29,
+        89.29,
+        89.29,
+        89.29,
+        92.86,
+        96.43,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+       ]
+      },
+      {
+       "label": "one of each",
+       "mark": "input",
+       "y": [
+        4.17,
+        4.17,
+        4.17,
+        4.17,
+        4.17,
+        8.33,
+        8.33,
+        16.67,
+        16.67,
+        20.83,
+        37.5,
+        41.67,
+        54.17,
+        54.17,
+        62.5,
+        62.5,
+        66.67,
+        70.83,
+        70.83,
+        75.0,
+        79.17,
+        79.17,
+        79.17,
+        83.33,
+        83.33,
+        83.33,
+        83.33,
+        87.5,
+        91.67,
+        91.67,
+        91.67,
+        91.67,
+        91.67,
+        91.67,
+        95.83,
+        95.83,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "FreeSurfer's program three times on each head, the clean room eight times with `--upstream-defects reproduce`; between two runs one number of the linear transform differs in its seventh digit. The call: `-FIXED -levels 1 -bigventricles -A 4 -N 4`."
+  }
+ },
+ "cases_credits": [
+  "openneuro-ds000005",
+  "openneuro-ds002422",
+  "openneuro-ds000228",
+  "openneuro-ds004173",
+  "openneuro-ds005003",
+  "openneuro-ds005454"
+ ],
+ "credits": {
+  "openneuro-ds000005": {
+   "id": "openneuro-ds000005",
+   "title": "Mixed-gambles task",
+   "source": "OpenNeuro ds000005",
+   "version": "00001",
+   "doi": "",
+   "url": "https://openneuro.org/datasets/ds000005/versions/00001",
+   "licence": "PDDL-1.0",
+   "licence_name": "Open Data Commons Public Domain Dedication and Licence 1.0",
+   "licence_url": "https://opendatacommons.org/licenses/pddl/1-0/",
+   "citation": "Tom, S.M., Fox, C.R., Trepel, C., Poldrack, R.A. (2007). The neural basis of loss aversion in decision-making under risk. Science, 315(5811):515-8. Dataset: OpenNeuro ds000005 (OpenfMRI), snapshot 00001.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Mixed-gambles task (OpenNeuro ds000005, version 00001), Open Data Commons Public Domain Dedication and Licence 1.0."
+  },
+  "openneuro-ds000228": {
+   "id": "openneuro-ds000228",
+   "title": "Children and adults watching a short film",
+   "source": "OpenNeuro ds000228",
+   "version": "1.1.1",
+   "doi": "10.18112/openneuro.ds000228.v1.1.1",
+   "url": "https://openneuro.org/datasets/ds000228/versions/1.1.1",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Richardson H, Lisandrelli G, Riobueno-Naylor A, Saxe R (2018). Development of the social brain from age three to twelve years. Nature Communications 9:1027. doi:10.1038/s41467-018-03399-2. Dataset: OpenNeuro ds000228 v1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Children and adults watching a short film (OpenNeuro ds000228, version 1.1.1, doi:10.18112/openneuro.ds000228.v1.1.1), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds002422": {
+   "id": "openneuro-ds002422",
+   "title": "fMRI: resting state and arithmetic task",
+   "source": "OpenNeuro ds002422",
+   "version": "1.1.0",
+   "doi": "10.18112/openneuro.ds002422.v1.1.0",
+   "url": "https://openneuro.org/datasets/ds002422/versions/1.1.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Panikratova Y, Tomyshev A, Pechenkova E, Vlasova R. fMRI: resting state and arithmetic task. OpenNeuro ds002422 v1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0 (\"This dataset was provided by Ya. Panikratova, A. Tomyshev, E. Pechenkova, and R. Vlasova\")",
+   "attribution": false,
+   "share_alike": false,
+   "text": "fMRI: resting state and arithmetic task (OpenNeuro ds002422, version 1.1.0, doi:10.18112/openneuro.ds002422.v1.1.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds004173": {
+   "id": "openneuro-ds004173",
+   "title": "Movement-related artefacts (MR-ART)",
+   "source": "OpenNeuro ds004173",
+   "version": "1.0.2",
+   "doi": "10.18112/openneuro.ds004173.v1.0.2",
+   "url": "https://openneuro.org/datasets/ds004173/versions/1.0.2",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Nárai Á, Hermann P, Auer T, Kemenczky P, Szalma J, Homolya I, Somogyi E, Vakli P, Weiss B, Vidnyánszky Z (2022). Movement-related artefacts (MR-ART) dataset of matched motion-corrupted and clean structural MRI brain scans. Scientific Data 9:630, doi:10.1038/s41597-022-01694-8. Dataset: OpenNeuro ds004173 v1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Movement-related artefacts (MR-ART) (OpenNeuro ds004173, version 1.0.2, doi:10.18112/openneuro.ds004173.v1.0.2), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005003": {
+   "id": "openneuro-ds005003",
+   "title": "Retrospective Task/Rest fMRI Data from Tumor Patients",
+   "source": "OpenNeuro ds005003",
+   "version": "2.0.0",
+   "doi": "10.18112/openneuro.ds005003.v2.0.0",
+   "url": "https://openneuro.org/datasets/ds005003/versions/2.0.0",
+   "licence": "CC0-1.0",
+   "licence_name": "CC0 1.0 public-domain dedication",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "citation": "Leuthardt EC, Shimony JS, Snyder AZ, Dierker D, Park KY. Retrospective Task/Rest fMRI Data from Tumor Patients. OpenNeuro ds005003 v2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0. The authors ask to cite doi:10.1016/j.nic.2017.06.011 and doi:10.1371/journal.pone.0236423 and to acknowledge accession ds005003.",
+   "attribution": false,
+   "share_alike": false,
+   "text": "Retrospective Task/Rest fMRI Data from Tumor Patients (OpenNeuro ds005003, version 2.0.0, doi:10.18112/openneuro.ds005003.v2.0.0), CC0 1.0 public-domain dedication."
+  },
+  "openneuro-ds005454": {
+   "id": "openneuro-ds005454",
+   "title": "fMRIPrep boot camp 7T training dataset",
+   "source": "OpenNeuro ds005454",
+   "version": "1.0.0",
+   "doi": "10.18112/openneuro.ds005454.v1.0.0",
+   "url": "https://openneuro.org/datasets/ds005454/versions/1.0.0",
+   "licence": "CC-BY-4.0",
+   "licence_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "citation": "Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0",
+   "attribution": true,
+   "share_alike": false,
+   "text": "fMRIPrep boot camp 7T training dataset (OpenNeuro ds005454, version 1.0.0, doi:10.18112/openneuro.ds005454.v1.0.0), Creative Commons Attribution 4.0 (CC BY 4.0). Attribution: Sleight EC, Esteban O, Grouiller F. fMRIPrep boot camp -- 7T training dataset. OpenNeuro ds005454, version 1.0.0. doi:10.18112/openneuro.ds005454.v1.0.0 The images shown here are adapted from it: reoriented to RAS, cropped to the region shown, masked outside it, and shown as the outputs of the programs compared."
+  }
+ }
+}
