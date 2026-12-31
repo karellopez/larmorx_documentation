@@ -16,10 +16,10 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-nc, licence: "FSL Licence: non-commercial use only", status: "experimental"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "ffd6bea106ed83fc"
+    CHANGELOG.md: "301e6f302c33ae55"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
-    crates/larmorx-core/src/defects.rs: "85d70891928e8d60"
+    crates/larmorx-core/src/defects.rs: "fac7454f35cb3b0e"
     crates/larmorx-fsl/src/cli/fslmaths.rs: "e69c8b6841f7d57c"
     crates/larmorx-fsl/src/cli/fslmaths_usage.txt: "7274818b9c87c884"
     crates/larmorx-fsl/src/maths/filters.rs: "9d2c30ff95411ff7"
@@ -27,7 +27,7 @@ reference:
     crates/larmorx-fsl/src/maths/reduce.rs: "f6a93c7fce301092"
     docs/api/fsl-maths.md: "01c74948cce02e41"
     python/larmorx/fsl/maths.py: "aad36d56e967f814"
-    validation/tools.toml: "6aae0811ae5ab5d3"
+    validation/tools.toml: "6d07c86e0b5634d1"
 ---
 
 ## What it does {#what-it-does}
