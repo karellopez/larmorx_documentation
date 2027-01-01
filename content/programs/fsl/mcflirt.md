@@ -16,14 +16,14 @@ reference:
     - {kind: replica, name: "replica", package: larmorx-nc, licence: "FSL Licence: non-commercial use only", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "experimental"}
   sources:
-    CHANGELOG.md: "301e6f302c33ae55"
+    CHANGELOG.md: "fb7afa65360ce45b"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
     crates/larmorx-core/src/defects.rs: "fac7454f35cb3b0e"
     crates/larmorx-mri/src/cli/hmc.rs: "486b20a2279d91a5"
     docs/api/mri-hmc.md: "560a8f6e78e479d9"
     python/larmorx/mri/hmc.py: "29062ad607ecde1c"
-    validation/tools.toml: "6d07c86e0b5634d1"
+    validation/tools.toml: "282066e3fef8b2c1"
 ---
 
 ## What it does {#what-it-does}

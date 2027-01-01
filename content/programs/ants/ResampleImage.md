@@ -14,14 +14,14 @@ reference:
   ports:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "301e6f302c33ae55"
+    CHANGELOG.md: "fb7afa65360ce45b"
     crates/larmorx-ants/src/cli/resample_image.rs: "028bf9587f39a423"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
     crates/larmorx-core/src/cli.rs: "fa0051f091adf9cd"
     crates/larmorx-core/src/defects.rs: "fac7454f35cb3b0e"
     docs/api/ants-resample-image.md: "6c8299e5daa77f05"
     python/larmorx/ants/resample.py: "1579a0264f917dc2"
-    validation/tools.toml: "6d07c86e0b5634d1"
+    validation/tools.toml: "282066e3fef8b2c1"
 ---
 
 ## What it does {#what-it-does}

@@ -15,7 +15,7 @@ reference:
     - {kind: replica, name: "replica", package: larmorx, licence: "Apache-2.0 AND CC-BY-4.0", status: "validated"}
     - {kind: clean-room, name: "clean room", package: larmorx, licence: "Apache-2.0", status: "validated"}
   sources:
-    CHANGELOG.md: "301e6f302c33ae55"
+    CHANGELOG.md: "fb7afa65360ce45b"
     crates/larmorx-afni/src/cli/automask.rs: "b2304a19276b469c"
     crates/larmorx-afni/src/settings.rs: "8b2560253b92f512"
     crates/larmorx-cli/src/replica.rs: "ae750a612641a536"
@@ -23,7 +23,7 @@ reference:
     crates/larmorx-core/src/defects.rs: "fac7454f35cb3b0e"
     docs/api/afni-automask.md: "5ea70d6aa84dab74"
     python/larmorx/afni/automask.py: "4bf4fd465a0d0a8b"
-    validation/tools.toml: "6d07c86e0b5634d1"
+    validation/tools.toml: "282066e3fef8b2c1"
 ---
 
 ## What it does {#what-it-does}
